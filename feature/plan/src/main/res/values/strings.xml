@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="training_plan_title">Training Plan</string>
+    <string name="training_plan_race_today">RACE DAY</string>
+    <string name="training_plan_intro">Three sessions a week, counted back from race day. Tap a session to open it.</string>
+    <string name="training_plan_intro_truncated">Showing the next %d weeks. Three sessions a week; tap a session to open it.</string>
+    <string name="training_plan_this_week">This week</string>
+    <string name="training_plan_week_of_format">Week of %s</string>
+    <string name="training_plan_weeks_out_format">%d wk out</string>
+    <string name="training_plan_race_week_tag">Race week</string>
+    <string name="training_plan_full_simulation">Full race simulation</string>
+    <string name="training_plan_full_simulation_detail">The whole official course at race effort. Your last one should be at least 10 days before the race.</string>
+    <string name="training_plan_race_day">Race</string>
+    <string name="training_plan_footnote">A general template, not medical or coaching advice. Skip or shorten sessions when you are ill, injured or overly tired.</string>
+    <string name="training_plan_phase_base">Base</string>
+    <string name="training_plan_phase_build">Build</string>
+    <string name="training_plan_phase_peak">Peak</string>
+    <string name="training_plan_phase_taper">Taper</string>
+    <string name="training_plan_phase_race_week">Race</string>
+    <string name="training_plan_race_day_caption">RACE DAY</string>
+    <string name="training_plan_race_date">RACE DAY</string>
+    <string name="training_plan_goal">GOAL FINISH TIME</string>
+    <string name="training_plan_clear">Clear</string>
+    <string name="training_plan_empty_title">Add your race</string>
+    <string name="training_plan_empty_message">Enter your race date and we count back week by week: three sessions a week, with full simulations two and three weeks out.</string>
+    <string name="training_plan_pick_date">Set race date</string>
+    <string name="training_plan_past">This race is over</string>
+    <string name="training_plan_weakness_note">Adjusted for the weak spots in your latest full race simulation.</string>
+    <string name="team_strategy_screen_title">Doubles &amp; relay strategy</string>
+    <string name="team_strategy_title">Who is stronger?</string>
+    <string name="team_strategy_even">Even</string>
+    <string name="team_strategy_intro_relay">Pick the strongest teammate for each station. Everyone takes two legs, so a teammate picked for more than two cannot get them all.</string>
+    <string name="team_strategy_intro_doubles">Pick the stronger partner at each station. They take 65%. Stations left on Even are used to keep the workload balanced.</string>
+    <string name="team_strategy_unhonored_format">Could not give the preferred teammate: %s (two legs each).</string>
+    <string name="team_format_doubles">Doubles · 2</string>
+    <string name="team_format_relay">Relay · 4</string>
+    <string name="team_division">Division</string>
+    <string name="team_section_goal">TEAM GOAL</string>
+    <string name="team_section_stations">STATION SPLIT</string>
+    <string name="team_section_workload">WORKLOAD</string>
+    <string name="team_note_reference">Station times come from %s race results at this finish time.</string>
+    <string name="team_note_estimated">No published relay table exists, so these splits are scaled from %s results. Reference only.</string>
+</resources>

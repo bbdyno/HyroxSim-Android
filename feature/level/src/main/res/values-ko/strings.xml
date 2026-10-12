@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_title">내 수준</string>
+    <string name="level_top_caption">상위</string>
+    <string name="level_top_format">상위 %s</string>
+    <string name="level_population_format">대회 완주자 %s명 중</string>
+    <string name="level_population_season_format">대회 완주자 %1$s명 중 · 시즌 %2$s</string>
+    <string name="level_bar_fast">빠름</string>
+    <string name="level_bar_slow">느림</string>
+    <string name="level_age_group">연령대</string>
+    <string name="level_age_group_choose">선택</string>
+    <string name="level_age_group_clear">선택 해제</string>
+    <string name="level_milestone_format">상위 %s까지</string>
+    <string name="level_weakness_caption">시간을 잃는 구간</string>
+    <string name="level_weakness_explain">나와 같은 기록으로 완주한 선수들과 구간별로 비교합니다. 수준은 그 구간만 봤을 때의 순위입니다.</string>
+    <string name="level_column_segment">구간</string>
+    <string name="level_column_time">기록</string>
+    <string name="level_column_delta">수준 대비</string>
+    <string name="level_column_level">수준</string>
+    <string name="level_running">러닝 + 록스존</string>
+    <string name="level_recoverable_format">느린 구간을 내 수준만큼만 해도 %s 줄어듭니다.</string>
+    <string name="level_fitboost_title">근력은 FitBoost로</string>
+    <string name="level_fitboost_detail">느린 구간이 근력 스테이션입니다. FitBoost는 저희가 만든 웨이트 기록 앱입니다.</string>
+    <string name="level_footnote">공개된 대회 기록과 비교합니다(데이터 %s). 일시정지 시간은 제외합니다. 비공식 추정치입니다.</string>
+    <string name="level_prediction_caption">대회 예상 기록</string>
+    <string name="level_prediction_basis_single">가장 최근 완주 기록 기준</string>
+    <string name="level_prediction_basis_format">최근 %1$d회 기준 · 범위 %2$s – %3$s</string>
+    <string name="level_prediction_trend_faster_format">주당 %s씩 빨라지는 중</string>
+    <string name="level_prediction_trend_slower_format">주당 %s씩 느려지는 중</string>
+    <string name="level_prediction_goal_ahead_format">대회 목표보다 %s 빠름</string>
+    <string name="level_prediction_goal_behind_format">대회 목표보다 %s 느림</string>
+    <string name="level_prediction_low_confidence">아직 기록이 1개입니다. 완주 기록이 두 개 더 쌓이면 예측이 안정됩니다.</string>
+    <string name="level_unavailable_title">비교할 기록이 없습니다</string>
+    <string name="level_unavailable_message">공식 코스를 끝까지 한 번 완주하면 여기에 수준이 표시됩니다.</string>
+</resources>

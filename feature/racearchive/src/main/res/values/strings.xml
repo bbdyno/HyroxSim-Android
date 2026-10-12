@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="race_archive_title">Race Results</string>
+    <string name="race_archive_empty">No race results yet.\nAdd one from a photo of your results screen, or type it in.</string>
+    <string name="race_archive_save_failed_title">Couldn\'t save</string>
+    <string name="race_archive_add_title">Add a race result</string>
+    <string name="race_archive_add_message">Scan a screenshot of your results, or enter the times yourself.</string>
+    <string name="race_archive_add_scan">Scan a photo</string>
+    <string name="race_archive_add_manual">Enter manually</string>
+    <string name="race_archive_scan_failed_title">Couldn\'t read that photo</string>
+    <string name="race_archive_scan_failed_message">No split times were found. Try a sharper screenshot of the results table, or enter the times yourself.</string>
+    <string name="race_archive_editor_title_new">New Result</string>
+    <string name="race_archive_editor_title_edit">Race Result</string>
+    <string name="race_archive_editor_scan_note">Read from your photo. Check every time before saving — empty rows could not be read.</string>
+    <string name="race_archive_editor_name">Event</string>
+    <string name="race_archive_editor_name_placeholder">HYROX Seoul</string>
+    <string name="race_archive_editor_date">Date</string>
+    <string name="race_archive_editor_division">Division</string>
+    <string name="race_archive_editor_section_totals">Totals</string>
+    <string name="race_archive_editor_section_stations">Stations</string>
+    <string name="race_archive_editor_total">Finish time</string>
+    <string name="race_archive_editor_run_total">Run total</string>
+    <string name="race_archive_editor_roxzone">Roxzone time</string>
+    <string name="race_archive_editor_hint">Times as m:ss or h:mm:ss. With all eight stations filled in you can see your level and weak spots for this race.</string>
+    <string name="race_archive_editor_show_level">SEE MY LEVEL</string>
+    <string name="race_archive_editor_delete">DELETE RESULT</string>
+    <string name="race_archive_editor_delete_confirm_title">Delete this result?</string>
+    <string name="race_archive_editor_delete_confirm_message">This cannot be undone.</string>
+    <string name="race_archive_editor_error_title">Check the form</string>
+    <string name="race_archive_editor_error_bad_time">“%s” is not a time. Use m:ss or h:mm:ss.</string>
+    <string name="race_archive_editor_error_missing_total">Enter the finish time, or fill in run total, Roxzone and all eight stations so it can be added up.</string>
+    <string name="race_archive_editor_error_missing_name">Enter the event name.</string>
+    <string name="race_archive_scanning">Reading photo…</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_title">マイレベル</string>
+    <string name="level_top_caption">上位</string>
+    <string name="level_top_format">上位 %s</string>
+    <string name="level_population_format">レース完走者 %s人中</string>
+    <string name="level_population_season_format">レース完走者 %1$s人中 · シーズン %2$s</string>
+    <string name="level_bar_fast">速い</string>
+    <string name="level_bar_slow">遅い</string>
+    <string name="level_age_group">年代</string>
+    <string name="level_age_group_choose">選択</string>
+    <string name="level_age_group_clear">選択解除</string>
+    <string name="level_milestone_format">上位 %sまで</string>
+    <string name="level_weakness_caption">タイムを失っている区間</string>
+    <string name="level_weakness_explain">同じタイムで完走した選手と区間ごとに比較します。レベルはその区間だけで見た順位です。</string>
+    <string name="level_column_segment">区間</string>
+    <string name="level_column_time">タイム</string>
+    <string name="level_column_delta">レベル比</string>
+    <string name="level_column_level">レベル</string>
+    <string name="level_running">ラン + ロックスゾーン</string>
+    <string name="level_recoverable_format">遅い区間を自分のレベル並みにするだけで %s 短縮できます。</string>
+    <string name="level_fitboost_title">筋力はFitBoostで</string>
+    <string name="level_fitboost_detail">遅い区間は筋力系ステーションです。FitBoostは当方のウエイト記録アプリです。</string>
+    <string name="level_footnote">公開されたレース結果と比較しています(データ %s)。一時停止時間は除外。非公式の推定値です。</string>
+    <string name="level_prediction_caption">レース予想タイム</string>
+    <string name="level_prediction_basis_single">直近の完走記録に基づく</string>
+    <string name="level_prediction_basis_format">直近%1$d回に基づく · 範囲 %2$s – %3$s</string>
+    <string name="level_prediction_trend_faster_format">週あたり %s 速くなっています</string>
+    <string name="level_prediction_trend_slower_format">週あたり %s 遅くなっています</string>
+    <string name="level_prediction_goal_ahead_format">レース目標より %s 速い</string>
+    <string name="level_prediction_goal_behind_format">レース目標より %s 遅い</string>
+    <string name="level_prediction_low_confidence">記録はまだ1件です。完走記録があと2件たまると予想が安定します。</string>
+    <string name="level_unavailable_title">比較できる記録がありません</string>
+    <string name="level_unavailable_message">公式コースを一度完走すると、ここにレベルが表示されます。</string>
+</resources>

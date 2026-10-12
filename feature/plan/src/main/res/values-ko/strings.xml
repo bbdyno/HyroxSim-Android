@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="training_plan_title">훈련 계획</string>
+    <string name="training_plan_race_today">대회 당일</string>
+    <string name="training_plan_intro">대회 날짜에서 거꾸로 센 주 3회 계획입니다. 세션을 누르면 바로 열립니다.</string>
+    <string name="training_plan_intro_truncated">앞으로 %d주를 보여 줍니다. 주 3회이고, 세션을 누르면 바로 열립니다.</string>
+    <string name="training_plan_this_week">이번 주</string>
+    <string name="training_plan_week_of_format">%s 주</string>
+    <string name="training_plan_weeks_out_format">%d주 전</string>
+    <string name="training_plan_race_week_tag">대회 주</string>
+    <string name="training_plan_full_simulation">풀 레이스 시뮬레이션</string>
+    <string name="training_plan_full_simulation_detail">공식 코스 전체를 대회 강도로. 마지막 풀 시뮬레이션은 대회 10일 전까지 끝내세요.</string>
+    <string name="training_plan_race_day">대회</string>
+    <string name="training_plan_footnote">일반적인 틀이며 의료·코칭 조언이 아닙니다. 아프거나 다쳤거나 많이 피곤할 때는 세션을 건너뛰거나 줄이세요.</string>
+    <string name="training_plan_phase_base">기초</string>
+    <string name="training_plan_phase_build">강화</string>
+    <string name="training_plan_phase_peak">정점</string>
+    <string name="training_plan_phase_taper">조절</string>
+    <string name="training_plan_phase_race_week">대회</string>
+    <string name="training_plan_race_day_caption">대회일</string>
+    <string name="training_plan_race_date">대회일</string>
+    <string name="training_plan_goal">목표 완주 시간</string>
+    <string name="training_plan_clear">지우기</string>
+    <string name="training_plan_empty_title">대회 추가</string>
+    <string name="training_plan_empty_message">대회 날짜를 넣으면 거꾸로 세어 주간 계획을 만듭니다. 주 3회, 풀 시뮬레이션은 대회 2~3주 전에 넣습니다.</string>
+    <string name="training_plan_pick_date">대회 날짜 정하기</string>
+    <string name="training_plan_past">지난 대회</string>
+    <string name="training_plan_weakness_note">최근 풀 시뮬레이션에서 나온 약점을 반영했습니다.</string>
+    <string name="team_strategy_screen_title">더블·릴레이 전략</string>
+    <string name="team_strategy_title">누가 더 강한가요?</string>
+    <string name="team_strategy_even">비슷</string>
+    <string name="team_strategy_intro_relay">스테이션마다 가장 강한 팀원을 고르세요. 한 사람이 두 구간씩 맡으므로, 세 곳 이상에 지목된 사람은 전부 맡을 수 없습니다.</string>
+    <string name="team_strategy_intro_doubles">스테이션마다 더 강한 파트너를 고르세요. 그 사람이 65%를 맡습니다. ‘비슷’으로 둔 스테이션은 부하를 고르게 맞추는 데 씁니다.</string>
+    <string name="team_strategy_unhonored_format">지목한 팀원에게 주지 못한 곳: %s (한 사람당 두 구간).</string>
+    <string name="team_format_doubles">더블스 · 2인</string>
+    <string name="team_format_relay">릴레이 · 4인</string>
+    <string name="team_division">디비전</string>
+    <string name="team_section_goal">팀 목표</string>
+    <string name="team_section_stations">스테이션 분담</string>
+    <string name="team_section_workload">사람별 부하</string>
+    <string name="team_note_reference">스테이션 시간은 이 완주 시간대의 %s 대회 기록에서 가져왔어요.</string>
+    <string name="team_note_estimated">릴레이는 공개된 기록 표가 없어 %s 기록의 비율을 목표에 맞춰 늘린 값이에요. 참고용입니다.</string>
+</resources>

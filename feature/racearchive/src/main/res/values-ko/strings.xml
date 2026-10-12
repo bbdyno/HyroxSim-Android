@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="race_archive_title">대회 기록</string>
+    <string name="race_archive_empty">아직 대회 기록이 없습니다.\n결과 화면 사진으로 추가하거나 직접 입력하세요.</string>
+    <string name="race_archive_save_failed_title">저장하지 못했습니다</string>
+    <string name="race_archive_add_title">대회 기록 추가</string>
+    <string name="race_archive_add_message">결과 화면 캡처를 읽어 오거나 기록을 직접 입력합니다.</string>
+    <string name="race_archive_add_scan">사진에서 읽기</string>
+    <string name="race_archive_add_manual">직접 입력</string>
+    <string name="race_archive_scan_failed_title">사진을 읽지 못했습니다</string>
+    <string name="race_archive_scan_failed_message">구간 기록을 찾지 못했습니다. 결과 표가 선명하게 나온 캡처로 다시 시도하거나 직접 입력해 주세요.</string>
+    <string name="race_archive_editor_title_new">새 기록</string>
+    <string name="race_archive_editor_title_edit">대회 기록</string>
+    <string name="race_archive_editor_scan_note">사진에서 읽은 값입니다. 저장하기 전에 모든 기록을 확인해 주세요. 비어 있는 칸은 읽지 못한 것입니다.</string>
+    <string name="race_archive_editor_name">대회</string>
+    <string name="race_archive_editor_name_placeholder">HYROX Seoul</string>
+    <string name="race_archive_editor_date">날짜</string>
+    <string name="race_archive_editor_division">디비전</string>
+    <string name="race_archive_editor_section_totals">합계</string>
+    <string name="race_archive_editor_section_stations">스테이션</string>
+    <string name="race_archive_editor_total">완주 시간</string>
+    <string name="race_archive_editor_run_total">러닝 합계</string>
+    <string name="race_archive_editor_roxzone">록스존 시간</string>
+    <string name="race_archive_editor_hint">시간은 분:초 또는 시:분:초로 입력합니다. 스테이션 8개를 모두 채우면 이 대회의 수준과 약점을 볼 수 있습니다.</string>
+    <string name="race_archive_editor_show_level">내 수준 보기</string>
+    <string name="race_archive_editor_delete">기록 삭제</string>
+    <string name="race_archive_editor_delete_confirm_title">이 기록을 삭제할까요?</string>
+    <string name="race_archive_editor_delete_confirm_message">되돌릴 수 없습니다.</string>
+    <string name="race_archive_editor_error_title">입력을 확인해 주세요</string>
+    <string name="race_archive_editor_error_bad_time">“%s”은(는) 시간 형식이 아닙니다. 분:초 또는 시:분:초로 입력하세요.</string>
+    <string name="race_archive_editor_error_missing_total">완주 시간을 입력하세요. 러닝 합계·록스존·스테이션 8개를 모두 채우면 자동으로 더합니다.</string>
+    <string name="race_archive_editor_error_missing_name">대회 이름을 입력하세요.</string>
+    <string name="race_archive_scanning">사진을 읽는 중…</string>
+</resources>

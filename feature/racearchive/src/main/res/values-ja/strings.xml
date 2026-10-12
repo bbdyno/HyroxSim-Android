@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="race_archive_title">レース記録</string>
+    <string name="race_archive_empty">レース記録はまだありません。\nリザルト画面の写真から追加するか、手入力してください。</string>
+    <string name="race_archive_save_failed_title">保存できませんでした</string>
+    <string name="race_archive_add_title">レース記録を追加</string>
+    <string name="race_archive_add_message">リザルトのスクリーンショットを読み取るか、タイムを手入力します。</string>
+    <string name="race_archive_add_scan">写真から読み取る</string>
+    <string name="race_archive_add_manual">手入力</string>
+    <string name="race_archive_scan_failed_title">写真を読み取れませんでした</string>
+    <string name="race_archive_scan_failed_message">スプリットタイムが見つかりませんでした。リザルト表が鮮明なスクリーンショットで再試行するか、手入力してください。</string>
+    <string name="race_archive_editor_title_new">新しい記録</string>
+    <string name="race_archive_editor_title_edit">レース記録</string>
+    <string name="race_archive_editor_scan_note">写真から読み取った値です。保存前にすべてのタイムを確認してください。空欄は読み取れなかった項目です。</string>
+    <string name="race_archive_editor_name">大会</string>
+    <string name="race_archive_editor_name_placeholder">HYROX Seoul</string>
+    <string name="race_archive_editor_date">日付</string>
+    <string name="race_archive_editor_division">ディビジョン</string>
+    <string name="race_archive_editor_section_totals">合計</string>
+    <string name="race_archive_editor_section_stations">ステーション</string>
+    <string name="race_archive_editor_total">フィニッシュタイム</string>
+    <string name="race_archive_editor_run_total">ラン合計</string>
+    <string name="race_archive_editor_roxzone">ロックスゾーン</string>
+    <string name="race_archive_editor_hint">タイムは 分:秒 または 時:分:秒 で入力します。8つのステーションをすべて入力すると、このレースのレベルと弱点を確認できます。</string>
+    <string name="race_archive_editor_show_level">マイレベルを見る</string>
+    <string name="race_archive_editor_delete">記録を削除</string>
+    <string name="race_archive_editor_delete_confirm_title">この記録を削除しますか？</string>
+    <string name="race_archive_editor_delete_confirm_message">元に戻せません。</string>
+    <string name="race_archive_editor_error_title">入力を確認してください</string>
+    <string name="race_archive_editor_error_bad_time">「%s」は時間の形式ではありません。分:秒 または 時:分:秒 で入力してください。</string>
+    <string name="race_archive_editor_error_missing_total">フィニッシュタイムを入力してください。ラン合計・ロックスゾーン・8ステーションをすべて入力すると自動で合計します。</string>
+    <string name="race_archive_editor_error_missing_name">大会名を入力してください。</string>
+    <string name="race_archive_scanning">写真を読み取り中…</string>
+</resources>

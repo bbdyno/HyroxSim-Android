@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_title">我的水平</string>
+    <string name="level_top_caption">前</string>
+    <string name="level_top_format">前 %s</string>
+    <string name="level_population_format">在 %s 名完赛者中</string>
+    <string name="level_population_season_format">在 %1$s 名完赛者中 · 赛季 %2$s</string>
+    <string name="level_bar_fast">最快</string>
+    <string name="level_bar_slow">最慢</string>
+    <string name="level_age_group">年龄组</string>
+    <string name="level_age_group_choose">选择</string>
+    <string name="level_age_group_clear">清除</string>
+    <string name="level_milestone_format">进入前 %s</string>
+    <string name="level_weakness_caption">丢时间的分段</string>
+    <string name="level_weakness_explain">与完赛成绩和你相同的选手逐段比较。水平是只看该分段时的排名。</string>
+    <string name="level_column_segment">分段</string>
+    <string name="level_column_time">用时</string>
+    <string name="level_column_delta">对比</string>
+    <string name="level_column_level">水平</string>
+    <string name="level_running">跑步 + ROXZONE</string>
+    <string name="level_recoverable_format">慢的分段只要达到自己的水平，就能省下 %s。</string>
+    <string name="level_fitboost_title">用 FitBoost 练力量</string>
+    <string name="level_fitboost_detail">你慢的分段是力量站。FitBoost 是我们的力量训练记录 App。</string>
+    <string name="level_footnote">与公开的比赛成绩比较（数据 %s）。不含暂停时间。非官方估算。</string>
+    <string name="level_prediction_caption">比赛成绩预测</string>
+    <string name="level_prediction_basis_single">基于最近一次完赛记录</string>
+    <string name="level_prediction_basis_format">基于最近 %1$d 次 · 范围 %2$s – %3$s</string>
+    <string name="level_prediction_trend_faster_format">每周快 %s</string>
+    <string name="level_prediction_trend_slower_format">每周慢 %s</string>
+    <string name="level_prediction_goal_ahead_format">比比赛目标快 %s</string>
+    <string name="level_prediction_goal_behind_format">比比赛目标慢 %s</string>
+    <string name="level_prediction_low_confidence">目前只有 1 条记录。再有两次完赛记录，预测会更稳定。</string>
+    <string name="level_unavailable_title">还没有可比较的记录</string>
+    <string name="level_unavailable_message">完整跑完一次官方赛道后，这里会显示你的水平。</string>
+</resources>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="training_plan_title">トレーニング計画</string>
+    <string name="training_plan_race_today">レース当日</string>
+    <string name="training_plan_intro">レース日から逆算した週3回の計画です。セッションをタップすると開きます。</string>
+    <string name="training_plan_intro_truncated">今後%d週間を表示しています。週3回、セッションをタップすると開きます。</string>
+    <string name="training_plan_this_week">今週</string>
+    <string name="training_plan_week_of_format">%s の週</string>
+    <string name="training_plan_weeks_out_format">%d週前</string>
+    <string name="training_plan_race_week_tag">レース週</string>
+    <string name="training_plan_full_simulation">フルレースシミュレーション</string>
+    <string name="training_plan_full_simulation_detail">公式コース全体をレース強度で。最後のフルシミュレーションはレースの10日前までに。</string>
+    <string name="training_plan_race_day">レース</string>
+    <string name="training_plan_footnote">一般的な目安であり、医療・コーチングの助言ではありません。体調不良やけが、強い疲労のときはセッションを休むか短くしてください。</string>
+    <string name="training_plan_phase_base">ベース</string>
+    <string name="training_plan_phase_build">ビルド</string>
+    <string name="training_plan_phase_peak">ピーク</string>
+    <string name="training_plan_phase_taper">テーパー</string>
+    <string name="training_plan_phase_race_week">レース</string>
+    <string name="training_plan_race_day_caption">開催日</string>
+    <string name="training_plan_race_date">開催日</string>
+    <string name="training_plan_goal">目標フィニッシュタイム</string>
+    <string name="training_plan_clear">クリア</string>
+    <string name="training_plan_empty_title">大会を追加</string>
+    <string name="training_plan_empty_message">レース日を入れると、そこから逆算して週ごとの計画を作ります。週3回、フルシミュレーションはレースの2〜3週間前です。</string>
+    <string name="training_plan_pick_date">レース日を設定</string>
+    <string name="training_plan_past">終了した大会</string>
+    <string name="training_plan_weakness_note">直近のフルシミュレーションで見つかった弱点を反映しています。</string>
+    <string name="team_strategy_screen_title">ダブルス・リレー戦略</string>
+    <string name="team_strategy_title">どちらが強いですか？</string>
+    <string name="team_strategy_even">同じくらい</string>
+    <string name="team_strategy_intro_relay">ステーションごとに最も強いメンバーを選んでください。1人2区間なので、3か所以上で選ばれた人はすべてを担当できません。</string>
+    <string name="team_strategy_intro_doubles">ステーションごとに強いほうのパートナーを選んでください。その人が65%を担当します。「同じくらい」のステーションは負荷の調整に使います。</string>
+    <string name="team_strategy_unhonored_format">希望のメンバーに割り当てられなかった箇所: %s（1人2区間）。</string>
+    <string name="team_format_doubles">ダブルス · 2人</string>
+    <string name="team_format_relay">リレー · 4人</string>
+    <string name="team_division">ディビジョン</string>
+    <string name="team_section_goal">チーム目標</string>
+    <string name="team_section_stations">ステーション分担</string>
+    <string name="team_section_workload">負荷の配分</string>
+    <string name="team_note_reference">ステーション時間は、このフィニッシュタイム帯の%sのレース結果に基づいています。</string>
+    <string name="team_note_estimated">リレーは公開された記録表がないため、%sの結果の比率を目標に合わせて伸縮した値です。参考用です。</string>
+</resources>

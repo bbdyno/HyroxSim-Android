@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="training_plan_title">訓練計畫</string>
+    <string name="training_plan_race_today">比賽日</string>
+    <string name="training_plan_intro">從比賽日倒推的每週三練計畫。點一下訓練即可開啟。</string>
+    <string name="training_plan_intro_truncated">顯示未來 %d 週。每週三練，點一下訓練即可開啟。</string>
+    <string name="training_plan_this_week">本週</string>
+    <string name="training_plan_week_of_format">%s 當週</string>
+    <string name="training_plan_weeks_out_format">賽前 %d 週</string>
+    <string name="training_plan_race_week_tag">比賽週</string>
+    <string name="training_plan_full_simulation">完整比賽模擬</string>
+    <string name="training_plan_full_simulation_detail">以比賽強度完成整條官方賽道。最後一次完整模擬應在賽前至少 10 天完成。</string>
+    <string name="training_plan_race_day">比賽</string>
+    <string name="training_plan_footnote">這是通用範本，不構成醫療或教練建議。生病、受傷或過度疲勞時請跳過或縮短訓練。</string>
+    <string name="training_plan_phase_base">基礎</string>
+    <string name="training_plan_phase_build">強化</string>
+    <string name="training_plan_phase_peak">巔峰</string>
+    <string name="training_plan_phase_taper">減量</string>
+    <string name="training_plan_phase_race_week">比賽</string>
+    <string name="training_plan_race_day_caption">比賽日期</string>
+    <string name="training_plan_race_date">比賽日期</string>
+    <string name="training_plan_goal">目標完賽時間</string>
+    <string name="training_plan_clear">清除</string>
+    <string name="training_plan_empty_title">新增比賽</string>
+    <string name="training_plan_empty_message">輸入比賽日期後，將倒推產生每週計畫：每週 3 次，完整模擬安排在賽前 2～3 週。</string>
+    <string name="training_plan_pick_date">設定比賽日期</string>
+    <string name="training_plan_past">比賽已結束</string>
+    <string name="training_plan_weakness_note">已依最近一次完整模擬中的弱項調整。</string>
+    <string name="team_strategy_screen_title">雙人與接力策略</string>
+    <string name="team_strategy_title">誰比較強？</string>
+    <string name="team_strategy_even">差不多</string>
+    <string name="team_strategy_intro_relay">為每個站點選出最強的隊員。每人負責兩段，所以被選了三處以上的人無法全部承擔。</string>
+    <string name="team_strategy_intro_doubles">為每個站點選出較強的搭檔，由其承擔 65%。維持「差不多」的站點用於平衡負荷。</string>
+    <string name="team_strategy_unhonored_format">未能分給所選隊員的站點：%s（每人兩段）。</string>
+    <string name="team_format_doubles">雙人 · 2人</string>
+    <string name="team_format_relay">接力 · 4人</string>
+    <string name="team_division">組別</string>
+    <string name="team_section_goal">團隊目標</string>
+    <string name="team_section_stations">站點分工</string>
+    <string name="team_section_workload">各自負荷</string>
+    <string name="team_note_reference">站點時間來自該完賽時間帶的 %s 比賽成績。</string>
+    <string name="team_note_estimated">接力沒有公開的成績表，這裡依 %s 成績的比例縮放得出，僅供參考。</string>
+</resources>

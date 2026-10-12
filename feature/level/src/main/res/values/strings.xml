@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_title">My Level</string>
+    <string name="level_top_caption">Top</string>
+    <string name="level_top_format">Top %s</string>
+    <string name="level_population_format">Among %s race finishers</string>
+    <string name="level_population_season_format">Among %1$s race finishers · seasons %2$s</string>
+    <string name="level_bar_fast">Fastest</string>
+    <string name="level_bar_slow">Slowest</string>
+    <string name="level_age_group">Age group</string>
+    <string name="level_age_group_choose">Choose</string>
+    <string name="level_age_group_clear">Clear</string>
+    <string name="level_milestone_format">To reach top %s</string>
+    <string name="level_weakness_caption">Where you lose time</string>
+    <string name="level_weakness_explain">Each segment compared with athletes who finish at your level. LEVEL shows where that segment alone would place you.</string>
+    <string name="level_column_segment">Segment</string>
+    <string name="level_column_time">Time</string>
+    <string name="level_column_delta">vs level</string>
+    <string name="level_column_level">Level</string>
+    <string name="level_running">RUNNING + ROXZONE</string>
+    <string name="level_recoverable_format">Matching your own level on the slow segments alone saves %s.</string>
+    <string name="level_fitboost_title">Build strength with FitBoost</string>
+    <string name="level_fitboost_detail">Your slow segments are strength stations. FitBoost is our weight-training log.</string>
+    <string name="level_footnote">Compared with published race results (dataset %s). Paused time is excluded. Unofficial estimate.</string>
+    <string name="level_prediction_caption">Race prediction</string>
+    <string name="level_prediction_basis_single">Based on your latest full finish</string>
+    <string name="level_prediction_basis_format">Based on your last %1$d · range %2$s – %3$s</string>
+    <string name="level_prediction_trend_faster_format">Getting faster by %s per week</string>
+    <string name="level_prediction_trend_slower_format">Getting slower by %s per week</string>
+    <string name="level_prediction_goal_ahead_format">%s ahead of your race goal</string>
+    <string name="level_prediction_goal_behind_format">%s behind your race goal</string>
+    <string name="level_prediction_low_confidence">One result so far. Two more full finishes make this steadier.</string>
+    <string name="level_unavailable_title">No race to compare yet</string>
+    <string name="level_unavailable_message">Finish the full official course once and your level appears here.</string>
+</resources>
