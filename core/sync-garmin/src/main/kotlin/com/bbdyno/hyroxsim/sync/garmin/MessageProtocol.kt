@@ -13,6 +13,8 @@ object MessageProtocol {
         const val TYPE = "t"
         const val ID = "id"
         const val PAYLOAD = "payload"
+        /** Position of a part: `{ "i": index, "n": count }`. */
+        const val CHUNK = "chunk"
     }
 
     object Type {
@@ -29,6 +31,9 @@ object MessageProtocol {
         // Watch → phone
         const val HELLO_ACK        = "hello.ack"
         const val WORKOUT_COMPLETED = "workout.completed"
+        // One part of a workout too large for a single message. Reassembled
+        // by [GarminWorkoutPartAssembler] into a `workout.completed` envelope.
+        const val WORKOUT_PART     = "workout.completed.part"
         const val LIVE_STATE       = "live.state"
         const val ACK              = "ack"
         // Watch boot ping. Watch emits this once on app open so the phone

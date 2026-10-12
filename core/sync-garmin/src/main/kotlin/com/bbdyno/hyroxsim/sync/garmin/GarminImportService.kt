@@ -20,8 +20,15 @@ class GarminImportService(
         bridge.setOnMessageReceived { envelope -> handle(envelope) }
     }
 
+    private val partAssembler = GarminWorkoutPartAssembler()
+
     fun handle(envelope: Map<String, Any?>) {
         val type = envelope[MessageProtocol.Key.TYPE] as? String ?: return
+        if (type == MessageProtocol.Type.WORKOUT_PART) {
+            // No import and no ack until the last part is in.
+            partAssembler.add(envelope)?.let(::handle)
+            return
+        }
         if (type != MessageProtocol.Type.WORKOUT_COMPLETED) return
         val workout = GarminMessageCodec.decodeWorkoutCompleted(envelope) ?: run {
             println("⚠️ GarminImportService: malformed workout.completed envelope")
