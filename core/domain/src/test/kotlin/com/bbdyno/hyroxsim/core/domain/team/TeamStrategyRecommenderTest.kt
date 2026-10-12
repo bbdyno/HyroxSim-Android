@@ -4,6 +4,7 @@ import com.bbdyno.hyroxsim.core.domain.HyroxDivision
 import com.bbdyno.hyroxsim.core.domain.StationKind
 import com.bbdyno.hyroxsim.core.domain.pace.PaceDataLoader
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -146,5 +147,20 @@ class TeamStrategyRecommenderTest {
         val missed = strategy.unhonoredStationIndices[0]
         assertTrue(missed in listOf(index(StationKind.SledPush), index(StationKind.SledPull), index(StationKind.FarmersCarry)))
         assertNotEquals(2, assigned[missed])
+    }
+
+    // MARK: - 계획에 적용
+
+    @Test
+    fun recommendationAppliesToAPlan() {
+        val entry = TeamEntry.Doubles(HyroxDivision.MenOpenDouble)
+        val ref = reference(entry)
+        val strategy = TeamStrategyRecommender.recommend(entry, preferences(mapOf(StationKind.Rowing to 1)), ref)
+        val plan = TeamSplitPlan.balanced(entry, 4_500.0).settingStationShares(strategy.stationShares)
+
+        assertEquals(0.65, plan.share(index(StationKind.Rowing), 1), 1e-9)
+        assertFalse(plan.isBalanced)
+        val result = TeamSplitCalculator.result(plan, ref)
+        assertEquals(2, result.members.size)
     }
 }

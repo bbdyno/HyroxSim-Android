@@ -1,26 +1,33 @@
 package com.bbdyno.hyroxsim.core.domain.team
 
 import com.bbdyno.hyroxsim.core.domain.HyroxDivision
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
 /**
  * 팀 포맷.
  * - 더블스: 스테이션만 파트너끼리 나누고 런은 둘이 함께 뛴다.
  * - 릴레이: 1인당 2 × (1 km + 스테이션). 런도 자기 구간이다.
  */
+@Serializable
 enum class TeamFormat(val raw: String, val memberCount: Int) {
-    Doubles("doubles", 2),
-    Relay("relay", 4);
+    @SerialName("doubles") Doubles("doubles", 2),
+    @SerialName("relay") Relay("relay", 4);
 
     /** 런까지 나눠 뛰는 포맷인지. */
     val splitsRunning: Boolean get() = this == Relay
 }
 
 /** 릴레이 디비전. `HyroxDivision` 에 케이스를 더하지 않고 여기서만 표현한다. */
+@Serializable
 enum class RelayDivision(val raw: String) {
-    Men("men"),
-    Women("women"),
+    @SerialName("men") Men("men"),
+    @SerialName("women") Women("women"),
     /** 여자 2 + 남자 2. */
-    Mixed("mixed");
+    @SerialName("mixed") Mixed("mixed");
+
+    /** 팀원 수 (모든 릴레이 디비전이 4인). */
+    val memberCount: Int get() = 4
 
     val displayName: String
         get() = when (this) {
@@ -48,8 +55,14 @@ enum class RelayDivision(val raw: String) {
 }
 
 /** 팀이 어떤 자격으로 나가는지. 포맷과 디비전을 한 값으로 묶는다. */
+@Serializable
 sealed interface TeamEntry {
+    @Serializable
+    @SerialName("doubles")
     data class Doubles(val division: HyroxDivision) : TeamEntry
+
+    @Serializable
+    @SerialName("relay")
     data class Relay(val division: RelayDivision) : TeamEntry
 
     val format: TeamFormat
@@ -76,6 +89,12 @@ sealed interface TeamEntry {
             is Doubles -> division.displayName
             is Relay -> division.displayName
         }
+
+    /** 슬롯별 무게 기준 디비전. 더블스는 자기 디비전, 릴레이는 슬롯의 성별 Open. */
+    fun weightDivision(slot: Int): HyroxDivision = when (this) {
+        is Doubles -> division
+        is Relay -> division.weightDivision(slot)
+    }
 
     val defaultMemberNames: List<String> get() = (0 until memberCount).map(::defaultMemberName)
 
