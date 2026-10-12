@@ -23,6 +23,10 @@ class WorkoutRepository(private val dao: WorkoutDao) {
         return CompletedWorkoutMapper.fromEntities(w, segs)
     }
 
+    /** 구간까지 포함한 전체 기록, 최신순. 수준 판정·예상 기록 계산에 쓴다. */
+    suspend fun findAll(): List<CompletedWorkout> =
+        dao.allWorkouts().map { CompletedWorkoutMapper.fromEntities(it, dao.segmentsFor(it.id)) }
+
     fun observeAllSummaries(): Flow<List<WorkoutSummary>> =
         dao.observeAll().map { rows ->
             rows.map {

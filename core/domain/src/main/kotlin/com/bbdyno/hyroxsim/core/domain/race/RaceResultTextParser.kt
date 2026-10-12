@@ -122,8 +122,16 @@ object RaceResultTextParser {
         )
     }
 
-    /** "00:05:03", "1:03:29", "05:03" → 초. 글자 인식이 흔히 틀리는 O/o → 0, l/I → 1 을 되돌린다. */
-    fun seconds(text: String): Int? {
+    /**
+     * "00:05:03", "1:03:29", "05:03" → 초. 글자 인식이 흔히 틀리는 O/o → 0, l/I → 1 을 되돌린다.
+     *
+     * 시간 끝에 세로줄 부스러기가 붙어 나오기도 한다 (`00:02:41l` — 표의 칸 구분선). 그대로는
+     * 시간이 아니므로, 앞뒤의 그런 글자를 떼고 한 번 더 본다.
+     */
+    fun seconds(text: String): Int? =
+        parseTime(text) ?: text.trim().trim('l', 'I', '|', '!', '.', ',', ';', ' ').takeIf { it != text }?.let(::parseTime)
+
+    private fun parseTime(text: String): Int? {
         val cleaned = text
             .replace(" ", "")
             .replace("O", "0")
@@ -151,9 +159,11 @@ object RaceResultTextParser {
         if (letters.contains("totaltime") || letters == "total" || letters.contains("finishtime")) return Label.Total
         if (letters.contains("roxzone")) return Label.Roxzone
 
-        if (letters.contains("ski")) return Label.Station(StationKind.SkiErg)
-        if (letters.contains("sledpush")) return Label.Station(StationKind.SledPush)
-        if (letters.contains("sledpull")) return Label.Station(StationKind.SledPull)
+        // "SKI-ERG" 의 I 가 빠져 "SK-ERG" 로 읽히기도 한다.
+        if (letters.contains("ski") || letters.contains("skerg")) return Label.Station(StationKind.SkiErg)
+        // 끝 글자가 세로줄로 읽히는 일이 있다 ("Sled Pul|"). 앞부분만 맞으면 받는다.
+        if (letters.contains("sledpus")) return Label.Station(StationKind.SledPush)
+        if (letters.contains("sledpul")) return Label.Station(StationKind.SledPull)
         if (letters.contains("burpee")) return Label.Station(StationKind.BurpeeBroadJumps)
         if (letters.contains("farmer")) return Label.Station(StationKind.FarmersCarry)
         if (letters.contains("sandbag") || (letters.endsWith("lunges") && letters.length > 6)) {
@@ -216,5 +226,53 @@ object RaceResultTextParser {
             return "HYROX $year $rest"
         }
         return null
+    }
+}
+
+/** 글자 인식이 돌려준 낱말 하나. 좌표는 이미지 크기에 대한 비율. */
+data class RecognizedWord(val text: String, val x: Double, val y: Double, val w: Double, val h: Double)
+
+/**
+ * 인식 엔진이 한 줄로 묶어 준 낱말들을 파서가 기대하는 덩어리로 다시 나눈다.
+ *
+ * 파서는 "이름 덩어리" 와 "시간 덩어리" 가 따로 있다고 본다. 그런데 엔진에 따라 표의 한 행을
+ * 통째로 한 줄(`Running 2 00:04:00 23`)로 돌려주기도 한다. 그래서 줄 안에서 시간처럼 생긴
+ * 낱말은 따로 떼고, 나머지는 이어진 것끼리 묶는다. 글자 높이의 2.5배보다 넓게 벌어진 곳도
+ * 다른 칸으로 보고 끊는다 (순위 칸의 숫자가 이름에 붙지 않게).
+ */
+object RecognizedTextAssembler {
+
+    fun lines(recognizedLines: List<List<RecognizedWord>>): List<RecognizedTextLine> =
+        recognizedLines.flatMap(::split)
+
+    private fun split(words: List<RecognizedWord>): List<RecognizedTextLine> {
+        val out = mutableListOf<RecognizedTextLine>()
+        val run = mutableListOf<RecognizedWord>()
+
+        fun flush() {
+            if (run.isEmpty()) return
+            val left = run.minOf { it.x }
+            val top = run.minOf { it.y }
+            val right = run.maxOf { it.x + it.w }
+            val bottom = run.maxOf { it.y + it.h }
+            out += RecognizedTextLine(run.joinToString(" ") { it.text }, left, top, right - left, bottom - top)
+            run.clear()
+        }
+
+        for (word in words.sortedBy { it.x }) {
+            val isTime = RaceResultTextParser.seconds(word.text) != null
+            val previous = run.lastOrNull()
+            // 낱말 높이의 2.5배보다 멀리 떨어졌으면 다른 칸이다.
+            val wideGap = previous != null && word.x - (previous.x + previous.w) > maxOf(previous.h, word.h) * 2.5
+            if (isTime) {
+                flush()
+                out += RecognizedTextLine(word.text, word.x, word.y, word.w, word.h)
+            } else {
+                if (wideGap) flush()
+                run += word
+            }
+        }
+        flush()
+        return out
     }
 }

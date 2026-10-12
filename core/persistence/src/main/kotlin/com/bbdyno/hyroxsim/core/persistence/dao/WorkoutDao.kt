@@ -30,6 +30,9 @@ interface WorkoutDao {
     @Query("SELECT * FROM workout ORDER BY finishedAtEpochMs DESC")
     fun observeAll(): Flow<List<StoredWorkoutEntity>>
 
+    @Query("SELECT * FROM workout ORDER BY finishedAtEpochMs DESC")
+    suspend fun allWorkouts(): List<StoredWorkoutEntity>
+
     @Query("SELECT * FROM workout WHERE id = :id LIMIT 1")
     suspend fun findById(id: String): StoredWorkoutEntity?
 

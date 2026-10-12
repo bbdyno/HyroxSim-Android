@@ -30,7 +30,22 @@ data class WorkoutTemplate(
     val logicalSegments: List<WorkoutSegment>
         get() = segments.filter { it.type != SegmentType.RoxZone }
 
+    /** 세그먼트마다 목표 시간(초)을 입힌 사본. 길이가 다르면 그대로 돌려준다. */
+    fun withTargets(targetSeconds: List<Int>): WorkoutTemplate {
+        if (targetSeconds.size != segments.size) return this
+        return copy(
+            segments = segments.mapIndexed { index, segment ->
+                segment.copy(goalDurationSeconds = targetSeconds[index].toDouble())
+            },
+        )
+    }
+
     companion object {
+        const val BUILTIN_PREFIX = "builtin:"
+
+        /** 디비전 프리셋의 고정 ID. 화면 이동 키와 목표 저장 키로 같이 쓴다. */
+        fun builtInId(division: HyroxDivision): String = BUILTIN_PREFIX + division.raw
+
         /**
          * Canonical HYROX preset: 8×(Run + Station) with ROX Zone transitions
          * between every (run, station) and (station, run) pair. Totals 31 segments.
@@ -51,8 +66,14 @@ data class WorkoutTemplate(
                     )
                 }
             }
+            // 프리셋은 저장하지 않고 매번 조립한다. ID 가 매번 달라지면 저장해 둔 목표를 다시
+            // 찾을 수 없으므로 템플릿과 세그먼트 ID 를 디비전에서 고정으로 만든다.
+            val templateId = builtInId(division)
             val materialized = materialize(logical, usesRoxZone = true)
+                .mapIndexed { index, segment -> segment.copy(id = "$templateId#$index") }
             return WorkoutTemplate(
+                id = templateId,
+                createdAtEpochMs = 0L,
                 name = "HYROX ${division.displayName}",
                 division = division,
                 segments = materialized,
