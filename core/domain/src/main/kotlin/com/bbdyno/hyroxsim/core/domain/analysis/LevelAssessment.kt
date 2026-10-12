@@ -103,10 +103,11 @@ object LevelAssessor {
 
     /**
      * @param ageGroup 데이터의 연령대 표기. 없거나 그 연령대 곡선이 없으면 전체 순위만 낸다.
-     * @return 데이터셋이 디비전을 모르거나 곡선이 비정상이면 null.
+     * @return 데이터셋이 디비전을 모르거나 곡선이 비정상이면, 또는 실제 대회에서 나올 수 없는
+     *   기록([MIN_PLAUSIBLE_FINISH_SECONDS] 미만)이면 null.
      */
     fun assess(finishSeconds: Double, dataset: PaceDataset, ageGroup: String? = null): LevelAssessment? {
-        if (finishSeconds <= 0) return null
+        if (!isPlausibleFinish(finishSeconds)) return null
         val division = dataset.division ?: return null
         val overall = PercentileCurve.of(dataset.gridP, dataset.overallS) ?: return null
         val standing = overall.topPercent(finishSeconds)
@@ -223,7 +224,7 @@ object WeaknessDiagnoser {
 
         // 일시정지를 뺀 시간으로 비교한다. 구간 합과 순위가 같은 기준이어야 한다.
         val total = workout.segments.sumOf { it.activeSeconds }
-        if (total <= 0) return null
+        if (!isPlausibleFinish(total)) return null
         val finish = overall.topPercent(total).value
 
         val items = mutableListOf<WeaknessItem>()

@@ -50,3 +50,14 @@ internal val SegmentRecord.activeSeconds: Double get() = activeDurationMs / 1000
 
 /** 일시정지를 뺀 전체 시간(초). */
 val CompletedWorkout.totalActiveSeconds: Double get() = totalActiveDurationMs / 1000.0
+
+/**
+ * 공식 코스 완주 기록으로 볼 수 있는 가장 짧은 시간(초).
+ *
+ * 세계 기록도 50분대다. 이보다 짧은 "완주" 는 화면을 넘겨 본 것이거나 시계가 잘못된 것이라
+ * 순위·약점·예상 기록의 근거로 쓰지 않는다.
+ */
+const val MIN_PLAUSIBLE_FINISH_SECONDS: Double = 30.0 * 60.0
+
+/** 실제 대회에서 나올 수 있는 완주 시간인지. */
+fun isPlausibleFinish(seconds: Double): Boolean = seconds >= MIN_PLAUSIBLE_FINISH_SECONDS

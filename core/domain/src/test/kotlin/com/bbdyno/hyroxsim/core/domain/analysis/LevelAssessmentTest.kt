@@ -218,4 +218,21 @@ class LevelAssessmentTest {
             .build(name = "Custom")
         assertNull(WeaknessDiagnoser.diagnose(custom, dataset))
     }
+
+    // MARK: - 말이 안 되는 기록
+
+    @Test
+    fun implausiblyShortFinishIsNotAssessed() {
+        assertNull(LevelAssessor.assess(62.0, dataset))
+        assertNull(LevelAssessor.assess(MIN_PLAUSIBLE_FINISH_SECONDS - 1, dataset))
+        assertNotNull(LevelAssessor.assess(MIN_PLAUSIBLE_FINISH_SECONDS, dataset))
+    }
+
+    @Test
+    fun implausiblyShortRaceIsNotDiagnosed() {
+        // 화면만 넘겨 62초 만에 "완주" 한 공식 코스.
+        val tapped = makeRace(runningSeconds = 30.0, stationSeconds = List(8) { 4.0 })
+        assertTrue(tapped.isStandardHyroxCourse)
+        assertNull(WeaknessDiagnoser.diagnose(tapped, dataset))
+    }
 }

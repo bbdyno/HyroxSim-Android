@@ -52,7 +52,7 @@ object FinishPredictor {
         val cutoff = nowEpochMs - LOOKBACK_DAYS * DAY_MS
         val races = workouts
             .filter { it.division == division && it.finishedAtEpochMs >= cutoff && it.finishedAtEpochMs <= nowEpochMs }
-            .filter { it.isStandardHyroxCourse && it.totalActiveSeconds > 0 }
+            .filter { it.isStandardHyroxCourse && isPlausibleFinish(it.totalActiveSeconds) }
             .sortedByDescending { it.finishedAtEpochMs }
         val latest = races.firstOrNull() ?: return null
 

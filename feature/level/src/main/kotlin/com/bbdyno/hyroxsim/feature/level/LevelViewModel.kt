@@ -12,6 +12,7 @@ import com.bbdyno.hyroxsim.core.domain.analysis.LevelAssessor
 import com.bbdyno.hyroxsim.core.domain.analysis.WeaknessDiagnoser
 import com.bbdyno.hyroxsim.core.domain.analysis.WeaknessDiagnosis
 import com.bbdyno.hyroxsim.core.domain.analysis.WeaknessItem
+import com.bbdyno.hyroxsim.core.domain.analysis.isPlausibleFinish
 import com.bbdyno.hyroxsim.core.domain.analysis.isStandardHyroxCourse
 import com.bbdyno.hyroxsim.core.domain.analysis.totalActiveSeconds
 import com.bbdyno.hyroxsim.core.domain.pace.PaceDataset
@@ -90,7 +91,10 @@ class LevelViewModel @Inject constructor(
             val workout = when {
                 workoutId != null -> all.firstOrNull { it.id == workoutId }
                 raceId != null -> races.find(raceId)?.asCompletedWorkout()
-                else -> all.firstOrNull { it.isStandardHyroxCourse && it.division != null }
+                // 화면만 넘겨 본 기록은 건너뛰고 실제로 달린 가장 최근 기록을 쓴다.
+                else -> all.firstOrNull {
+                    it.isStandardHyroxCourse && it.division != null && isPlausibleFinish(it.totalActiveSeconds)
+                }
             }
             val division = workout?.division
             val data = division?.let(paceData::dataset)

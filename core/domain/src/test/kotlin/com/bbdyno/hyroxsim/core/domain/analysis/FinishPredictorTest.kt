@@ -123,4 +123,13 @@ class FinishPredictorTest {
         val prediction = FinishPredictor.predict(listOf(race(5400.0, 7.0)), men, dataset = other, nowEpochMs = now)!!
         assertNull(prediction.topPercent)
     }
+
+    @Test
+    fun implausiblyShortRacesAreIgnored() {
+        // 62초짜리 "완주" 는 근거가 되지 못한다.
+        assertNull(predict(listOf(race(62.0, 1.0))))
+        val prediction = predict(listOf(race(62.0, 1.0), race(5400.0, 10.0)))!!
+        assertEquals(5400.0, prediction.seconds, 0.001)
+        assertEquals(1, prediction.basedOn)
+    }
 }
