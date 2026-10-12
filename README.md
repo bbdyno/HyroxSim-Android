@@ -54,6 +54,7 @@ Android Studio Koala+ (2024.1+) 권장.
 adb shell am start -S -n com.bbdyno.app.HyroxSim/com.bbdyno.hyroxsim.MainActivity \
     --es debug_tier subscriber     # free | subscriber | real
     --ez debug_plans true          # Play 에 못 닿을 때 예시 요금제로 페이월 배치 확인
+    --es debug_seed menOpenSingle  # 그 디비전의 예시 완주 기록 5건 (80~95분) — 진행 추이·시즌 리포트 확인용
 ```
 
 설정 화면 맨 아래 `DEBUG · TIER OVERRIDE` 에서도 바꿀 수 있다. 릴리스 빌드는 둘 다 무시한다.

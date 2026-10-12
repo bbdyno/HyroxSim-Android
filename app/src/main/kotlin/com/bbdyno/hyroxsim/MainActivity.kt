@@ -32,6 +32,7 @@ import androidx.navigation.navArgument
 import com.bbdyno.hyroxsim.core.billing.SubscriptionRepository
 import com.bbdyno.hyroxsim.core.design.HyroxColors
 import com.bbdyno.hyroxsim.core.design.HyroxTheme
+import com.bbdyno.hyroxsim.core.domain.HyroxDivision
 import com.bbdyno.hyroxsim.core.domain.subscription.AccessTier
 import com.bbdyno.hyroxsim.core.domain.subscription.PremiumFeature
 import com.bbdyno.hyroxsim.feature.active.ActiveWorkoutRoute
@@ -51,7 +52,11 @@ import com.bbdyno.hyroxsim.feature.settings.SettingsRoute
 import com.bbdyno.hyroxsim.feature.summary.SummaryRoute
 import com.bbdyno.hyroxsim.nav.Route
 import com.bbdyno.hyroxsim.sync.garmin.GarminBridge
+import com.bbdyno.hyroxsim.core.persistence.repository.WorkoutRepository
+import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -59,6 +64,7 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var garminBridge: GarminBridge
     @Inject lateinit var subscription: SubscriptionRepository
+    @Inject lateinit var workouts: WorkoutRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -84,6 +90,7 @@ class MainActivity : ComponentActivity() {
      *     adb shell am start -n com.bbdyno.app.HyroxSim/com.bbdyno.hyroxsim.MainActivity \
      *         --es debug_tier subscriber      # free | subscriber | real
      *         --ez debug_plans true           # Play 에 못 닿을 때 예시 요금제로 페이월 배치 확인
+     *         --es debug_seed menOpenSingle   # 그 디비전의 예시 완주 기록 5건 (80~95분)
      *
      * 릴리스 빌드에서는 읽지 않는다 (저장소도 따로 무시한다).
      */
@@ -96,6 +103,12 @@ class MainActivity : ComponentActivity() {
         }
         if (intent.hasExtra(EXTRA_DEBUG_PLANS)) {
             subscription.debugSamplePlans = intent.getBooleanExtra(EXTRA_DEBUG_PLANS, false)
+        }
+        // 예시 완주 기록 5건 (값은 디비전 raw, 예: menOpenSingle).
+        HyroxDivision.fromRaw(intent.getStringExtra(EXTRA_DEBUG_SEED) ?: "")?.let { division ->
+            lifecycleScope.launch(Dispatchers.IO) {
+                DebugSeeder.races(division, System.currentTimeMillis()).forEach { workouts.save(it) }
+            }
         }
     }
 
@@ -115,6 +128,7 @@ class MainActivity : ComponentActivity() {
     private companion object {
         const val EXTRA_DEBUG_TIER = "debug_tier"
         const val EXTRA_DEBUG_PLANS = "debug_plans"
+        const val EXTRA_DEBUG_SEED = "debug_seed"
     }
 }
 
