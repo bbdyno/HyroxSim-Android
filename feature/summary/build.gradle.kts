@@ -33,4 +33,8 @@ dependencies {
     implementation(libs.hilt.navigation.compose)
     ksp(libs.hilt.compiler)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    // 공유 카드: 구독 게이트, 순위(상위 %), 고르는 화면의 뒤로 가기.
+    implementation(project(":core:billing"))
+    implementation(project(":core:pacedata"))
+    implementation(libs.androidx.activity.compose)
 }

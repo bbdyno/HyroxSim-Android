@@ -21,4 +21,12 @@
     <string name="summary_level_caption">マイレベル</string>
     <string name="summary_level_row">マイレベルを見る</string>
     <string name="summary_level_hint">実際のレース結果と比べ、全体・年代別の上位何%かを表示します。</string>
+    <string name="share_template_classic">サマリー</string>
+    <string name="share_template_big_number">ストーリー</string>
+    <string name="share_template_splits">スプリット</string>
+    <string name="share_running">ラン + ロックスゾーン</string>
+    <string name="share_finish">フィニッシュ</string>
+    <string name="share_tagline">HYROX SIM で記録</string>
+    <string name="share_goal_format">目標 %1$s</string>
+    <string name="share_top_format">上位 %1$s</string>
 </resources>

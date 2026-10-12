@@ -21,4 +21,12 @@
     <string name="summary_level_caption">My Level</string>
     <string name="summary_level_row">SEE MY LEVEL</string>
     <string name="summary_level_hint">See your percentile against real race results, overall and in your age group.</string>
+    <string name="share_template_classic">Summary</string>
+    <string name="share_template_big_number">Story</string>
+    <string name="share_template_splits">Splits</string>
+    <string name="share_running">RUNNING + ROXZONE</string>
+    <string name="share_finish">Finish</string>
+    <string name="share_tagline">Simulated with HYROX SIM</string>
+    <string name="share_goal_format">Goal %1$s</string>
+    <string name="share_top_format">Top %1$s</string>
 </resources>

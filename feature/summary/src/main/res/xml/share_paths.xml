@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 공유 이미지를 쓰는 cacheDir/share/ 만 내보낸다. -->
+<paths>
+    <cache-path name="share" path="share/" />
+</paths>

@@ -245,6 +245,7 @@ private fun HyroxRootNav(subscription: SubscriptionRepository) {
                 workoutId = workoutId,
                 onBack = { navController.popBackStack() },
                 onOpenLevel = { openPremium(PremiumFeature.LevelAssessment, Route.level(workoutId = it)) },
+                onOpenPaywall = ::openPaywall,
             )
         }
         composable(

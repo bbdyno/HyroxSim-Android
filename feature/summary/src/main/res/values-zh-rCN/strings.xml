@@ -21,4 +21,12 @@
     <string name="summary_level_caption">我的水平</string>
     <string name="summary_level_row">查看我的水平</string>
     <string name="summary_level_hint">与真实比赛成绩对比，显示你在总体和年龄组中的百分位。</string>
+    <string name="share_template_classic">摘要</string>
+    <string name="share_template_big_number">快拍</string>
+    <string name="share_template_splits">分段</string>
+    <string name="share_running">跑步 + ROXZONE</string>
+    <string name="share_finish">完赛</string>
+    <string name="share_tagline">由 HYROX SIM 记录</string>
+    <string name="share_goal_format">目标 %1$s</string>
+    <string name="share_top_format">前 %1$s</string>
 </resources>

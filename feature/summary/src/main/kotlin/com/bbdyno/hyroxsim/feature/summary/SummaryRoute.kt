@@ -1,6 +1,5 @@
 package com.bbdyno.hyroxsim.feature.summary
 
-import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,9 +15,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -43,6 +44,7 @@ import com.bbdyno.hyroxsim.core.domain.CompletedWorkout
 import com.bbdyno.hyroxsim.core.domain.ResultBlock
 import com.bbdyno.hyroxsim.core.domain.analysis.isStandardHyroxCourse
 import com.bbdyno.hyroxsim.core.domain.resultBlocks
+import com.bbdyno.hyroxsim.core.domain.subscription.PremiumFeature
 import java.text.DateFormat
 import java.util.Date
 import com.bbdyno.hyroxsim.core.design.R as DesignR
@@ -57,14 +59,29 @@ fun SummaryRoute(
     onBack: () -> Unit,
     onOpenLevel: (workoutId: String) -> Unit,
     modifier: Modifier = Modifier,
+    onOpenPaywall: (PremiumFeature) -> Unit = {},
     vm: SummaryViewModel = hiltViewModel(),
 ) {
     val ui by vm.ui.collectAsState()
-    val context = LocalContext.current
+    val gate by vm.gate.collectAsState()
     LaunchedEffect(workoutId) { vm.load(workoutId) }
 
     val workout = ui.workout
     val shareTitle = stringResource(R.string.summary_share)
+    // 공유 레이아웃을 고르는 화면. 페이월에 다녀와도 열려 있게 저장한다.
+    var pickingShare by rememberSaveable { mutableStateOf(false) }
+    if (pickingShare && workout != null) {
+        SharePicker(
+            workout = workout,
+            topPercent = ui.topPercent,
+            gate = gate,
+            shareText = shareText(workout),
+            onClose = { pickingShare = false },
+            onOpenPaywall = { onOpenPaywall(PremiumFeature.ShareTemplates) },
+            modifier = modifier,
+        )
+        return
+    }
     HyroxScreen(
         title = stringResource(R.string.summary_title),
         onBack = onBack,
@@ -72,13 +89,10 @@ fun SummaryRoute(
         modifier = modifier.testTag("summary"),
         actions = {
             if (workout != null) {
-                TextAction(shareTitle, {
-                    val intent = Intent(Intent.ACTION_SEND).apply {
-                        type = "text/plain"
-                        putExtra(Intent.EXTRA_TEXT, shareText(workout))
-                    }
-                    context.startActivity(Intent.createChooser(intent, shareTitle))
-                }, color = HyroxColors.Accent)
+                TextAction(
+                    shareTitle, { pickingShare = true },
+                    color = HyroxColors.Accent, modifier = Modifier.testTag("summary_share"),
+                )
             }
         },
     ) {
