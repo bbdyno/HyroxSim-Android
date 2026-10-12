@@ -17,4 +17,8 @@
     <string name="goal_saved_not_paired">已保存。未配对手表。</string>
     <string name="goal_saved_sync_failed">已保存到此手机。发送到 Garmin 失败。</string>
     <string name="goal_save_failed">无法保存目标。</string>
+    <string name="goal_data_range_hint">数据范围 %1$s – %2$s</string>
+    <string name="goal_warning_too_fast">目标快于数据范围。可规划的最快目标为 %s。</string>
+    <string name="goal_warning_too_slow">目标慢于数据范围。可规划的最慢目标为 %s。</string>
+    <string name="goal_warning_unbalanced">无法精确分配该目标，请选择相近的时间。</string>
 </resources>

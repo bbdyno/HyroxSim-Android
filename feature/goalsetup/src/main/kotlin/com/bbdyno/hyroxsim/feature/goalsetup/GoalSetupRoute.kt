@@ -35,6 +35,7 @@ import com.bbdyno.hyroxsim.core.design.HyroxType
 import com.bbdyno.hyroxsim.core.design.OutlineButton
 import com.bbdyno.hyroxsim.core.design.PrimaryButton
 import com.bbdyno.hyroxsim.core.design.SectionCaption
+import com.bbdyno.hyroxsim.core.domain.RangeStatus
 import com.bbdyno.hyroxsim.core.domain.planBlocks
 import java.text.NumberFormat
 import com.bbdyno.hyroxsim.core.design.R as DesignR
@@ -89,7 +90,7 @@ fun GoalSetupRoute(
                     },
                 ),
                 onClick = { vm.onSave(onBack) },
-                enabled = !ui.saving && template != null,
+                enabled = !ui.saving && ui.canSave,
                 modifier = Modifier.testTag("goal_save"),
             )
         },
@@ -101,6 +102,19 @@ fun GoalSetupRoute(
 
         Caption(template.name, size = 11, tracking = 1.2, modifier = Modifier.padding(top = 20.dp))
         Caption(stringResource(R.string.goal_finish_time), color = HyroxColors.Accent, modifier = Modifier.padding(top = 14.dp))
+        // 이 화면이 계획할 수 있는 구간을 먼저 알려 준다.
+        ui.plan?.goalRange?.let { range ->
+            Text(
+                stringResource(
+                    R.string.goal_data_range_hint,
+                    HyroxFormat.hms(range.minTotalS.toDouble()),
+                    HyroxFormat.hms(range.maxTotalS.toDouble()),
+                ),
+                style = HyroxType.body(11),
+                color = HyroxColors.TextTertiary,
+                modifier = Modifier.padding(top = 4.dp),
+            )
+        }
         FitText(
             HyroxFormat.hms(ui.totalSeconds.toDouble()),
             style = HyroxType.bigNumber(72),
@@ -120,6 +134,26 @@ fun GoalSetupRoute(
             listOf(-300 to "−5:00", -60 to "−1:00", 60 to "+1:00", 300 to "+5:00").forEach { (delta, label) ->
                 OutlineButton(label, { vm.onNudge(delta) }, Modifier.weight(1f), height = 40.dp)
             }
+        }
+
+        // 데이터 범위를 벗어났거나 분배가 목표에 못 맞은 경우의 경고. 이때는 저장할 수 없다.
+        val warning = when (ui.rangeStatus) {
+            RangeStatus.FasterThanData -> ui.plan?.goalRange?.let {
+                stringResource(R.string.goal_warning_too_fast, HyroxFormat.hms(it.minTotalS.toDouble()))
+            }
+            RangeStatus.SlowerThanData -> ui.plan?.goalRange?.let {
+                stringResource(R.string.goal_warning_too_slow, HyroxFormat.hms(it.maxTotalS.toDouble()))
+            }
+            RangeStatus.InRange, null ->
+                if (ui.isUnbalanced) stringResource(R.string.goal_warning_unbalanced) else null
+        }
+        if (warning != null) {
+            Text(
+                warning,
+                style = HyroxType.body(12, FontWeight.SemiBold),
+                color = HyroxColors.Destructive,
+                modifier = Modifier.fillMaxWidth().padding(top = 10.dp).testTag("goal_range_warning"),
+            )
         }
 
         ui.topPercent?.let { topPercent ->

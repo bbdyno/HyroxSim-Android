@@ -17,4 +17,8 @@
     <string name="goal_saved_not_paired">Saved. No watch is paired.</string>
     <string name="goal_saved_sync_failed">Saved on this phone. Sending to Garmin failed.</string>
     <string name="goal_save_failed">Couldn\'t save the goal.</string>
+    <string name="goal_data_range_hint">Data covers %1$s – %2$s</string>
+    <string name="goal_warning_too_fast">Faster than the data. The fastest goal we can plan is %s.</string>
+    <string name="goal_warning_too_slow">Slower than the data. The slowest goal we can plan is %s.</string>
+    <string name="goal_warning_unbalanced">This goal cannot be split exactly. Pick a nearby time.</string>
 </resources>

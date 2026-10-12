@@ -17,4 +17,8 @@
     <string name="goal_saved_not_paired">저장했습니다. 연결된 워치가 없습니다.</string>
     <string name="goal_saved_sync_failed">이 휴대폰에 저장했습니다. 가민 전송은 실패했습니다.</string>
     <string name="goal_save_failed">목표를 저장하지 못했습니다.</string>
+    <string name="goal_data_range_hint">데이터 범위 %1$s – %2$s</string>
+    <string name="goal_warning_too_fast">데이터보다 빠른 목표입니다. 계획할 수 있는 가장 빠른 목표는 %s 입니다.</string>
+    <string name="goal_warning_too_slow">데이터보다 느린 목표입니다. 계획할 수 있는 가장 느린 목표는 %s 입니다.</string>
+    <string name="goal_warning_unbalanced">이 목표는 정확히 분배할 수 없습니다. 근처 시간을 골라 주세요.</string>
 </resources>

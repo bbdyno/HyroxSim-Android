@@ -17,4 +17,8 @@
     <string name="goal_saved_not_paired">保存しました。ウォッチは未接続です。</string>
     <string name="goal_saved_sync_failed">このスマートフォンに保存しました。Garminへの送信に失敗しました。</string>
     <string name="goal_save_failed">目標を保存できませんでした。</string>
+    <string name="goal_data_range_hint">データ範囲 %1$s – %2$s</string>
+    <string name="goal_warning_too_fast">データより速い目標です。設定できる最速の目標は %s です。</string>
+    <string name="goal_warning_too_slow">データより遅い目標です。設定できる最遅の目標は %s です。</string>
+    <string name="goal_warning_unbalanced">この目標は正確に配分できません。近い時間を選んでください。</string>
 </resources>

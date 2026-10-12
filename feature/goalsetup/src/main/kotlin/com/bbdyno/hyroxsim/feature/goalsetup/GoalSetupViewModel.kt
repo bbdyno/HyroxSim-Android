@@ -6,6 +6,7 @@ import com.bbdyno.hyroxsim.core.domain.HyroxDivision
 import com.bbdyno.hyroxsim.core.domain.PacePlan
 import com.bbdyno.hyroxsim.core.domain.PacePlanner
 import com.bbdyno.hyroxsim.core.domain.PaceReference
+import com.bbdyno.hyroxsim.core.domain.RangeStatus
 import com.bbdyno.hyroxsim.core.domain.StationKind
 import com.bbdyno.hyroxsim.core.domain.WorkoutTemplate
 import com.bbdyno.hyroxsim.core.persistence.repository.Goal
@@ -19,6 +20,8 @@ import com.bbdyno.hyroxsim.core.design.HyroxLabels
 import com.bbdyno.hyroxsim.core.domain.BuiltInTemplates
 import com.bbdyno.hyroxsim.core.domain.SegmentType
 import com.bbdyno.hyroxsim.core.domain.WorkoutSegment
+import com.bbdyno.hyroxsim.core.domain.isStandardHyroxCourse
+import com.bbdyno.hyroxsim.core.domain.planBlocks
 import com.bbdyno.hyroxsim.core.domain.pace.PaceInterpolation
 import com.bbdyno.hyroxsim.core.domain.analysis.LevelAssessor
 import com.bbdyno.hyroxsim.core.pacedata.PaceDataRepository
@@ -50,7 +53,20 @@ data class GoalSetupUiState(
     /** 고를 수 있는 목표 범위(초). 공식 코스는 30~150분, 짧은 세션은 기본 구성의 0.4~2.5배. */
     val minSeconds: Int = 30 * 60,
     val maxSeconds: Int = 150 * 60,
-)
+) {
+    /**
+     * 대회 데이터 계획이 있을 때 목표가 데이터 범위 안인지. 계획이 없는 구성(공식 코스가 아님)은
+     * 범위라는 것이 없으므로 null.
+     */
+    val rangeStatus: RangeStatus? get() = plan?.rangeStatus
+
+    /** 구간 목표의 합이 목표 시간에 정확히 닿지 못한 계획인가 (범위 안인데도). */
+    val isUnbalanced: Boolean
+        get() = plan != null && plan.rangeStatus == RangeStatus.InRange && plan.computedTotal != plan.goalTotalS
+
+    /** 저장해도 되는 상태인가. 외삽된 계획은 스플릿이 지어낸 값이라 저장하지 않는다. */
+    val canSave: Boolean get() = template != null && (plan?.isApplicable ?: true)
+}
 
 enum class GoalSaveStatus { SavedAndSynced, SavedNotPaired, SavedSyncFailed, Failed }
 
@@ -83,13 +99,14 @@ class GoalSetupViewModel @Inject constructor(
                 ?: return@launch
             val existing = goals.find(template.id)
             val estimate = template.estimatedDurationSeconds.toInt()
-            // 공식 코스(8런 + 8스테이션)만 대회 데이터로 계획한다. 나머지는 기본 구성을 비율로 늘린다.
-            usesRaceData = template.division != null && template.stationCount == 8 &&
-                template.segments.count { it.type == SegmentType.Run } == 8
+            // 공식 코스(1km 런 8개 + 공식 스테이션 8개, 경기 순서)만 대회 데이터로 계획한다.
+            // 나머지는 기본 구성을 비율로 늘린다.
+            usesRaceData = template.division != null && template.isStandardHyroxCourse
             range = if (usesRaceData) (30 * 60)..(150 * 60)
             else maxOf(60, (estimate * 0.4).toInt())..maxOf(120, (estimate * 2.5).toInt())
             val totalSec = (existing?.targetTotalMs?.div(1000)?.toInt())
-                ?: (if (usesRaceData) template.division?.let(PaceReference::referenceTotalSeconds) else null)
+                // 한 번도 목표를 정한 적이 없으면 이 디비전의 중앙값에서 출발한다 (iOS 와 같다).
+                ?: (if (usesRaceData) template.division?.let { planner.medianGoalSeconds(it) ?: PaceReference.referenceTotalSeconds(it) } else null)
                 ?: estimate
             _ui.value = recompute(template, totalSec.coerceIn(range))
         }
@@ -112,6 +129,8 @@ class GoalSetupViewModel @Inject constructor(
     fun onSave(onDone: () -> Unit) {
         val state = _ui.value
         val template = state.template ?: return
+        // 데이터 밖으로 외삽된 계획은 저장하지 않는다 (iOS 의 Apply 비활성화와 같다).
+        if (!state.canSave) return
         viewModelScope.launch {
             _ui.value = state.copy(saving = true, status = null)
             runCatching {
@@ -208,53 +227,44 @@ class GoalSetupViewModel @Inject constructor(
     }
 
     /**
-     * Map the computed plan onto the template's actual segment list.
+     * 계획을 템플릿의 실제 구간 목록에 옮긴다.
      *
-     * Plan's `runTimes[i]` = Run + surrounding ROX zone budget (how
-     * `targetRun = goalTotalS - stnTotal` resolves). We split each lap's
-     * total using `plan.roxFraction` and distribute the rox portion evenly
-     * across all ROX zone segments of that lap.
-     *
-     * Lap boundaries are "Run → next Run (or end of list)", so this works
-     * for the canonical 31-segment layout as well as custom templates.
+     * `plan.runTimes[i]` 는 런 블록 i 의 목표다: `[스테이션 i−1 퇴장] → Run i → [스테이션 i 입장]`.
+     * 화면의 띠·표가 쓰는 [planBlocks] 와 같은 묶음이라, 블록마다 록스존 몫
+     * ([PacePlan.blockRoxSeconds]) 을 그 블록의 록스존 구간에 고르게 나누고 나머지를 런에 준다.
+     * 록스존을 쓰지 않는 구성이면 블록 목표가 통째로 런에 간다.
      */
     private fun resolvePerSegment(template: WorkoutTemplate, plan: PacePlan): List<Int> {
         val segments = template.segments
         val result = IntArray(segments.size)
+        var runBlock = 0
 
-        // Walk segments grouping by lap (Run..next Run exclusive).
-        var lap = -1
-        var currentLapStart = -1
-
-        fun flushLap(lapEndExclusive: Int) {
-            if (currentLapStart < 0) return
-            val lapRange = currentLapStart until lapEndExclusive
-            val runTotal = plan.runTimes.getOrNull(lap) ?: 0
-            val (runPure, roxBudget) = plan.splitRunRox(runTotal)
-            val roxCount = lapRange.count {
-                segments[it].type == com.bbdyno.hyroxsim.core.domain.SegmentType.RoxZone
-            }
-            val perRox = if (roxCount > 0) roxBudget / roxCount else 0
-            for (idx in lapRange) {
-                result[idx] = when (segments[idx].type) {
-                    com.bbdyno.hyroxsim.core.domain.SegmentType.Run -> runPure
-                    com.bbdyno.hyroxsim.core.domain.SegmentType.RoxZone -> perRox
-                    com.bbdyno.hyroxsim.core.domain.SegmentType.Station -> {
-                        val raw = segments[idx].stationKind?.raw
-                        plan.stationTimes[raw] ?: (plan.stationTotal / 8)
-                    }
-                }
-            }
+        fun spread(total: Int, indices: List<Int>) {
+            if (indices.isEmpty()) return
+            val each = total.toDouble() / indices.size
+            PaceInterpolation.apportion(indices.map { each }, total)
+                .forEachIndexed { offset, seconds -> result[indices[offset]] = seconds }
         }
 
-        for ((i, seg) in segments.withIndex()) {
-            if (seg.type == com.bbdyno.hyroxsim.core.domain.SegmentType.Run) {
-                flushLap(i)
-                lap++
-                currentLapStart = i
+        for (block in template.planBlocks) {
+            if (block.isStation) {
+                val index = block.segmentIndices.first()
+                val raw = segments[index].stationKind?.raw
+                result[index] = plan.stationTimes[raw] ?: (plan.stationTotal / 8)
+                continue
             }
+            val total = plan.runTimes.getOrNull(runBlock) ?: 0
+            val runs = block.segmentIndices.filter { segments[it].type == SegmentType.Run }
+            val zones = block.segmentIndices.filter { segments[it].type == SegmentType.RoxZone }
+            val rox = when {
+                zones.isEmpty() -> 0
+                runs.isEmpty() -> total
+                else -> plan.blockRoxSeconds(runBlock)
+            }
+            spread(rox, zones)
+            spread(total - rox, runs)
+            runBlock++
         }
-        flushLap(segments.size)
         return result.toList()
     }
 }

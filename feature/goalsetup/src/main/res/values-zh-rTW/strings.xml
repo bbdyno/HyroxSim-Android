@@ -17,4 +17,8 @@
     <string name="goal_saved_not_paired">已儲存。未配對手錶。</string>
     <string name="goal_saved_sync_failed">已儲存到此手機。傳送到 Garmin 失敗。</string>
     <string name="goal_save_failed">無法儲存目標。</string>
+    <string name="goal_data_range_hint">資料範圍 %1$s – %2$s</string>
+    <string name="goal_warning_too_fast">目標快於資料範圍。可規劃的最快目標為 %s。</string>
+    <string name="goal_warning_too_slow">目標慢於資料範圍。可規劃的最慢目標為 %s。</string>
+    <string name="goal_warning_unbalanced">無法精確分配此目標，請選擇相近的時間。</string>
 </resources>
