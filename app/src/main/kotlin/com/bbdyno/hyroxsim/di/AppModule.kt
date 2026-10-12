@@ -3,6 +3,7 @@ package com.bbdyno.hyroxsim.di
 import android.content.Context
 import com.bbdyno.hyroxsim.core.domain.PacePlanner
 import com.bbdyno.hyroxsim.core.persistence.HyroxDatabase
+import com.bbdyno.hyroxsim.core.persistence.WorkoutCheckpointStore
 import com.bbdyno.hyroxsim.core.persistence.dao.GoalDao
 import com.bbdyno.hyroxsim.core.persistence.dao.TemplateDao
 import com.bbdyno.hyroxsim.core.persistence.dao.WorkoutDao
@@ -38,6 +39,11 @@ object AppModule {
 
     @Provides
     fun provideGoalDao(db: HyroxDatabase): GoalDao = db.goalDao()
+
+    @Provides
+    @Singleton
+    fun provideCheckpointStore(@ApplicationContext context: Context): WorkoutCheckpointStore =
+        WorkoutCheckpointStore(context)
 
     @Provides
     @Singleton

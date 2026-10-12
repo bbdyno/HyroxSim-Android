@@ -71,7 +71,20 @@ class RealGarminBridge(context: Context) : GarminBridge,
 
     private val appUuid: UUID = UUID.fromString("ab20831c-3cc3-a8f6-b692-02dd7e0ca823")
 
+    private var isInitializing: Boolean = false
+
     init {
+        initializeSdk()
+    }
+
+    /**
+     * Also called again after `onSdkShutDown` / an init error: the SDK
+     * drops its service binding when Garmin Connect is updated or killed,
+     * and nothing brings it back on its own.
+     */
+    private fun initializeSdk() {
+        if (isSdkReady || isInitializing) return
+        isInitializing = true
         try {
             // autoUI=false: otherwise the SDK tries to pop its own
             // "install Garmin Connect" dialog with the application context,
@@ -79,6 +92,7 @@ class RealGarminBridge(context: Context) : GarminBridge,
             // companion app. Our Settings screen handles messaging.
             ciq.initialize(appCtx, false, this)
         } catch (e: Exception) {
+            isInitializing = false
             println("⚠️ GarminBridge init failed: $e")
         }
     }
@@ -91,6 +105,7 @@ class RealGarminBridge(context: Context) : GarminBridge,
 
     override fun requestDeviceSelection() {
         if (!isSdkReady) {
+            initializeSdk()
             println("⚠️ GarminBridge: SDK not ready — is Garmin Connect Mobile installed?")
             return
         }
@@ -129,6 +144,11 @@ class RealGarminBridge(context: Context) : GarminBridge,
 
     override fun sendHello(appVersion: String) {
         lastAppVersion = appVersion
+        if (!isSdkReady) {
+            // onSdkReady reconnects, and the reconnect resends hello.
+            initializeSdk()
+            return
+        }
         sendEnvelope(
             GarminMessageCodec.makeEnvelope(
                 type = MessageProtocol.Type.HELLO,
@@ -155,6 +175,7 @@ class RealGarminBridge(context: Context) : GarminBridge,
     // MARK: - ConnectIQListener
 
     override fun onSdkReady() {
+        isInitializing = false
         isSdkReady = true
         runCatching {
             val paired = ciq.knownDevices ?: emptyList()
@@ -163,12 +184,17 @@ class RealGarminBridge(context: Context) : GarminBridge,
     }
 
     override fun onInitializeError(status: ConnectIQ.IQSdkErrorStatus?) {
+        isInitializing = false
         isSdkReady = false
         println("⚠️ GarminBridge init error: $status")
     }
 
     override fun onSdkShutDown() {
+        isInitializing = false
         isSdkReady = false
+        // Stale handles from the dead binding would make sends throw.
+        connectedDevice = null
+        trackedApp = null
         connectionHandler(false)
     }
 

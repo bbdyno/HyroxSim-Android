@@ -15,4 +15,7 @@
     <string name="active_slide_to_advance">滑动继续 →</string>
     <string name="active_finished">已完成</string>
     <string name="active_done">完成</string>
+    <string name="active_notification_channel">训练进行中</string>
+    <string name="active_notification_title">HyroxSim 训练</string>
+    <string name="active_notification_text">正在记录训练。轻点返回。</string>
 </resources>

@@ -40,6 +40,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.platform.LocalView
 import androidx.hilt.navigation.compose.hiltViewModel
 
 /**
@@ -56,6 +59,18 @@ fun ActiveWorkoutRoute(
     vm: ActiveWorkoutViewModel = hiltViewModel(),
 ) {
     val ui by vm.ui.collectAsState()
+
+    // The system back gesture would pop the screen and drop the running
+    // workout. Ending is an explicit action on this screen.
+    BackHandler(enabled = !ui.finished) {}
+
+    // Keep the display awake so the timer stays readable mid-station and
+    // the app is not backgrounded by the screen timeout.
+    val view = LocalView.current
+    DisposableEffect(view) {
+        view.keepScreenOn = true
+        onDispose { view.keepScreenOn = false }
+    }
 
     LaunchedEffect(divisionRaw, templateId) {
         when {

@@ -23,6 +23,7 @@ dependencies {
     implementation(project(":core:persistence"))
     implementation(project(":core:sensors"))
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.kotlinx.coroutines.android)
     implementation(platform(libs.androidx.compose.bom))

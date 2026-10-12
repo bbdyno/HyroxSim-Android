@@ -33,7 +33,9 @@ abstract class HyroxDatabase : RoomDatabase() {
             HyroxDatabase::class.java,
             "hyroxsim.db",
         )
-            .fallbackToDestructiveMigration()
+            // Never wipe a user's history on upgrade: a schema bump must ship
+            // with a Migration. Only a downgrade (dev builds) may reset.
+            .fallbackToDestructiveMigrationOnDowngrade()
             .build()
     }
 }

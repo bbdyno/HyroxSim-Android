@@ -15,4 +15,7 @@
     <string name="active_slide_to_advance">SLIDE TO ADVANCE →</string>
     <string name="active_finished">FINISHED</string>
     <string name="active_done">Done</string>
+    <string name="active_notification_channel">Workout in progress</string>
+    <string name="active_notification_title">HyroxSim workout</string>
+    <string name="active_notification_text">Recording your workout. Tap to return.</string>
 </resources>

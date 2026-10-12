@@ -15,4 +15,7 @@
     <string name="active_slide_to_advance">スライドで次へ →</string>
     <string name="active_finished">完了</string>
     <string name="active_done">OK</string>
+    <string name="active_notification_channel">ワークアウト進行中</string>
+    <string name="active_notification_title">HyroxSim ワークアウト</string>
+    <string name="active_notification_text">ワークアウトを記録中です。タップで戻ります。</string>
 </resources>

@@ -180,6 +180,29 @@ class WorkoutEngine(
         )
     }
 
+    /**
+     * Snapshot of the segments completed so far, without touching engine
+     * state. Used for crash-recovery checkpoints: if the process dies
+     * mid-workout, this is what gets restored into history.
+     * Returns null before the first segment completes.
+     */
+    fun snapshotInProgress(nowMs: Long, source: WorkoutSource): CompletedWorkout? {
+        val startedAt = when (val s = state) {
+            is EngineState.Running -> s.workoutStartedAtEpochMs
+            is EngineState.Paused -> nowMs - s.totalElapsedMs
+            else -> return null
+        }
+        if (_records.isEmpty()) return null
+        return CompletedWorkout(
+            templateName = template.name,
+            division = template.division,
+            startedAtEpochMs = startedAt,
+            finishedAtEpochMs = _records.last().endedAtEpochMs,
+            source = source,
+            segments = records,
+        )
+    }
+
     // MARK: - Private
 
     private fun flushRecord(

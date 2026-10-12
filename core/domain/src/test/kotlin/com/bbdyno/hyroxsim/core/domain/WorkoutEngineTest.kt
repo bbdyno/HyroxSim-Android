@@ -89,4 +89,28 @@ class WorkoutEngineTest {
         assertEquals(4.0, wb.weightKg!!, 0.01)
         assertEquals(StationTarget.Reps(75), wb.target)
     }
+
+    @Test
+    fun snapshotInProgress_returnsCompletedSegments_withoutChangingState() {
+        val e = WorkoutEngine(tinyTemplate())
+        assertNull(e.snapshotInProgress(0, WorkoutSource.Manual))
+        e.start(1_000)
+        assertNull("nothing completed yet", e.snapshotInProgress(2_000, WorkoutSource.Manual))
+
+        e.advance(6_000)
+        val running = e.snapshotInProgress(8_000, WorkoutSource.Manual)!!
+        assertEquals(1, running.segments.size)
+        assertEquals(1_000L, running.startedAtEpochMs)
+        assertEquals(6_000L, running.finishedAtEpochMs)
+        assertEquals("running", e.state.label)
+        assertEquals(1, e.currentSegmentIndex)
+
+        e.pause(9_000)
+        val paused = e.snapshotInProgress(20_000, WorkoutSource.Manual)!!
+        assertEquals(1, paused.segments.size)
+        assertEquals("paused", e.state.label)
+
+        e.finish(21_000)
+        assertNull("finished workouts go through makeCompletedWorkout", e.snapshotInProgress(22_000, WorkoutSource.Manual))
+    }
 }
