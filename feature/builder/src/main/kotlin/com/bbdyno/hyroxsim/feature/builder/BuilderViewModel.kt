@@ -8,21 +8,24 @@ import com.bbdyno.hyroxsim.core.domain.WorkoutSegment
 import com.bbdyno.hyroxsim.core.domain.WorkoutTemplate
 import com.bbdyno.hyroxsim.core.persistence.repository.TemplateRepository
 import com.bbdyno.hyroxsim.sync.garmin.GarminTemplateSyncService
+import com.bbdyno.hyroxsim.core.billing.SubscriptionRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 data class BuilderUiState(
-    val name: String = "My HYROX Workout",
+    val name: String = "",
     val division: HyroxDivision = HyroxDivision.MenOpenSingle,
     val usesRoxZone: Boolean = true,
     /** Logical segments (Run + Station pairs) — ROX Zones are materialised at save time. */
     val logicalSegments: List<WorkoutSegment> = defaultLogical(HyroxDivision.MenOpenSingle),
     val saving: Boolean = false,
-    val savedMessage: String? = null,
+    /** 저장에 실패했을 때의 원인. 화면이 얼럿으로 보여 준다. */
+    val saveError: String? = null,
 ) {
     companion object {
         fun defaultLogical(division: HyroxDivision): List<WorkoutSegment> =
@@ -44,6 +47,7 @@ data class BuilderUiState(
 class BuilderViewModel @Inject constructor(
     private val templateRepository: TemplateRepository,
     private val garminSync: GarminTemplateSyncService,
+    private val subscription: SubscriptionRepository,
 ) : ViewModel() {
 
     private val _ui = MutableStateFlow(BuilderUiState())
@@ -115,11 +119,21 @@ class BuilderViewModel @Inject constructor(
         )
     }
 
-    fun onSave() {
+    /**
+     * 저장한다. 무료 범위(커스텀 템플릿 1개)를 넘으면 저장하지 않고 [onBlocked] 를 부른다.
+     * 가민 전송은 저장과 따로 본다 — 워치가 없다고 저장이 실패하면 안 된다.
+     */
+    fun onSave(onSaved: () -> Unit, onBlocked: () -> Unit) {
         if (_ui.value.saving) return
         val state = _ui.value
-        _ui.value = state.copy(saving = true, savedMessage = null)
+        _ui.value = state.copy(saving = true, saveError = null)
         viewModelScope.launch {
+            val existing = runCatching { templateRepository.observeAll().first().size }.getOrDefault(0)
+            if (!subscription.gate.canCreateCustomTemplate(existing)) {
+                _ui.value = state.copy(saving = false)
+                onBlocked()
+                return@launch
+            }
             val segments = WorkoutTemplate.materialize(
                 logicalSegments = state.logicalSegments,
                 usesRoxZone = state.usesRoxZone,
@@ -132,25 +146,18 @@ class BuilderViewModel @Inject constructor(
                 usesRoxZone = state.usesRoxZone,
                 isBuiltIn = false,
             )
-            runCatching {
-                templateRepository.save(template)
-                garminSync.push(template)
-            }.onSuccess {
-                _ui.value = state.copy(
-                    saving = false,
-                    savedMessage = "저장 완료 (가민 동기화 시도)",
-                )
-            }.onFailure { err ->
-                _ui.value = state.copy(
-                    saving = false,
-                    savedMessage = "저장 실패: ${err.message}",
-                )
-            }
+            runCatching { templateRepository.save(template) }
+                .onSuccess {
+                    runCatching { garminSync.push(template) }
+                    _ui.value = state.copy(saving = false)
+                    onSaved()
+                }
+                .onFailure { err -> _ui.value = state.copy(saving = false, saveError = err.message ?: "") }
         }
     }
 
-    fun clearMessage() {
-        _ui.value = _ui.value.copy(savedMessage = null)
+    fun clearError() {
+        _ui.value = _ui.value.copy(saveError = null)
     }
 
     fun delete(template: WorkoutTemplate) {

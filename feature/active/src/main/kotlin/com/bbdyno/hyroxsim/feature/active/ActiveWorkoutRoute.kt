@@ -1,29 +1,30 @@
 package com.bbdyno.hyroxsim.feature.active
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -33,371 +34,308 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.activity.compose.BackHandler
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.ui.platform.LocalView
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.bbdyno.hyroxsim.core.design.Caption
+import com.bbdyno.hyroxsim.core.design.FitText
+import com.bbdyno.hyroxsim.core.design.Hairline
+import com.bbdyno.hyroxsim.core.design.HyroxColors
+import com.bbdyno.hyroxsim.core.design.HyroxFormat
+import com.bbdyno.hyroxsim.core.design.HyroxSpacing
+import com.bbdyno.hyroxsim.core.design.HyroxType
+import com.bbdyno.hyroxsim.core.design.SegmentStrip
+import com.bbdyno.hyroxsim.core.design.StripCell
+import com.bbdyno.hyroxsim.core.domain.SegmentType
+import com.bbdyno.hyroxsim.core.domain.StationKind
+import com.bbdyno.hyroxsim.core.domain.courseLabel
+import java.util.Locale
+import com.bbdyno.hyroxsim.core.design.R as DesignR
 
 /**
- * Active workout matching iOS `ActiveWorkoutViewController`:
- * segment label + counter, large mono timer, goal card with deltas,
- * controls row (pause / advance / end).
+ * 운동 중 = "큰 숫자" (iOS `ActiveWorkoutViewController`): 위에 구간 띠, 구간 라벨, 화면을
+ * 채우는 기울어진 구간 타이머, 눈에 띄는 목표 대비, 작은 통계 줄, 각진 조작부.
+ *
+ * 배경은 항상 블랙이다 — 세그먼트 종류는 상단 라벨 색으로만 구분한다.
  */
 @Composable
 fun ActiveWorkoutRoute(
+    templateKey: String,
+    onFinished: (savedWorkoutId: String?) -> Unit,
     modifier: Modifier = Modifier,
-    divisionRaw: String? = null,
-    templateId: String? = null,
-    onFinished: () -> Unit,
     vm: ActiveWorkoutViewModel = hiltViewModel(),
 ) {
     val ui by vm.ui.collectAsState()
 
-    // The system back gesture would pop the screen and drop the running
-    // workout. Ending is an explicit action on this screen.
+    // 시스템 뒤로 가기는 달리던 운동을 버리게 된다. 끝내기는 이 화면의 버튼으로만 한다.
     BackHandler(enabled = !ui.finished) {}
 
-    // Keep the display awake so the timer stays readable mid-station and
-    // the app is not backgrounded by the screen timeout.
+    // 화면이 꺼지면 타이머를 볼 수 없고 앱이 뒤로 밀린다.
     val view = LocalView.current
     DisposableEffect(view) {
         view.keepScreenOn = true
         onDispose { view.keepScreenOn = false }
     }
 
-    LaunchedEffect(divisionRaw, templateId) {
-        when {
-            templateId != null -> vm.startForTemplate(templateId)
-            divisionRaw != null -> vm.startForDivision(divisionRaw)
-        }
+    LaunchedEffect(templateKey) { vm.start(templateKey) }
+
+    // 끝나면(마지막 구간을 넘겼거나 종료를 눌렀거나) 저장이 끝난 뒤 요약으로 넘어간다.
+    LaunchedEffect(ui.finished, ui.savedWorkoutId) {
+        if (ui.finished && (ui.savedWorkoutId != null || ui.totalSegments == 0)) onFinished(ui.savedWorkoutId)
     }
 
-    Box(
-        modifier = modifier
+    Column(
+        modifier
             .fillMaxSize()
-            .background(Color.Black),
+            .background(HyroxColors.Background)
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .padding(horizontal = HyroxSpacing.screen)
+            .padding(top = 16.dp, bottom = 16.dp)
+            .testTag("active"),
     ) {
-        if (ui.finished) {
-            FinishedView(totalMs = ui.totalElapsedMs, onOk = onFinished)
-            return@Box
-        }
+        SegmentStrip(ui.strip.map(::cell), cellHeight = 12.dp)
 
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 20.dp, vertical = 24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+        val accent = when (ui.segmentType) {
+            SegmentType.Run -> HyroxColors.Run
+            SegmentType.RoxZone -> HyroxColors.RoxZone
+            SegmentType.Station -> HyroxColors.Station
+        }
+        Row(Modifier.fillMaxWidth().padding(top = 22.dp), verticalAlignment = Alignment.CenterVertically) {
+            Caption(
+                segmentLabel(ui.segmentType, ui.segmentOrdinal, ui.stationKind),
+                color = accent, size = 12, tracking = 3.0, wide = true, maxLines = 1,
+                modifier = Modifier.weight(1f).testTag("active_label"),
+            )
+            Text(
+                String.format(Locale.US, "%02d / %02d", (ui.currentSegmentIndex + 1).coerceAtLeast(0), ui.totalSegments),
+                style = HyroxType.number(11, FontWeight.SemiBold),
+                color = HyroxColors.TextSecondary,
+            )
+        }
+        FitText(
+            ui.segmentDetail?.uppercase() ?: " ",
+            style = HyroxType.wide(20, FontWeight.ExtraBold),
+            modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+        )
+
+        Spacer(Modifier.weight(0.6f))
+        // 멈춰 있으면 캡션 자리에 알린다 — 큰 숫자를 가리지 않는다.
+        Caption(
+            stringResource(if (ui.isPaused) R.string.active_paused else R.string.active_segment_time),
+            color = if (ui.isPaused) HyroxColors.OverGoal else HyroxColors.TextSecondary,
+            size = if (ui.isPaused) 13 else 10,
+            tracking = if (ui.isPaused) 4.0 else 1.5,
+            wide = ui.isPaused,
+        )
+        FitText(
+            HyroxFormat.timer(ui.segmentElapsedMs),
+            style = HyroxType.bigNumber(118).copy(lineHeight = 126.sp),
+            color = if (ui.isPaused) HyroxColors.TextTertiary else HyroxColors.TextPrimary,
+            modifier = Modifier.fillMaxWidth().testTag("active_timer"),
+        )
+
+        Hairline(Modifier.padding(top = 10.dp))
+        Row(
+            Modifier.fillMaxWidth().padding(vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                "${ui.currentSegmentIndex + 1} / ${ui.totalSegments}",
-                color = Color(0xFFAAAAAA),
-                fontSize = 13.sp,
-            )
-            Text(
-                ui.segmentLabel,
-                color = Color(0xFFFFD700),
-                fontSize = 20.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-
-            Text(
-                formatMs(ui.segmentElapsedMs),
-                color = Color.White,
-                fontSize = 80.sp,
-                fontWeight = FontWeight.Black,
-                modifier = Modifier.padding(vertical = 8.dp),
-            )
-
-            Text(
-                stringResource(R.string.active_total_prefix, formatMs(ui.totalElapsedMs)),
-                color = Color(0xFF888888),
-                fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-
-            GoalCard(ui = ui)
-
-            SensorRow(ui = ui)
-
-            ui.nextLabel?.let {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Caption(stringResource(R.string.active_vs_goal))
                 Text(
-                    "→ $it",
-                    color = Color(0xFF666666),
-                    fontSize = 12.sp,
-                    modifier = Modifier.padding(top = 8.dp),
+                    stringResource(R.string.active_goal_value, HyroxFormat.timer(ui.blockTargetMs)),
+                    style = HyroxType.number(15, FontWeight.Bold),
+                    color = HyroxColors.TextSecondary,
                 )
             }
-
-            if (ui.engineStateLabel == "paused") {
-                Text(
-                    stringResource(R.string.active_paused),
-                    color = Color(0xFFFF3B30),
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
-
-            Spacer(Modifier.weight(1f))
-
-            ControlsRow(
-                engineStateLabel = ui.engineStateLabel,
-                onAdvance = vm::onAdvance,
-                onPause = vm::onPause,
-                onResume = vm::onResume,
-                onEnd = { vm.onEnd { onFinished() } },
+            FitText(
+                HyroxFormat.signed(ui.blockDeltaMs / 1000.0),
+                style = HyroxType.bigNumber(44),
+                color = if (ui.blockDeltaMs > 0) HyroxColors.OverGoal else HyroxColors.Accent,
+                textAlign = TextAlign.End,
+                modifier = Modifier.weight(1.2f).testTag("active_delta"),
             )
         }
-    }
-}
+        Hairline()
 
-@Composable
-private fun GoalCard(ui: ActiveWorkoutUiState) {
-    Surface(
-        color = Color(0xFF0C0C0C),
-        contentColor = Color.White,
-        shape = RoundedCornerShape(16.dp),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            GoalRow(label = stringResource(R.string.active_goal_seg), target = ui.segmentTargetMs, deltaMs = ui.segmentDeltaMs)
-            GoalRow(label = stringResource(R.string.active_goal_total), target = ui.totalTargetMs, deltaMs = ui.totalDeltaMs)
+        Row(Modifier.fillMaxWidth().padding(top = 12.dp)) {
+            Stat(stringResource(R.string.active_stat_hr), ui.currentHr?.toString() ?: "—", Modifier.weight(1f))
+            Stat(stringResource(R.string.active_stat_total), HyroxFormat.timer(ui.totalElapsedMs), Modifier.weight(1.3f))
+            Stat(
+                stringResource(R.string.active_stat_total_delta),
+                HyroxFormat.signed(ui.totalDeltaMs / 1000.0),
+                Modifier.weight(1.3f),
+                color = if (ui.totalDeltaMs > 0) HyroxColors.OverGoal else HyroxColors.Accent,
+            )
         }
-    }
-}
 
-@Composable
-private fun GoalRow(label: String, target: Long, deltaMs: Long) {
-    val deltaColor = if (deltaMs > 0) Color(0xFFFF3B30) else Color(0xFFFFD700)
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            label,
-            color = Color(0xFFFFD700),
-            fontSize = 10.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.width(42.dp),
-        )
-        Text(
-            stringResource(R.string.active_target_prefix, formatMs(target)),
-            color = Color(0xFFAAAAAA),
-            fontSize = 12.sp,
-            modifier = Modifier.weight(1f),
-        )
-        Text(
-            formatDeltaMs(deltaMs),
-            color = deltaColor,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Bold,
-        )
-    }
-}
+        val nextType = ui.nextType
+        if (nextType != null) {
+            Caption(
+                stringResource(
+                    R.string.active_next_format,
+                    segmentLabel(nextType, 0, ui.nextStationKind),
+                    HyroxFormat.timer(ui.nextTargetMs ?: 0),
+                ),
+                tracking = 1.0, maxLines = 1,
+                modifier = Modifier.padding(top = 14.dp),
+            )
+        }
 
-@Composable
-private fun SensorRow(ui: ActiveWorkoutUiState) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 6.dp),
-    ) {
-        val unknown = stringResource(R.string.active_sensor_unknown)
-        SensorMetric(
-            label = stringResource(R.string.active_sensor_hr),
-            value = ui.currentHr?.let { "$it" } ?: unknown,
-            unit = stringResource(R.string.active_sensor_hr_unit),
-            modifier = Modifier.weight(1f),
-        )
-        SensorMetric(
-            label = stringResource(R.string.active_sensor_dist),
-            value = "%.2f".format(ui.currentDistanceMeters / 1000),
-            unit = stringResource(R.string.active_sensor_dist_unit),
-            modifier = Modifier.weight(1f),
-        )
-        SensorMetric(
-            label = stringResource(R.string.active_sensor_pace),
-            value = ui.currentPaceSecondsPerKm?.let { sec ->
-                "%d:%02d".format((sec / 60).toInt(), (sec % 60).toInt())
-            } ?: unknown,
-            unit = stringResource(R.string.active_sensor_pace_unit),
-            modifier = Modifier.weight(1f),
+        Spacer(Modifier.weight(1f))
+        Controls(
+            ui = ui,
+            onAdvance = vm::onAdvance,
+            onPause = vm::onPause,
+            onResume = vm::onResume,
+            // 종료는 묻지 않고 바로 끝낸다 (iOS 와 같다). 넘어가는 것은 위의 LaunchedEffect 가 한다.
+            onEnd = { vm.onEnd {} },
         )
     }
 }
 
+private fun cell(progress: BlockProgress): StripCell = when (progress) {
+    BlockProgress.Ahead -> StripCell.Ahead
+    BlockProgress.Behind -> StripCell.Behind
+    BlockProgress.Current -> StripCell.Current
+    BlockProgress.Upcoming -> StripCell.Upcoming
+    BlockProgress.Neutral -> StripCell.Neutral
+}
+
 @Composable
-private fun SensorMetric(
-    label: String,
-    value: String,
-    unit: String,
-    modifier: Modifier = Modifier,
-) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = modifier) {
-        Text(label, color = Color(0xFFFFD700), fontSize = 10.sp, fontWeight = FontWeight.Bold)
-        Text(
-            value,
-            color = Color.White,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold,
-        )
-        Text(unit, color = Color(0xFF666666), fontSize = 10.sp)
+private fun segmentLabel(type: SegmentType, ordinal: Int, station: StationKind?): String = when (type) {
+    SegmentType.Run -> stringResource(DesignR.string.common_run).let { if (ordinal > 0) "$it $ordinal" else it }
+    SegmentType.RoxZone -> stringResource(DesignR.string.common_rox_zone)
+    SegmentType.Station -> station?.takeIf { it != StationKind.Custom }?.courseLabel
+        ?: stringResource(DesignR.string.common_station)
+}
+
+@Composable
+private fun Stat(caption: String, value: String, modifier: Modifier = Modifier, color: Color = HyroxColors.TextPrimary) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Caption(caption, tracking = 1.0, maxLines = 1)
+        FitText(value, style = HyroxType.number(22, FontWeight.Bold), color = color, modifier = Modifier.fillMaxWidth())
     }
 }
 
 @Composable
-private fun ControlsRow(
-    engineStateLabel: String,
+private fun Controls(
+    ui: ActiveWorkoutUiState,
     onAdvance: () -> Unit,
     onPause: () -> Unit,
     onResume: () -> Unit,
     onEnd: () -> Unit,
 ) {
+    val size = 64.dp
     Row(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().height(size),
     ) {
-        CircleActionButton(
-            label = if (engineStateLabel == "paused") "▶" else "⏸",
-            onClick = { if (engineStateLabel == "paused") onResume() else onPause() },
-            color = Color(0xFF222222),
-            contentColor = Color.White,
+        SquareControl(
+            symbol = if (ui.isPaused) "▶" else "❚❚",
+            label = stringResource(if (ui.isPaused) R.string.active_resume else R.string.active_pause),
+            color = HyroxColors.TextPrimary,
+            onClick = { if (ui.isPaused) onResume() else onPause() },
+            modifier = Modifier.size(size).testTag("active_pause"),
         )
-
         SlideToAdvance(
-            enabled = engineStateLabel == "running",
+            enabled = ui.isRunning,
+            label = stringResource(if (ui.isPaused) R.string.active_paused else R.string.active_slide_to_advance),
             onAdvance = onAdvance,
-            modifier = Modifier
-                .weight(1f)
-                .height(56.dp),
+            modifier = Modifier.weight(1f).fillMaxHeight().testTag("active_slide"),
         )
-
-        CircleActionButton(
-            label = "■",
+        SquareControl(
+            symbol = "■",
+            label = stringResource(R.string.active_end),
+            color = HyroxColors.Destructive,
             onClick = onEnd,
-            color = Color(0xFFFF3B30),
-            contentColor = Color.White,
+            modifier = Modifier.size(size).testTag("active_end"),
         )
     }
 }
 
 @Composable
-private fun CircleActionButton(
-    label: String,
-    onClick: () -> Unit,
-    color: Color,
-    contentColor: Color,
-) {
-    Surface(
-        onClick = onClick,
-        color = color,
-        contentColor = contentColor,
-        shape = CircleShape,
-        modifier = Modifier.size(56.dp),
+private fun SquareControl(symbol: String, label: String, color: Color, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+        modifier = modifier
+            .border(1.dp, color.copy(alpha = 0.6f))
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = label },
     ) {
-        Box(contentAlignment = Alignment.Center) {
-            Text(label, color = contentColor, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-        }
+        Text(symbol, style = HyroxType.body(18, FontWeight.Black), color = color)
+        FitText(
+            label.uppercase(),
+            style = HyroxType.caption(8, 0.5, FontWeight.Black),
+            color = color,
+            textAlign = TextAlign.Center,
+            minScale = 0.6f,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 3.dp),
+        )
     }
 }
 
 /**
- * Slide-to-advance control. Dragging past ~70% of the track width fires
- * [onAdvance] and snaps the knob back. Matches iOS AdvanceControl so
- * accidental taps don't skip segments.
+ * 밀어서 넘기기. 손잡이를 트랙의 70% 넘게 끌어야 다음 구간으로 넘어간다 — 달리다 스친
+ * 손가락으로 구간이 넘어가지 않게 한다.
  */
 @Composable
-private fun SlideToAdvance(
-    enabled: Boolean,
-    onAdvance: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+private fun SlideToAdvance(enabled: Boolean, label: String, onAdvance: () -> Unit, modifier: Modifier = Modifier) {
     var trackWidthPx by remember { mutableIntStateOf(0) }
+    var trackHeightPx by remember { mutableIntStateOf(0) }
     var offsetPx by remember { mutableFloatStateOf(0f) }
-    val threshold = trackWidthPx * 0.7f
+    val maxOffset = (trackWidthPx - trackHeightPx).coerceAtLeast(0).toFloat()
+    val knobSize = with(LocalDensity.current) { trackHeightPx.toDp() }
 
-    Surface(
-        color = if (enabled) Color(0xFF1A1A1A) else Color(0xFF111111),
-        contentColor = Color.White,
-        shape = RoundedCornerShape(16.dp),
+    Box(
+        contentAlignment = Alignment.CenterStart,
         modifier = modifier
-            .fillMaxWidth()
-            .onSizeChanged { size -> trackWidthPx = size.width },
+            .border(1.dp, if (enabled) HyroxColors.Accent.copy(alpha = 0.6f) else HyroxColors.Hairline)
+            .onSizeChanged {
+                trackWidthPx = it.width
+                trackHeightPx = it.height
+            },
     ) {
-        Box(contentAlignment = Alignment.CenterStart) {
-            Text(
-                if (enabled) stringResource(R.string.active_slide_to_advance) else stringResource(R.string.active_paused),
-                color = Color(0xFF888888),
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(start = 72.dp),
-            )
-            Surface(
-                color = if (enabled) Color(0xFFFFD700) else Color(0xFF333333),
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier
-                    .padding(4.dp)
-                    .size(48.dp)
-                    .offset { IntOffset(offsetPx.toInt(), 0) }
-                    .draggable(
-                        enabled = enabled,
-                        orientation = Orientation.Horizontal,
-                        state = rememberDraggableState { delta ->
-                            offsetPx = (offsetPx + delta)
-                                .coerceIn(0f, (trackWidthPx - 56).coerceAtLeast(0).toFloat())
-                        },
-                        onDragStopped = {
-                            if (offsetPx >= threshold && threshold > 0) {
-                                onAdvance()
-                            }
-                            offsetPx = 0f
-                        },
-                    ),
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Text("→", color = Color.Black, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                }
-            }
+        FitText(
+            label.uppercase(),
+            style = HyroxType.wide(12, FontWeight.ExtraBold).copy(letterSpacing = 1.5.sp),
+            color = if (enabled) HyroxColors.TextSecondary else HyroxColors.TextTertiary,
+            textAlign = TextAlign.Center,
+            minScale = 0.55f,
+            modifier = Modifier.fillMaxWidth().padding(start = knobSize + 8.dp, end = 8.dp),
+        )
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .offset { IntOffset(offsetPx.toInt(), 0) }
+                .width(knobSize)
+                .fillMaxHeight()
+                .background(if (enabled) HyroxColors.Accent else HyroxColors.SurfaceElevated)
+                .draggable(
+                    enabled = enabled,
+                    orientation = Orientation.Horizontal,
+                    state = rememberDraggableState { delta -> offsetPx = (offsetPx + delta).coerceIn(0f, maxOffset) },
+                    onDragStopped = {
+                        if (maxOffset > 0 && offsetPx >= maxOffset * 0.7f) onAdvance()
+                        offsetPx = 0f
+                    },
+                ),
+        ) {
+            Text("→", style = HyroxType.body(24, FontWeight.Black), color = if (enabled) Color.Black else HyroxColors.TextTertiary)
         }
     }
-}
-
-@Composable
-private fun FinishedView(totalMs: Long, onOk: () -> Unit) {
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Text(stringResource(R.string.active_finished), color = Color(0xFFFFD700), fontSize = 28.sp, fontWeight = FontWeight.Bold)
-        Text(
-            formatMs(totalMs),
-            color = Color.White,
-            fontSize = 44.sp,
-            fontWeight = FontWeight.Black,
-            modifier = Modifier.padding(vertical = 12.dp),
-        )
-        OutlinedButton(onClick = onOk) { Text(stringResource(R.string.active_done)) }
-    }
-}
-
-private fun formatMs(ms: Long): String {
-    val totalSec = ms / 1000
-    val h = totalSec / 3600
-    val m = (totalSec % 3600) / 60
-    val s = totalSec % 60
-    return if (h > 0) "%d:%02d:%02d".format(h, m, s) else "%02d:%02d".format(m, s)
-}
-
-private fun formatDeltaMs(ms: Long): String {
-    val sign = if (ms >= 0) "+" else "-"
-    val abs = if (ms >= 0) ms else -ms
-    return sign + formatMs(abs)
 }

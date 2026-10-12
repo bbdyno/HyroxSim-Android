@@ -1,21 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="active_total_prefix">총합 %1$s</string>
-    <string name="active_target_prefix">목표 %1$s</string>
-    <string name="active_goal_seg">구간</string>
-    <string name="active_goal_total">총합</string>
     <string name="active_paused">일시정지</string>
-    <string name="active_sensor_hr">심박</string>
-    <string name="active_sensor_hr_unit">bpm</string>
-    <string name="active_sensor_dist">거리</string>
-    <string name="active_sensor_dist_unit">km</string>
-    <string name="active_sensor_pace">페이스</string>
-    <string name="active_sensor_pace_unit">/km</string>
-    <string name="active_sensor_unknown">—</string>
-    <string name="active_slide_to_advance">밀어서 다음 →</string>
-    <string name="active_finished">완료</string>
-    <string name="active_done">확인</string>
+    <string name="active_slide_to_advance">밀어서 다음 구간</string>
     <string name="active_notification_channel">운동 진행 중</string>
     <string name="active_notification_title">HyroxSim 운동</string>
     <string name="active_notification_text">운동을 기록하고 있습니다. 탭하면 돌아갑니다.</string>
+    <string name="active_segment_time">구간 시간</string>
+    <string name="active_vs_goal">목표 대비</string>
+    <string name="active_goal_value">목표 %1$s</string>
+    <string name="active_stat_hr">심박</string>
+    <string name="active_stat_total">전체</string>
+    <string name="active_stat_total_delta">전체 목표 대비</string>
+    <string name="active_next_format">다음  ·  %1$s  %2$s</string>
+    <string name="active_pause">일시정지</string>
+    <string name="active_resume">재개</string>
+    <string name="active_end">종료</string>
 </resources>

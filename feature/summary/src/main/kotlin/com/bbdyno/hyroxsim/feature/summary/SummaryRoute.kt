@@ -1,28 +1,16 @@
 package com.bbdyno.hyroxsim.feature.summary
 
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import android.content.Intent
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -30,292 +18,268 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.bbdyno.hyroxsim.core.design.Caption
+import com.bbdyno.hyroxsim.core.design.FitText
+import com.bbdyno.hyroxsim.core.design.Hairline
+import com.bbdyno.hyroxsim.core.design.HyroxColors
+import com.bbdyno.hyroxsim.core.design.HyroxFormat
+import com.bbdyno.hyroxsim.core.design.HyroxLabels
+import com.bbdyno.hyroxsim.core.design.HyroxScreen
+import com.bbdyno.hyroxsim.core.design.HyroxType
+import com.bbdyno.hyroxsim.core.design.LinkRow
+import com.bbdyno.hyroxsim.core.design.SectionCaption
+import com.bbdyno.hyroxsim.core.design.SegmentStrip
+import com.bbdyno.hyroxsim.core.design.StripCell
+import com.bbdyno.hyroxsim.core.design.TextAction
 import com.bbdyno.hyroxsim.core.domain.CompletedWorkout
-import com.bbdyno.hyroxsim.core.domain.SegmentRecord
-import com.bbdyno.hyroxsim.core.domain.SegmentType
+import com.bbdyno.hyroxsim.core.domain.ResultBlock
+import com.bbdyno.hyroxsim.core.domain.analysis.isStandardHyroxCourse
+import com.bbdyno.hyroxsim.core.domain.resultBlocks
+import java.text.DateFormat
+import java.util.Date
+import com.bbdyno.hyroxsim.core.design.R as DesignR
 
 /**
- * Post-workout review, matching iOS `WorkoutSummaryViewController`:
- * header (total + template), per-segment table (split / time / delta),
- * aggregate footer (rox total / run total / avg pace), HR zone chart.
+ * 운동 요약 (iOS `WorkoutSummaryViewController`): 총 시간, "M개 중 N개 구간이 목표보다
+ * 빨랐다" 띠, 차이에 색을 입힌 구간 표.
  */
 @Composable
 fun SummaryRoute(
     workoutId: String,
     onBack: () -> Unit,
+    onOpenLevel: (workoutId: String) -> Unit,
+    modifier: Modifier = Modifier,
     vm: SummaryViewModel = hiltViewModel(),
 ) {
     val ui by vm.ui.collectAsState()
-
+    val context = LocalContext.current
     LaunchedEffect(workoutId) { vm.load(workoutId) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.Black)
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp, vertical = 12.dp),
-    ) {
-        val context = LocalContext.current
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            IconButton(onClick = onBack) {
-                Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.summary_back), tint = Color.White)
-            }
-            Spacer(Modifier.width(8.dp))
-            Text(
-                stringResource(R.string.summary_title),
-                color = Color(0xFFFFD700),
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.weight(1f),
-            )
-            val shareChooserTitle = stringResource(R.string.summary_share_chooser)
-            val shareCd = stringResource(R.string.summary_share_cd)
-            ui.workout?.let { w ->
-                IconButton(onClick = {
+    val workout = ui.workout
+    val shareTitle = stringResource(R.string.summary_share)
+    HyroxScreen(
+        title = stringResource(R.string.summary_title),
+        onBack = onBack,
+        backLabel = stringResource(DesignR.string.common_back),
+        modifier = modifier.testTag("summary"),
+        actions = {
+            if (workout != null) {
+                TextAction(shareTitle, {
                     val intent = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"
-                        putExtra(Intent.EXTRA_TEXT, buildShareText(w))
+                        putExtra(Intent.EXTRA_TEXT, shareText(workout))
                     }
-                    context.startActivity(Intent.createChooser(intent, shareChooserTitle))
-                }) {
-                    Icon(Icons.Default.Share, contentDescription = shareCd, tint = Color(0xFFFFD700))
-                }
+                    context.startActivity(Intent.createChooser(intent, shareTitle))
+                }, color = HyroxColors.Accent)
             }
-        }
-
-        if (ui.loading) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(stringResource(R.string.summary_loading), color = Color(0xFF888888))
-            }
-            return@Column
-        }
-        val w = ui.workout ?: run {
-            Text(stringResource(R.string.summary_not_found), color = Color(0xFF888888))
-            return@Column
-        }
-
-        HeaderBlock(workout = w)
-        Spacer(Modifier.height(16.dp))
-        SegmentTable(workout = w)
-        Spacer(Modifier.height(16.dp))
-        AggregateFooter(workout = w)
-        Spacer(Modifier.height(16.dp))
-        HeartRateZoneChart(workout = w)
-        Spacer(Modifier.height(40.dp))
-    }
-}
-
-@Composable
-private fun HeaderBlock(workout: CompletedWorkout) {
-    Surface(
-        color = Color(0xFF0C0C0C),
-        contentColor = Color.White,
-        shape = RoundedCornerShape(16.dp),
-        modifier = Modifier.fillMaxWidth(),
+        },
     ) {
-        Column(modifier = Modifier.padding(20.dp)) {
-            Text(stringResource(R.string.summary_section_total), color = Color(0xFFFFD700), fontSize = 11.sp, fontWeight = FontWeight.Bold)
-            Text(
-                formatMs(workout.totalActiveDurationMs),
-                color = Color.White,
-                fontSize = 40.sp,
-                fontWeight = FontWeight.Black,
-            )
-            Text(
-                workout.templateName,
-                color = Color(0xFFAAAAAA),
-                fontSize = 13.sp,
-                modifier = Modifier.padding(top = 4.dp),
-            )
+        when {
+            ui.loading -> Caption(stringResource(R.string.summary_loading), modifier = Modifier.padding(top = 24.dp))
+            workout == null -> Caption(stringResource(R.string.summary_not_found), modifier = Modifier.padding(top = 24.dp))
+            else -> SummaryBody(workout, onOpenLevel)
         }
     }
 }
 
 @Composable
-private fun SegmentTable(workout: CompletedWorkout) {
-    Column {
-        Text(
-            stringResource(R.string.summary_section_splits),
-            color = Color(0xFFFFD700),
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 6.dp),
-        )
-        // Header
-        Row(Modifier.padding(vertical = 4.dp)) {
-            Text(stringResource(R.string.summary_col_split), color = Color(0xFF888888), fontSize = 11.sp, modifier = Modifier.weight(1.6f))
-            Text(stringResource(R.string.summary_col_time), color = Color(0xFF888888), fontSize = 11.sp, modifier = Modifier.weight(1f))
-            Text(stringResource(R.string.summary_col_delta), color = Color(0xFF888888), fontSize = 11.sp, modifier = Modifier.weight(0.8f))
-        }
-        HorizontalDivider(color = Color(0xFF222222))
-        workout.segments.forEach { seg ->
-            SegmentRow(segment = seg, workout = workout)
-        }
-    }
-}
+private fun SummaryBody(workout: CompletedWorkout, onOpenLevel: (String) -> Unit) {
+    val blocks = workout.resultBlocks
+    val judged = blocks.filter { it.goalSeconds != null }
+    val ahead = judged.count { (it.deltaSeconds ?: 0.0) <= 0 }
+    val totalDelta = if (blocks.isNotEmpty() && judged.size == blocks.size) blocks.sumOf { it.deltaSeconds ?: 0.0 } else null
 
-@Composable
-private fun SegmentRow(segment: SegmentRecord, workout: CompletedWorkout) {
-    val typeColor = when (segment.type) {
-        SegmentType.Run -> Color(0xFF007AFF)
-        SegmentType.RoxZone -> Color(0xFFFF9500)
-        SegmentType.Station -> Color(0xFFFFD700)
-    }
-    val label = when (segment.type) {
-        SegmentType.Run -> stringResource(R.string.summary_segment_run)
-        SegmentType.RoxZone -> stringResource(R.string.summary_segment_rox)
-        SegmentType.Station -> workout.resolvedStationDisplayName(segment)
-            ?: segment.stationDisplayName ?: stringResource(R.string.summary_segment_station_fallback)
-    }
-    val goalSec = segment.goalDurationSeconds ?: 0.0
-    val deltaMs = segment.activeDurationMs - (goalSec * 1000).toLong()
-    val deltaColor = if (deltaMs > 0) Color(0xFFFF3B30) else Color(0xFFFFD700)
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(
-            modifier = Modifier
-                .width(3.dp)
-                .height(22.dp)
-                .background(typeColor, RoundedCornerShape(2.dp)),
-        )
-        Spacer(Modifier.width(8.dp))
-        Text(label, color = Color.White, fontSize = 13.sp, modifier = Modifier.weight(1.45f))
-        Text(
-            formatMs(segment.activeDurationMs),
-            color = Color.White,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.weight(1f),
-        )
-        Text(
-            formatDeltaMs(deltaMs),
-            color = deltaColor,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.weight(0.8f),
-        )
-    }
-}
-
-@Composable
-private fun AggregateFooter(workout: CompletedWorkout) {
-    val runMs = workout.runSegments.sumOf { it.activeDurationMs }
-    val roxMs = workout.roxZoneSegments.sumOf { it.activeDurationMs }
-    val pace = workout.averageRunPaceSecondsPerKm
-    Surface(
-        color = Color(0xFF0C0C0C),
-        contentColor = Color.White,
-        shape = RoundedCornerShape(14.dp),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(stringResource(R.string.summary_section_aggregate), color = Color(0xFFFFD700), fontSize = 11.sp, fontWeight = FontWeight.Bold)
-            StatRow(stringResource(R.string.summary_stat_run_total), formatMs(runMs))
-            StatRow(stringResource(R.string.summary_stat_rox_total), formatMs(roxMs))
-            pace?.let { StatRow(stringResource(R.string.summary_stat_avg_pace), "${(it / 60).toInt()}:%02d /km".format((it % 60).toInt())) }
-            workout.averageHeartRate?.let { StatRow(stringResource(R.string.summary_stat_avg_hr), stringResource(R.string.summary_stat_hr_unit, it)) }
-            workout.maxHeartRate?.let { StatRow(stringResource(R.string.summary_stat_max_hr), stringResource(R.string.summary_stat_hr_unit, it)) }
-        }
-    }
-}
-
-@Composable
-private fun StatRow(label: String, value: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(label, color = Color(0xFFAAAAAA), fontSize = 12.sp, modifier = Modifier.weight(1f))
-        Text(value, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-    }
-}
-
-@Composable
-private fun HeartRateZoneChart(workout: CompletedWorkout) {
-    val allSamples = workout.segments.flatMap { it.measurements.heartRateSamples }
-    if (allSamples.isEmpty()) return
-    // Rough zone split by BPM thresholds — matches iOS bucketing approx.
-    val zones = listOf(
-        "Z1" to (allSamples.count { it.bpm < 130 }),
-        "Z2" to (allSamples.count { it.bpm in 130..149 }),
-        "Z3" to (allSamples.count { it.bpm in 150..164 }),
-        "Z4" to (allSamples.count { it.bpm in 165..179 }),
-        "Z5" to (allSamples.count { it.bpm >= 180 }),
+    Text(
+        workout.templateName.uppercase(),
+        style = HyroxType.wide(16, FontWeight.ExtraBold),
+        color = HyroxColors.TextPrimary,
+        modifier = Modifier.padding(top = 20.dp),
     )
-    val total = zones.sumOf { it.second }.coerceAtLeast(1)
-    Column {
-        Text(stringResource(R.string.summary_section_hr_zones), color = Color(0xFFFFD700), fontSize = 11.sp, fontWeight = FontWeight.Bold)
-        Spacer(Modifier.height(6.dp))
-        zones.forEach { (name, count) ->
-            val pct = count.toFloat() / total
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 3.dp)) {
-                Text(name, color = Color(0xFFAAAAAA), fontSize = 11.sp, modifier = Modifier.width(32.dp))
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(14.dp)
-                        .background(Color(0xFF222222), RoundedCornerShape(4.dp)),
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth(pct)
-                            .height(14.dp)
-                            .background(zoneColor(name), RoundedCornerShape(4.dp)),
-                    )
-                }
+    Caption(
+        DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(workout.finishedAtEpochMs)),
+        tracking = 1.0,
+        modifier = Modifier.padding(top = 4.dp),
+    )
+
+    Row(Modifier.fillMaxWidth().padding(top = 18.dp), verticalAlignment = Alignment.Bottom) {
+        Column(Modifier.weight(1f)) {
+            Caption(stringResource(R.string.summary_total), color = HyroxColors.Accent)
+            FitText(
+                HyroxFormat.hmsMs(workout.totalActiveDurationMs),
+                style = HyroxType.bigNumber(64),
+                modifier = Modifier.fillMaxWidth().testTag("summary_total"),
+            )
+        }
+        if (totalDelta != null) {
+            Column(horizontalAlignment = Alignment.End, modifier = Modifier.padding(start = 12.dp, bottom = 12.dp)) {
+                Caption(stringResource(R.string.summary_vs_goal), tracking = 1.0)
                 Text(
-                    "${(pct * 100).toInt()}%",
-                    color = Color(0xFF888888),
-                    fontSize = 11.sp,
-                    modifier = Modifier
-                        .width(36.dp)
-                        .padding(start = 6.dp),
+                    HyroxFormat.signed(totalDelta),
+                    style = HyroxType.number(20),
+                    color = if (totalDelta > 0) HyroxColors.OverGoal else HyroxColors.Accent,
                 )
             }
         }
     }
+
+    if (blocks.isNotEmpty()) {
+        SegmentStrip(
+            blocks.map { block ->
+                val delta = block.deltaSeconds
+                when {
+                    delta == null -> StripCell.Neutral
+                    delta > 0 -> StripCell.Behind
+                    else -> StripCell.Ahead
+                }
+            },
+            modifier = Modifier.padding(top = 12.dp),
+        )
+        if (judged.isNotEmpty()) {
+            Caption(
+                stringResource(R.string.summary_ahead_format, ahead, judged.size),
+                tracking = 1.0,
+                modifier = Modifier.padding(top = 8.dp).testTag("summary_ahead"),
+            )
+        }
+    }
+
+    SectionCaption(stringResource(R.string.summary_splits))
+    Row(Modifier.fillMaxWidth().heightIn(min = 22.dp), verticalAlignment = Alignment.CenterVertically) {
+        Caption("#", tracking = 1.0, modifier = Modifier.width(34.dp))
+        Caption(stringResource(R.string.summary_col_segment), tracking = 1.0, modifier = Modifier.weight(1f))
+        Caption(stringResource(R.string.summary_col_time), tracking = 1.0, textAlign = TextAlign.End, modifier = Modifier.width(64.dp))
+        Caption(stringResource(R.string.summary_vs_goal), tracking = 1.0, textAlign = TextAlign.End, maxLines = 1, modifier = Modifier.width(78.dp))
+    }
+    Hairline()
+    blocks.forEach { SplitRow(it) }
+
+    SectionCaption(stringResource(R.string.summary_totals))
+    Hairline()
+    StatRow(stringResource(R.string.summary_stat_run_total), HyroxFormat.hmsMs(workout.runSegments.sumOf { it.activeDurationMs }))
+    if (workout.roxZoneSegments.isNotEmpty()) {
+        StatRow(stringResource(R.string.summary_stat_rox_total), HyroxFormat.hmsMs(workout.roxZoneSegments.sumOf { it.activeDurationMs }))
+    }
+    StatRow(stringResource(R.string.summary_stat_station_total), HyroxFormat.hmsMs(workout.stationSegments.sumOf { it.activeDurationMs }))
+    workout.averageHeartRate?.let { StatRow(stringResource(R.string.summary_stat_avg_hr), stringResource(R.string.summary_stat_hr_unit, it)) }
+    workout.maxHeartRate?.let { StatRow(stringResource(R.string.summary_stat_max_hr), stringResource(R.string.summary_stat_hr_unit, it)) }
+
+    HeartRateZones(workout)
+
+    if (workout.isStandardHyroxCourse && workout.division != null) {
+        SectionCaption(stringResource(R.string.summary_level_caption))
+        Hairline()
+        LinkRow(
+            title = stringResource(R.string.summary_level_row),
+            subtitle = stringResource(R.string.summary_level_hint),
+            titleColor = HyroxColors.Accent,
+            onClick = { onOpenLevel(workout.id) },
+            modifier = Modifier.testTag("summary_level"),
+        )
+    }
+    Box(Modifier.height(24.dp))
 }
 
-private fun zoneColor(name: String): Color = when (name) {
-    "Z1" -> Color(0xFF4CD964)
-    "Z2" -> Color(0xFF5AC8FA)
-    "Z3" -> Color(0xFFFFD700)
-    "Z4" -> Color(0xFFFF9500)
-    else -> Color(0xFFFF3B30)
+@Composable
+private fun SplitRow(block: ResultBlock) {
+    val delta = block.deltaSeconds
+    Row(Modifier.fillMaxWidth().heightIn(min = 34.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            block.tag,
+            style = HyroxType.number(10, FontWeight.Bold),
+            color = if (block.isStation) HyroxColors.Accent else HyroxColors.TextSecondary,
+            modifier = Modifier.width(34.dp),
+        )
+        Text(
+            HyroxLabels.block(block),
+            style = HyroxType.body(13, FontWeight.SemiBold),
+            color = HyroxColors.TextPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            HyroxFormat.ms(block.actualSeconds),
+            style = HyroxType.number(13, FontWeight.SemiBold),
+            color = HyroxColors.TextPrimary,
+            textAlign = TextAlign.End,
+            modifier = Modifier.width(64.dp),
+        )
+        Text(
+            delta?.let(HyroxFormat::signed) ?: "—",
+            style = HyroxType.number(13, FontWeight.Bold),
+            color = when {
+                delta == null -> HyroxColors.TextTertiary
+                delta > 0 -> HyroxColors.OverGoal
+                else -> HyroxColors.Accent
+            },
+            textAlign = TextAlign.End,
+            modifier = Modifier.width(78.dp),
+        )
+    }
+    Hairline()
 }
 
-private fun formatMs(ms: Long): String {
-    val totalSec = ms / 1000
-    val h = totalSec / 3600
-    val m = (totalSec % 3600) / 60
-    val s = totalSec % 60
-    return if (h > 0) "%d:%02d:%02d".format(h, m, s) else "%02d:%02d".format(m, s)
+@Composable
+private fun StatRow(label: String, value: String) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 38.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(label.uppercase(), style = HyroxType.body(12, FontWeight.Bold), color = HyroxColors.TextSecondary, modifier = Modifier.weight(1f))
+        Text(value, style = HyroxType.number(14, FontWeight.Bold), color = HyroxColors.TextPrimary)
+    }
+    Hairline()
 }
 
-private fun formatDeltaMs(ms: Long): String {
-    val sign = if (ms >= 0) "+" else "-"
-    val abs = if (ms >= 0) ms else -ms
-    return sign + formatMs(abs)
+/** 심박 존 분포. 기록된 샘플을 심박수 구간으로 나눈 대략의 값이다. */
+@Composable
+private fun HeartRateZones(workout: CompletedWorkout) {
+    val samples = workout.segments.flatMap { it.measurements.heartRateSamples }
+    if (samples.isEmpty()) return
+    val zones = listOf(
+        "Z1" to samples.count { it.bpm < 130 },
+        "Z2" to samples.count { it.bpm in 130..149 },
+        "Z3" to samples.count { it.bpm in 150..164 },
+        "Z4" to samples.count { it.bpm in 165..179 },
+        "Z5" to samples.count { it.bpm >= 180 },
+    )
+    val total = zones.sumOf { it.second }.coerceAtLeast(1)
+    SectionCaption(stringResource(R.string.summary_hr_zones))
+    Hairline()
+    zones.forEachIndexed { index, (name, count) ->
+        val fraction = count.toFloat() / total
+        Row(Modifier.fillMaxWidth().heightIn(min = 30.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(name, style = HyroxType.number(11, FontWeight.Bold), color = HyroxColors.TextSecondary, modifier = Modifier.width(34.dp))
+            Box(Modifier.weight(1f).height(10.dp).background(HyroxColors.Track)) {
+                Box(
+                    Modifier
+                        .fillMaxWidth(fraction)
+                        .height(10.dp)
+                        // 강도가 높을수록 골드에서 오렌지로.
+                        .background(if (index >= 3) HyroxColors.OverGoal else HyroxColors.Accent.copy(alpha = 0.4f + 0.2f * index)),
+                )
+            }
+            Text(
+                "${(fraction * 100).toInt()}%",
+                style = HyroxType.number(11, FontWeight.Bold),
+                color = HyroxColors.TextSecondary,
+                textAlign = TextAlign.End,
+                modifier = Modifier.width(44.dp),
+            )
+        }
+    }
 }
 
-private fun buildShareText(workout: CompletedWorkout): String = buildString {
-    appendLine("🏆 HyroxSim — ${workout.templateName}")
-    appendLine("Total: ${formatMs(workout.totalActiveDurationMs)}")
-    workout.averageHeartRate?.let { appendLine("Avg HR: $it bpm") }
-    appendLine("Distance: %.2f km".format(workout.totalDistanceMeters / 1000))
-    workout.averageRunPaceSecondsPerKm?.let { sec ->
-        appendLine("Avg pace: %d:%02d /km".format((sec / 60).toInt(), (sec % 60).toInt()))
+private fun shareText(workout: CompletedWorkout): String = buildString {
+    appendLine("HyroxSim — ${workout.templateName}")
+    appendLine(HyroxFormat.hmsMs(workout.totalActiveDurationMs))
+    workout.resultBlocks.forEach { block ->
+        val name = if (block.isStation) block.stationName ?: "Station" else "Run ${block.tag.removePrefix("R")}"
+        appendLine("${block.tag}  $name  ${HyroxFormat.ms(block.actualSeconds)}")
     }
 }

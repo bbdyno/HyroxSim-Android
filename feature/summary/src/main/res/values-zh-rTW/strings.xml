@@ -1,25 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="summary_back">返回</string>
-    <string name="summary_title">摘要</string>
-    <string name="summary_share_cd">分享</string>
-    <string name="summary_share_chooser">分享</string>
+    <string name="summary_title">總結</string>
     <string name="summary_loading">載入中…</string>
-    <string name="summary_not_found">找不到訓練</string>
-    <string name="summary_section_total">總計</string>
-    <string name="summary_section_splits">分段</string>
-    <string name="summary_col_split">分段</string>
-    <string name="summary_col_time">時間</string>
-    <string name="summary_col_delta">Δ</string>
-    <string name="summary_segment_run">跑步</string>
-    <string name="summary_segment_rox">ROX Zone</string>
-    <string name="summary_segment_station_fallback">工作站</string>
-    <string name="summary_section_aggregate">彙總</string>
-    <string name="summary_stat_run_total">跑步總時長</string>
-    <string name="summary_stat_rox_total">ROX Zone 總時長</string>
-    <string name="summary_stat_avg_pace">平均配速</string>
+    <string name="summary_not_found">找不到這筆訓練紀錄。</string>
+    <string name="summary_col_time">用時</string>
+    <string name="summary_stat_run_total">跑步合計</string>
+    <string name="summary_stat_rox_total">ROX Zone 合計</string>
     <string name="summary_stat_avg_hr">平均心率</string>
     <string name="summary_stat_max_hr">最大心率</string>
     <string name="summary_stat_hr_unit">%1$d bpm</string>
-    <string name="summary_section_hr_zones">心率區間</string>
+    <string name="summary_share">分享</string>
+    <string name="summary_total">總用時</string>
+    <string name="summary_vs_goal">對比目標</string>
+    <string name="summary_ahead_format">%2$d 個分段中有 %1$d 個快於目標</string>
+    <string name="summary_splits">分段成績</string>
+    <string name="summary_col_segment">分段</string>
+    <string name="summary_totals">合計</string>
+    <string name="summary_stat_station_total">站點合計</string>
+    <string name="summary_hr_zones">心率區間</string>
+    <string name="summary_level_caption">我的程度</string>
+    <string name="summary_level_row">查看我的程度</string>
+    <string name="summary_level_hint">與真實比賽成績比較，顯示你在整體與年齡組的百分位。</string>
 </resources>

@@ -3,15 +3,20 @@ package com.bbdyno.hyroxsim.feature.active
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.bbdyno.hyroxsim.core.design.HyroxLabels
+import com.bbdyno.hyroxsim.core.domain.BuiltInTemplates
 import com.bbdyno.hyroxsim.core.domain.EngineError
 import com.bbdyno.hyroxsim.core.domain.EngineState
-import com.bbdyno.hyroxsim.core.domain.HyroxDivision
 import com.bbdyno.hyroxsim.core.domain.PaceReference
+import com.bbdyno.hyroxsim.core.domain.PlanBlock
+import com.bbdyno.hyroxsim.core.domain.SegmentRecord
 import com.bbdyno.hyroxsim.core.domain.SegmentType
+import com.bbdyno.hyroxsim.core.domain.StationKind
 import com.bbdyno.hyroxsim.core.domain.WorkoutEngine
 import com.bbdyno.hyroxsim.core.domain.WorkoutSegment
 import com.bbdyno.hyroxsim.core.domain.WorkoutSource
 import com.bbdyno.hyroxsim.core.domain.WorkoutTemplate
+import com.bbdyno.hyroxsim.core.domain.planBlocks
 import com.bbdyno.hyroxsim.core.persistence.WorkoutCheckpointStore
 import com.bbdyno.hyroxsim.core.persistence.repository.GoalRepository
 import com.bbdyno.hyroxsim.core.persistence.repository.TemplateRepository
@@ -31,24 +36,37 @@ import java.time.Instant
 import java.util.UUID
 import javax.inject.Inject
 
+/** 띠의 한 칸. 화면이 색으로 바꾼다. */
+enum class BlockProgress { Ahead, Behind, Current, Upcoming, Neutral }
+
 data class ActiveWorkoutUiState(
     val engineStateLabel: String = "idle",
     val currentSegmentIndex: Int = 0,
     val totalSegments: Int = 0,
-    val segmentLabel: String = "",
-    val nextLabel: String? = null,
+    val segmentType: SegmentType = SegmentType.Run,
+    /** 같은 종류 안에서 몇 번째인지 (런 3, 스테이션 5). 록스존은 0. */
+    val segmentOrdinal: Int = 0,
+    val stationKind: StationKind? = null,
+    /** 런이면 거리, 스테이션이면 목표·무게. */
+    val segmentDetail: String? = null,
+    val nextType: SegmentType? = null,
+    val nextStationKind: StationKind? = null,
+    val nextTargetMs: Long? = null,
     val segmentElapsedMs: Long = 0,
     val totalElapsedMs: Long = 0,
-    val segmentTargetMs: Long = 0,
+    /** 지금 칸(런 블록 또는 스테이션)의 목표와, 그 칸에서 지금까지 쓴 시간 − 목표. */
+    val blockTargetMs: Long = 0,
+    val blockDeltaMs: Long = 0,
     val totalTargetMs: Long = 0,
-    val segmentDeltaMs: Long = 0,
     val totalDeltaMs: Long = 0,
     val currentHr: Int? = null,
-    val currentDistanceMeters: Double = 0.0,
-    val currentPaceSecondsPerKm: Double? = null,
+    val strip: List<BlockProgress> = emptyList(),
     val finished: Boolean = false,
     val savedWorkoutId: String? = null,
-)
+) {
+    val isPaused: Boolean get() = engineStateLabel == "paused"
+    val isRunning: Boolean get() = engineStateLabel == "running"
+}
 
 @HiltViewModel
 class ActiveWorkoutViewModel @Inject constructor(
@@ -62,6 +80,8 @@ class ActiveWorkoutViewModel @Inject constructor(
     private var engine: WorkoutEngine? = null
     private var perSegmentTargetsMs: List<Long> = emptyList()
     private var totalTargetMs: Long = 0
+    private var blocks: List<PlanBlock> = emptyList()
+    private var lastKnownBpm: Int? = null
     private var locationJob: Job? = null
     private var hrJob: Job? = null
     private var checkpointJob: Job? = null
@@ -79,44 +99,48 @@ class ActiveWorkoutViewModel @Inject constructor(
     private val _ui = MutableStateFlow(ActiveWorkoutUiState())
     val ui: StateFlow<ActiveWorkoutUiState> = _ui.asStateFlow()
 
-    fun startForDivision(divisionRaw: String) {
-        if (startRequested) return
-        startRequested = true
-        val division = HyroxDivision.fromRaw(divisionRaw) ?: return
-        val template = WorkoutTemplate.hyroxPreset(division)
-        resolveGoalAndStart(template)
-    }
-
-    fun startForTemplate(templateId: String) {
+    /**
+     * @param templateKey 저장된 템플릿 ID, 또는 빌트인 키 (`builtin:<division>` / `session:<kind>:<division>`).
+     */
+    fun start(templateKey: String) {
         if (startRequested) return
         startRequested = true
         viewModelScope.launch {
-            val template = templates.findById(templateId) ?: return@launch
+            val template = templates.findById(templateKey)
+                ?: BuiltInTemplates.resolve(templateKey) { HyroxLabels.sessionName(getApplication(), it) }
+            if (template == null) {
+                _ui.value = _ui.value.copy(finished = true)
+                return@launch
+            }
             resolveGoalAndStart(template)
         }
     }
 
-    private fun resolveGoalAndStart(template: WorkoutTemplate) {
-        viewModelScope.launch {
-            val goal = goals.find(template.id)
-            val targetsSec = goal?.targetSegmentsMs?.map { (it / 1000).toInt() }
-                ?: PaceReference.defaultTargetSegmentsSeconds(template)
-            perSegmentTargetsMs = targetsSec.map { it.toLong() * 1000 }
-            totalTargetMs = goal?.targetTotalMs ?: perSegmentTargetsMs.sum()
-            val eng = WorkoutEngine(template)
-            try {
-                eng.start(nowMs())
-            } catch (e: EngineError) {
-                // e.g. a saved template with no segments — nothing to run.
-                _ui.value = _ui.value.copy(finished = true)
-                return@launch
+    private suspend fun resolveGoalAndStart(base: WorkoutTemplate) {
+        val goal = goals.find(base.id)
+        val targetsSec = goal?.targetSegmentsMs?.map { (it / 1000).toInt() }?.takeIf { it.size == base.segments.size }
+            ?: if (base.id.startsWith(WorkoutTemplate.BUILTIN_PREFIX)) PaceReference.defaultTargetSegmentsSeconds(base)
+            else base.segments.map {
+                (it.goalDurationSeconds ?: WorkoutSegment.defaultGoal(it.type, it.distanceMeters)).toInt()
             }
-            engine = eng
-            WorkoutForegroundService.start(getApplication())
-            startSensorCollection()
-            startCheckpointing()
-            viewModelScope.launch { tickLoop() }
+        // 목표를 템플릿에 입혀 둔다 — 그래야 기록에도 같은 목표가 남아 요약 화면의 차이와 맞는다.
+        val template = base.withTargets(targetsSec)
+        perSegmentTargetsMs = targetsSec.map { it.toLong() * 1000 }
+        totalTargetMs = perSegmentTargetsMs.sum()
+        blocks = template.planBlocks
+        val eng = WorkoutEngine(template)
+        try {
+            eng.start(nowMs())
+        } catch (e: EngineError) {
+            // 세그먼트가 없는 템플릿 — 돌릴 것이 없다.
+            _ui.value = _ui.value.copy(finished = true)
+            return
         }
+        engine = eng
+        WorkoutForegroundService.start(getApplication())
+        startSensorCollection()
+        startCheckpointing()
+        viewModelScope.launch { tickLoop() }
     }
 
     private fun startSensorCollection() {
@@ -159,34 +183,62 @@ class ActiveWorkoutViewModel @Inject constructor(
         val idx = eng.currentSegmentIndex ?: -1
         val segElapsed = eng.segmentElapsedMs(now)
         val totElapsed = eng.totalElapsedMs(now)
-        val segTarget = perSegmentTargetsMs.getOrNull(idx.coerceAtLeast(0)) ?: 0
-        val cumulativeTarget = if (idx >= 0) {
-            perSegmentTargetsMs.take(idx + 1).sum()
-        } else {
-            totalTargetMs
-        }
-        val measurements = eng.liveMeasurementsSnapshot
-        val currentHr = measurements.heartRateSamples.lastOrNull()?.bpm
-        val currentDist = measurements.distanceMeters
-        val currentPace = measurements.averagePaceSecondsPerKm(segElapsed / 1000.0)
+        val cumulativeTarget = if (idx >= 0) perSegmentTargetsMs.take(idx + 1).sum() else totalTargetMs
+        // 심박은 세그먼트가 바뀌어도 마지막 값을 유지한다.
+        eng.liveMeasurementsSnapshot.heartRateSamples.lastOrNull()?.bpm?.let { lastKnownBpm = it }
+
+        val segments = eng.template.segments
+        val current = eng.currentSegment
+        val records = eng.records
+        val block = blocks.firstOrNull { idx in it.segmentIndices }
+        // 지금 칸에서 이미 끝낸 세그먼트 + 진행 중인 세그먼트.
+        val blockActual = (block?.segmentIndices.orEmpty().filter { it < idx }
+            .sumOf { records.getOrNull(it)?.activeDurationMs ?: 0L }) + segElapsed
+        val blockTarget = block?.segmentIndices.orEmpty().sumOf { perSegmentTargetsMs.getOrNull(it) ?: 0L }
+        val next = eng.nextSegment
+
         _ui.value = ActiveWorkoutUiState(
             engineStateLabel = eng.state.label,
             currentSegmentIndex = idx,
-            totalSegments = eng.template.segments.size,
-            segmentLabel = eng.currentSegment?.let(::labelFor) ?: "",
-            nextLabel = eng.nextSegment?.let(::labelFor),
+            totalSegments = segments.size,
+            segmentType = current?.type ?: SegmentType.Run,
+            segmentOrdinal = if (current == null || current.type == SegmentType.RoxZone) 0
+            else segments.take(idx + 1).count { it.type == current.type },
+            stationKind = current?.stationKind,
+            segmentDetail = current?.let(::detailFor),
+            nextType = next?.type,
+            nextStationKind = next?.stationKind,
+            nextTargetMs = if (next != null) perSegmentTargetsMs.getOrNull(idx + 1) else null,
             segmentElapsedMs = segElapsed,
             totalElapsedMs = totElapsed,
-            segmentTargetMs = segTarget,
+            blockTargetMs = blockTarget,
+            blockDeltaMs = blockActual - blockTarget,
             totalTargetMs = totalTargetMs,
-            segmentDeltaMs = segElapsed - segTarget,
             totalDeltaMs = totElapsed - cumulativeTarget,
-            currentHr = currentHr,
-            currentDistanceMeters = currentDist,
-            currentPaceSecondsPerKm = currentPace,
+            currentHr = lastKnownBpm,
+            strip = stripFor(idx, records),
             finished = eng.isFinished,
             savedWorkoutId = _ui.value.savedWorkoutId,
         )
+    }
+
+    /** 끝낸 칸은 목표 대비 앞섬/뒤짐, 지금 칸은 흰색, 남은 칸은 어둡게. */
+    private fun stripFor(currentIndex: Int, records: List<SegmentRecord>): List<BlockProgress> = blocks.map { block ->
+        val indices = block.segmentIndices
+        when {
+            currentIndex in indices -> BlockProgress.Current
+            currentIndex < 0 || indices.last() < currentIndex -> {
+                val done = indices.mapNotNull { records.getOrNull(it) }
+                if (done.isEmpty()) BlockProgress.Upcoming
+                else {
+                    val actual = done.sumOf { it.activeDurationMs }
+                    val goal = indices.sumOf { perSegmentTargetsMs.getOrNull(it) ?: 0L }
+                    if (goal <= 0) BlockProgress.Neutral
+                    else if (actual > goal) BlockProgress.Behind else BlockProgress.Ahead
+                }
+            }
+            else -> BlockProgress.Upcoming
+        }
     }
 
     private fun startCheckpointing() {
@@ -281,10 +333,13 @@ class ActiveWorkoutViewModel @Inject constructor(
         stopCollection()
     }
 
-    private fun labelFor(segment: WorkoutSegment): String = when (segment.type) {
-        SegmentType.Run -> "Run"
-        SegmentType.RoxZone -> "ROX Zone"
-        SegmentType.Station -> segment.stationKind?.displayName ?: "Station"
+    private fun detailFor(segment: WorkoutSegment): String? = when (segment.type) {
+        SegmentType.Run -> segment.distanceMeters?.let(HyroxLabels::distance)
+        SegmentType.RoxZone -> null
+        SegmentType.Station -> listOfNotNull(
+            segment.stationTarget?.formatted?.takeIf { it != "—" },
+            segment.weightKg?.let { kg -> (if (kg % 1.0 == 0.0) kg.toInt().toString() else kg.toString()) + " kg" },
+        ).joinToString("  ·  ").ifEmpty { null }
     }
 
     private fun nowMs(): Long = Instant.now().toEpochMilli()

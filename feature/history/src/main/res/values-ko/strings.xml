@@ -2,9 +2,8 @@
 <resources>
     <string name="history_title">기록</string>
     <string name="history_empty">완료한 운동이 없습니다</string>
-    <string name="history_row_meta_time">시간: %1$s</string>
-    <string name="history_row_meta_distance">거리: %1$s km</string>
-    <string name="history_source_watch">Apple Watch</string>
     <string name="history_source_garmin">Garmin</string>
-    <string name="history_source_manual">수동</string>
+    <string name="history_source_manual">휴대폰</string>
+    <string name="history_locked_title_format">기록 %d개 더 있음</string>
+    <string name="history_locked_detail">이전 기록은 그대로 저장되어 있습니다. Pro에서 전부 볼 수 있습니다.</string>
 </resources>

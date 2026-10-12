@@ -1,21 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="active_total_prefix">总计 %1$s</string>
-    <string name="active_target_prefix">目标 %1$s</string>
-    <string name="active_goal_seg">分段</string>
-    <string name="active_goal_total">总计</string>
     <string name="active_paused">已暂停</string>
-    <string name="active_sensor_hr">心率</string>
-    <string name="active_sensor_hr_unit">bpm</string>
-    <string name="active_sensor_dist">距离</string>
-    <string name="active_sensor_dist_unit">km</string>
-    <string name="active_sensor_pace">配速</string>
-    <string name="active_sensor_pace_unit">/km</string>
-    <string name="active_sensor_unknown">—</string>
-    <string name="active_slide_to_advance">滑动继续 →</string>
-    <string name="active_finished">已完成</string>
-    <string name="active_done">完成</string>
+    <string name="active_slide_to_advance">滑动进入下一段</string>
     <string name="active_notification_channel">训练进行中</string>
     <string name="active_notification_title">HyroxSim 训练</string>
     <string name="active_notification_text">正在记录训练。轻点返回。</string>
+    <string name="active_segment_time">分段用时</string>
+    <string name="active_vs_goal">对比目标</string>
+    <string name="active_goal_value">目标 %1$s</string>
+    <string name="active_stat_hr">心率</string>
+    <string name="active_stat_total">总计</string>
+    <string name="active_stat_total_delta">总计对比</string>
+    <string name="active_next_format">下一段  ·  %1$s  %2$s</string>
+    <string name="active_pause">暂停</string>
+    <string name="active_resume">继续</string>
+    <string name="active_end">结束</string>
 </resources>

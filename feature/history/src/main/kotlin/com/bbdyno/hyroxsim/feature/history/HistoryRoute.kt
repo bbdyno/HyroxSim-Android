@@ -1,120 +1,139 @@
 package com.bbdyno.hyroxsim.feature.history
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import java.text.SimpleDateFormat
+import com.bbdyno.hyroxsim.core.design.Caption
+import com.bbdyno.hyroxsim.core.design.Hairline
+import com.bbdyno.hyroxsim.core.design.HyroxColors
+import com.bbdyno.hyroxsim.core.design.HyroxFormat
+import com.bbdyno.hyroxsim.core.design.HyroxScreen
+import com.bbdyno.hyroxsim.core.design.HyroxType
+import com.bbdyno.hyroxsim.core.persistence.repository.WorkoutSummary
+import java.text.DateFormat
 import java.util.Date
-import java.util.Locale
+import com.bbdyno.hyroxsim.core.design.R as DesignR
 
+/**
+ * 운동 기록 목록. 무료 범위(최근 5개) 밖의 기록은 잠긴 줄 하나로 묶어 보여 준다 —
+ * 기록은 그대로 저장돼 있고, 줄을 누르면 구독 안내로 간다.
+ */
 @Composable
 fun HistoryRoute(
+    onBack: () -> Unit,
+    onOpenSummary: (String) -> Unit,
+    onOpenPaywall: () -> Unit,
     modifier: Modifier = Modifier,
-    onBack: () -> Unit = {},
-    onOpenSummary: (String) -> Unit = {},
     vm: HistoryViewModel = hiltViewModel(),
 ) {
-    val rows by vm.summaries.collectAsState(initial = emptyList())
+    val ui by vm.ui.collectAsState()
 
-    Column(
-        modifier = modifier
-            .background(Color.Black)
-            .padding(horizontal = 20.dp, vertical = 12.dp),
+    HyroxScreen(
+        title = stringResource(R.string.history_title),
+        onBack = onBack,
+        backLabel = stringResource(DesignR.string.common_back),
+        scrollable = false,
+        modifier = modifier.testTag("history"),
     ) {
-        Text(
-            text = stringResource(R.string.history_title),
-            color = Color(0xFFFFD700),
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
-        )
-        HorizontalDivider(
-            color = Color(0xFF222222),
-            modifier = Modifier.padding(vertical = 12.dp),
-        )
-
-        if (rows.isEmpty()) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(stringResource(R.string.history_empty), color = Color(0xFF666666), fontSize = 14.sp)
-            }
-            return@Column
+        if (ui.loaded && ui.visible.isEmpty()) {
+            Caption(stringResource(R.string.history_empty), modifier = Modifier.padding(top = 32.dp))
+            return@HyroxScreen
         }
-
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(rows) { s ->
-                Surface(
-                    onClick = { onOpenSummary(s.id) },
-                    color = Color(0xFF0C0C0C),
-                    contentColor = Color.White,
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(
-                            text = s.templateName,
-                            color = Color.White,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                        Text(
-                            text = "${formatDate(s.finishedAtEpochMs)}   ·   ${badge(s.sourceRaw)}",
-                            color = Color(0xFF888888),
-                            fontSize = 12.sp,
-                            modifier = Modifier.padding(top = 4.dp),
-                        )
-                        Text(
-                            text = stringResource(
-                                R.string.history_row_meta_time,
-                                formatElapsed(s.totalActiveDurationMs),
-                            ) + "   " + stringResource(
-                                R.string.history_row_meta_distance,
-                                "%.2f".format(s.totalDistanceMeters / 1000),
-                            ),
-                            color = Color(0xFFAAAAAA),
-                            fontSize = 12.sp,
-                            modifier = Modifier.padding(top = 2.dp),
-                        )
-                    }
-                }
+        LazyColumn(Modifier.fillMaxWidth()) {
+            items(ui.visible, key = { it.id }) { summary ->
+                HistoryRow(summary, onClick = { onOpenSummary(summary.id) })
+            }
+            if (ui.lockedCount > 0) {
+                item(key = "locked") { LockedRow(ui.lockedCount, onOpenPaywall) }
             }
         }
     }
 }
 
 @Composable
-private fun badge(sourceRaw: String): String = when (sourceRaw) {
-    "watch" -> stringResource(R.string.history_source_watch)
-    "garmin" -> stringResource(R.string.history_source_garmin)
-    else -> stringResource(R.string.history_source_manual)
+private fun HistoryRow(summary: WorkoutSummary, onClick: () -> Unit) {
+    Column(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).testTag("history_row")) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 62.dp).padding(vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(
+                    summary.templateName.uppercase(),
+                    style = HyroxType.body(13, FontWeight.Bold),
+                    color = HyroxColors.TextPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
+                        .format(Date(summary.finishedAtEpochMs)) + "  ·  " + sourceLabel(summary.sourceRaw),
+                    style = HyroxType.body(11),
+                    color = HyroxColors.TextSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Text(
+                HyroxFormat.hmsMs(summary.totalActiveDurationMs),
+                style = HyroxType.number(17),
+                color = HyroxColors.TextPrimary,
+            )
+            Text("→", style = HyroxType.body(15, FontWeight.Bold), color = HyroxColors.TextSecondary)
+        }
+        Hairline()
+    }
 }
 
-private fun formatDate(ms: Long): String =
-    SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date(ms))
+@Composable
+private fun LockedRow(count: Int, onClick: () -> Unit) {
+    Column(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).testTag("history_locked")) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 66.dp).padding(vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(
+                    stringResource(R.string.history_locked_title_format, count).uppercase(),
+                    style = HyroxType.body(13, FontWeight.Bold),
+                    color = HyroxColors.Accent,
+                )
+                Text(
+                    stringResource(R.string.history_locked_detail),
+                    style = HyroxType.body(11),
+                    color = HyroxColors.TextSecondary,
+                )
+            }
+            Text("PRO", style = HyroxType.number(12, FontWeight.Black), color = HyroxColors.Accent)
+            Text("→", style = HyroxType.body(15, FontWeight.Bold), color = HyroxColors.Accent)
+        }
+        Hairline()
+    }
+}
 
-private fun formatElapsed(ms: Long): String {
-    val totalSec = ms / 1000
-    val h = totalSec / 3600
-    val m = (totalSec % 3600) / 60
-    val s = totalSec % 60
-    return if (h > 0) "%d:%02d:%02d".format(h, m, s) else "%02d:%02d".format(m, s)
+@Composable
+private fun sourceLabel(sourceRaw: String): String = when (sourceRaw) {
+    "garmin" -> stringResource(R.string.history_source_garmin)
+    else -> stringResource(R.string.history_source_manual)
 }

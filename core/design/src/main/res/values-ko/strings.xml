@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">뒤로</string>
+    <string name="common_ok">확인</string>
+    <string name="common_cancel">취소</string>
+    <string name="common_save">저장</string>
+    <string name="common_delete">삭제</string>
+    <string name="common_run">런</string>
+    <string name="common_run_distance">런 %s</string>
+    <string name="common_rox_zone">ROX ZONE</string>
+    <string name="common_station">스테이션</string>
+    <string name="training_session_compromised_run_name">컴프로마이즈드 런</string>
+    <string name="training_session_compromised_run_summary">1 km 런 직후 런지, 4라운드. 기록을 가장 크게 가르는 피로 상태 러닝을 훈련합니다.</string>
+    <string name="training_session_half_simulation_name">하프 시뮬레이션</string>
+    <string name="training_session_half_simulation_summary">런 1~4 + 스테이션 1~4를 대회 볼륨 그대로.</string>
+    <string name="training_session_station_intervals_name">스테이션 인터벌</string>
+    <string name="training_session_station_intervals_summary">월볼 · 버피 · 런지 3라운드. 시간 손실이 가장 큰 세 종목입니다.</string>
+    <string name="training_session_roxzone_drill_name">록스존 전환 드릴</string>
+    <string name="training_session_roxzone_drill_summary">400 m 런 → 록스존 → 스테이션 진입 반복. 전환이 몸에 붙을 때까지.</string>
+    <string name="training_session_wall_ball_ladder_name">월볼 사다리</string>
+    <string name="training_session_wall_ball_ladder_summary">대회 볼륨 월볼을 30·25·20·15·10 내림차순 세트로 나눠서.</string>
+    <string name="training_session_pft_benchmark_name">체력 테스트 (PFT)</string>
+    <string name="training_session_pft_benchmark_summary">공식 6종 테스트 — 몇 주에 한 번 반복해 현재 위치를 확인합니다.</string>
+</resources>

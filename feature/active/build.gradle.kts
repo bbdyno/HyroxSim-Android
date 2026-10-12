@@ -8,7 +8,7 @@ plugins {
 
 android {
     namespace = "com.bbdyno.hyroxsim.feature.active"
-    compileSdk = 34
+    compileSdk = 35
     defaultConfig { minSdk = 26 }
     buildFeatures { compose = true }
     compileOptions {
@@ -20,6 +20,7 @@ android {
 
 dependencies {
     implementation(project(":core:domain"))
+    implementation(project(":core:design"))
     implementation(project(":core:persistence"))
     implementation(project(":core:sensors"))
     implementation(libs.androidx.core.ktx)

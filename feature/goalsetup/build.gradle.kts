@@ -8,7 +8,7 @@ plugins {
 
 android {
     namespace = "com.bbdyno.hyroxsim.feature.goalsetup"
-    compileSdk = 34
+    compileSdk = 35
     defaultConfig { minSdk = 26 }
     buildFeatures { compose = true }
     compileOptions {
@@ -20,6 +20,8 @@ android {
 
 dependencies {
     implementation(project(":core:domain"))
+    implementation(project(":core:design"))
+    implementation(project(":core:pacedata"))
     implementation(project(":core:persistence"))
     implementation(project(":core:sync-garmin"))
     implementation(libs.androidx.core.ktx)
@@ -29,7 +31,6 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.material.icons)
     implementation(libs.hilt.android)
     implementation(libs.hilt.navigation.compose)
     ksp(libs.hilt.compiler)

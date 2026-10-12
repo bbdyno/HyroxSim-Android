@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">戻る</string>
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">キャンセル</string>
+    <string name="common_save">保存</string>
+    <string name="common_delete">削除</string>
+    <string name="common_run">ラン</string>
+    <string name="common_run_distance">ラン %s</string>
+    <string name="common_rox_zone">ROX ZONE</string>
+    <string name="common_station">ステーション</string>
+    <string name="training_session_compromised_run_name">コンプロマイズド・ラン</string>
+    <string name="training_session_compromised_run_summary">1 kmラン直後にランジ、4ラウンド。記録を最も左右する疲労下のランを鍛えます。</string>
+    <string name="training_session_half_simulation_name">ハーフシミュレーション</string>
+    <string name="training_session_half_simulation_summary">ラン1〜4とステーション1〜4を本番と同じ量で。</string>
+    <string name="training_session_station_intervals_name">ステーションインターバル</string>
+    <string name="training_session_station_intervals_summary">ウォールボール・バーピー・ランジを3ラウンド。ロスが最も大きい3種目です。</string>
+    <string name="training_session_roxzone_drill_name">ROXゾーン移行ドリル</string>
+    <string name="training_session_roxzone_drill_summary">400 mラン→ROXゾーン→ステーション進入を反復。移行を体に覚えさせます。</string>
+    <string name="training_session_wall_ball_ladder_name">ウォールボール・ラダー</string>
+    <string name="training_session_wall_ball_ladder_summary">本番と同じ回数を30・25・20・15・10の降順セットに分割。</string>
+    <string name="training_session_pft_benchmark_name">体力テスト (PFT)</string>
+    <string name="training_session_pft_benchmark_summary">公式6種目のテスト — 数週間ごとに繰り返して現在地を確認します。</string>
+</resources>

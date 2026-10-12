@@ -1,17 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_back">Back</string>
     <string name="settings_title">Settings</string>
-    <string name="settings_app_version_title">App Version</string>
-    <string name="settings_app_version_value">1.0.0 (Android · Garmin only)</string>
-
-    <string name="settings_garmin_title">Pair Garmin Watch</string>
     <string name="settings_garmin_instructions">To record HYROX workouts with your Garmin watch:\n• Install Garmin Connect on this phone and sign in\n• Pair your watch with Garmin Connect\n• Install HyroxSim watch app from Connect IQ Store</string>
-    <string name="settings_garmin_status_prefix">Status: %1$s</string>
-    <string name="settings_garmin_status_disconnected">Not connected</string>
     <string name="settings_garmin_status_launched">Garmin Connect launched</string>
-    <string name="settings_garmin_pick_device">Select Device</string>
-
     <string name="settings_sensor_title">Sensor Permissions</string>
     <string name="settings_permission_location_label">Location (GPS)</string>
     <string name="settings_permission_location_desc">Run / ROX Zone distance and pace tracking</string>
@@ -21,4 +12,22 @@
     <string name="settings_permission_granted">Allowed</string>
     <string name="settings_permission_allow">Allow</string>
     <string name="settings_permission_unsupported">Unsupported</string>
+    <string name="settings_section_subscription">SUBSCRIPTION</string>
+    <string name="settings_row_subscription">HyroxSim Pro</string>
+    <string name="settings_row_subscription_free">Free — see what Pro adds</string>
+    <string name="settings_row_subscription_subscriber">Subscribed</string>
+    <string name="settings_row_subscription_manage">Manage Subscription</string>
+    <string name="settings_row_subscription_restore">Restore Purchases</string>
+    <string name="settings_restore_nothing">No active subscription found for this Google account.</string>
+    <string name="settings_restore_failed">Couldn\'t reach Google Play. Check your connection and try again.</string>
+    <string name="settings_section_device">DEVICE</string>
+    <string name="settings_row_garmin">Garmin Watch</string>
+    <string name="settings_row_garmin_disconnected">Not connected</string>
+    <string name="settings_section_about">ABOUT</string>
+    <string name="settings_row_fitboost">FitBoost</string>
+    <string name="settings_row_fitboost_subtitle">Our weight-training log</string>
+    <string name="settings_row_terms">Terms</string>
+    <string name="settings_row_privacy">Privacy</string>
+    <string name="settings_row_version">App Version</string>
+    <string name="settings_footer_unofficial">Unofficial app. Not affiliated with, endorsed by, or connected to HYROX. HYROX is a trademark of its respective owner.</string>
 </resources>

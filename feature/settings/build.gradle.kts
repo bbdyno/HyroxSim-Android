@@ -8,7 +8,7 @@ plugins {
 
 android {
     namespace = "com.bbdyno.hyroxsim.feature.settings"
-    compileSdk = 34
+    compileSdk = 35
     defaultConfig { minSdk = 26 }
     buildFeatures { compose = true }
     compileOptions {
@@ -20,6 +20,8 @@ android {
 
 dependencies {
     implementation(project(":core:domain"))
+    implementation(project(":core:design"))
+    implementation(project(":core:billing"))
     implementation(project(":core:sync-garmin"))
     implementation(project(":core:sensors"))
     implementation(libs.androidx.core.ktx)

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">返回</string>
+    <string name="common_ok">好</string>
+    <string name="common_cancel">取消</string>
+    <string name="common_save">儲存</string>
+    <string name="common_delete">刪除</string>
+    <string name="common_run">跑步</string>
+    <string name="common_run_distance">跑步 %s</string>
+    <string name="common_rox_zone">ROX ZONE</string>
+    <string name="common_station">站點</string>
+    <string name="training_session_compromised_run_name">疲勞跑</string>
+    <string name="training_session_compromised_run_summary">1 公里跑接弓步走,共 4 輪。訓練最能決定成績的疲勞狀態跑。</string>
+    <string name="training_session_half_simulation_name">半程模擬</string>
+    <string name="training_session_half_simulation_summary">跑 1~4 與前四個站點,維持正式比賽的量。</string>
+    <string name="training_session_station_intervals_name">站點間歇</string>
+    <string name="training_session_station_intervals_summary">牆球、波比跳遠、弓步走 3 輪 —— 最耗時間的三個站點。</string>
+    <string name="training_session_roxzone_drill_name">ROX 區轉換訓練</string>
+    <string name="training_session_roxzone_drill_summary">400 公尺跑 → ROX 區 → 進入站點,反覆練到轉換成為本能。</string>
+    <string name="training_session_wall_ball_ladder_name">牆球階梯</string>
+    <string name="training_session_wall_ball_ladder_summary">把正式比賽的牆球次數拆成 30·25·20·15·10 的遞減組。</string>
+    <string name="training_session_pft_benchmark_name">體能測試 (PFT)</string>
+    <string name="training_session_pft_benchmark_summary">官方六項測試 — 每隔幾週重複一次，了解目前水準。</string>
+</resources>

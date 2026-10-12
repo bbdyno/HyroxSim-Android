@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Back</string>
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_save">Save</string>
+    <string name="common_delete">Delete</string>
+    <string name="common_run">RUN</string>
+    <string name="common_run_distance">RUN %s</string>
+    <string name="common_rox_zone">ROX ZONE</string>
+    <string name="common_station">STATION</string>
+    <string name="training_session_compromised_run_name">Compromised Run</string>
+    <string name="training_session_compromised_run_summary">1 km run straight into lunges, 4 rounds. Trains the run that decides your race.</string>
+    <string name="training_session_half_simulation_name">Half Simulation</string>
+    <string name="training_session_half_simulation_summary">Runs 1–4 with the first four stations, at full race volume.</string>
+    <string name="training_session_station_intervals_name">Station Intervals</string>
+    <string name="training_session_station_intervals_summary">3 rounds of wall balls, burpees and lunges — the stations that cost the most time.</string>
+    <string name="training_session_roxzone_drill_name">ROX Zone Drill</string>
+    <string name="training_session_roxzone_drill_summary">400 m run, ROX Zone, station entry. Repeat until transitions are automatic.</string>
+    <string name="training_session_wall_ball_ladder_name">Wall Ball Ladder</string>
+    <string name="training_session_wall_ball_ladder_summary">Race-volume wall balls broken into a descending ladder: 30·25·20·15·10.</string>
+    <string name="training_session_pft_benchmark_name">Physical Fitness Test</string>
+    <string name="training_session_pft_benchmark_summary">The official six-part test — repeat it every few weeks to see where you stand.</string>
+</resources>

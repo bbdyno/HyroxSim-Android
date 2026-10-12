@@ -1,17 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_back">返回</string>
     <string name="settings_title">設定</string>
-    <string name="settings_app_version_title">應用版本</string>
-    <string name="settings_app_version_value">1.0.0 (Android · 僅 Garmin)</string>
-
-    <string name="settings_garmin_title">連接 Garmin 手錶</string>
     <string name="settings_garmin_instructions">使用 Garmin 手錶記錄 HYROX 訓練:\n• 在此手機安裝並登入 Garmin Connect\n• 將手錶與 Garmin Connect 配對\n• 從 Connect IQ 商店安裝 HyroxSim 手錶應用</string>
-    <string name="settings_garmin_status_prefix">狀態: %1$s</string>
-    <string name="settings_garmin_status_disconnected">未連接</string>
     <string name="settings_garmin_status_launched">Garmin Connect 已啟動</string>
-    <string name="settings_garmin_pick_device">選擇裝置</string>
-
     <string name="settings_sensor_title">感測器權限</string>
     <string name="settings_permission_location_label">位置 (GPS)</string>
     <string name="settings_permission_location_desc">跑步 / ROX Zone 距離和配速追蹤</string>
@@ -21,4 +12,22 @@
     <string name="settings_permission_granted">已允許</string>
     <string name="settings_permission_allow">允許</string>
     <string name="settings_permission_unsupported">不支援</string>
+    <string name="settings_section_subscription">訂閱</string>
+    <string name="settings_row_subscription">HyroxSim Pro</string>
+    <string name="settings_row_subscription_free">免費使用中 — 查看 Pro 功能</string>
+    <string name="settings_row_subscription_subscriber">已訂閱</string>
+    <string name="settings_row_subscription_manage">管理訂閱</string>
+    <string name="settings_row_subscription_restore">回復購買</string>
+    <string name="settings_restore_nothing">此 Google 帳戶下沒有有效訂閱。</string>
+    <string name="settings_restore_failed">無法連線到 Google Play。請檢查網路後重試。</string>
+    <string name="settings_section_device">裝置</string>
+    <string name="settings_row_garmin">Garmin 手錶</string>
+    <string name="settings_row_garmin_disconnected">未連接</string>
+    <string name="settings_section_about">關於</string>
+    <string name="settings_row_fitboost">FitBoost</string>
+    <string name="settings_row_fitboost_subtitle">我們的重訓紀錄 App</string>
+    <string name="settings_row_terms">使用條款</string>
+    <string name="settings_row_privacy">隱私</string>
+    <string name="settings_row_version">應用程式版本</string>
+    <string name="settings_footer_unofficial">非官方應用程式。與 HYROX 並無從屬、背書或關聯關係。HYROX 為其權利人之商標。</string>
 </resources>
