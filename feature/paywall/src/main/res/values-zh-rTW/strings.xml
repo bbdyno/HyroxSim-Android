@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="paywall_caption">HyroxSim Pro</string>
+    <string name="paywall_headline">了解自己的程度，\n只練該練的。</string>
+    <string name="paywall_close">關閉</string>
+    <string name="paywall_trigger_format">%s屬於 Pro 功能。</string>
+    <string name="paywall_free_note">免費版可繼續使用：比賽模擬器、最近 5 筆紀錄、1 個自訂訓練、1 種訓練課、手錶同步。</string>
+    <string name="paywall_plan_yearly">年度訂閱</string>
+    <string name="paywall_plan_monthly">月度訂閱</string>
+    <string name="paywall_per_month_format">約每月 %s</string>
+    <string name="paywall_per_month_saving_format">約每月 %1$s · 省 %2$d%%</string>
+    <string name="paywall_subscribe">開始訂閱</string>
+    <string name="paywall_retry">重試</string>
+    <string name="paywall_purchase_failed">購買未完成，未扣款。</string>
+    <string name="paywall_restore">回復購買</string>
+    <string name="paywall_terms">使用條款</string>
+    <string name="paywall_privacy">隱私</string>
+    <string name="paywall_products_unavailable">無法從 Google Play 載入方案。請檢查網路後重試。</string>
+    <string name="paywall_loading">正在載入方案…</string>
+    <string name="paywall_restore_nothing">此 Google 帳戶下沒有有效訂閱。</string>
+    <string name="paywall_restore_failed">無法連線到 Google Play。請檢查網路後重試。</string>
+    <string name="paywall_disclosure">取消前將自動續訂。可在「Google Play &gt; 付款和訂閱 &gt; 訂閱」中隨時取消。</string>
+    <string name="paywall_debug_plans">範例價格（偵錯版）。未連線到 Play。</string>
+    <string name="paywall_feature_level_assessment_title">程度評估</string>
+    <string name="paywall_feature_level_assessment_detail">與真實比賽成績比較，顯示你在整體與年齡組的百分位。</string>
+    <string name="paywall_feature_weakness_diagnosis_title">弱項診斷</string>
+    <string name="paywall_feature_weakness_diagnosis_detail">指出你比同程度選手多花時間的站點與跑步段。</string>
+    <string name="paywall_feature_finish_prediction_title">完賽時間預測</string>
+    <string name="paywall_feature_finish_prediction_detail">依訓練紀錄推算比賽成績。</string>
+    <string name="paywall_feature_team_strategy_title">雙人與接力策略</string>
+    <string name="paywall_feature_team_strategy_detail">依搭檔的強項推薦站點分工。</string>
+    <string name="paywall_feature_training_plan_title">賽前訓練計畫</string>
+    <string name="paywall_feature_training_plan_detail">依比賽日期產生每週計畫。</string>
+    <string name="paywall_feature_race_archive_title">比賽成績典藏</string>
+    <string name="paywall_feature_race_archive_detail">保存所有官方成績，也可透過成績頁照片保存。</string>
+    <string name="paywall_feature_result_scan_title">成績頁辨識</string>
+    <string name="paywall_feature_result_scan_detail">拍下成績頁即可保存分段成績。</string>
+    <string name="paywall_feature_unlimited_history_title">全部紀錄</string>
+    <string name="paywall_feature_unlimited_history_detail">查看所有歷史訓練，而不只是最近 5 筆。</string>
+    <string name="paywall_feature_unlimited_templates_title">自訂訓練不限量</string>
+    <string name="paywall_feature_unlimited_templates_detail">想建多少就建多少。</string>
+    <string name="paywall_feature_all_training_sessions_title">全部訓練課</string>
+    <string name="paywall_feature_all_training_sessions_detail">使用所有站點專項訓練課。</string>
+</resources>

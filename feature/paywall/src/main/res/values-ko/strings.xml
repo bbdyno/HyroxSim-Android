@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="paywall_caption">HyroxSim Pro</string>
+    <string name="paywall_headline">내 위치를 알고,\n필요한 것만 훈련하세요.</string>
+    <string name="paywall_close">닫기</string>
+    <string name="paywall_trigger_format">‘%s’ 기능은 Pro에서 열립니다.</string>
+    <string name="paywall_free_note">무료로도 계속 쓸 수 있습니다: 레이스 시뮬레이터, 최근 기록 5개, 커스텀 운동 1개, 훈련 세션 1종, 워치 동기화.</string>
+    <string name="paywall_plan_yearly">연 구독</string>
+    <string name="paywall_plan_monthly">월 구독</string>
+    <string name="paywall_per_month_format">월 %s꼴</string>
+    <string name="paywall_per_month_saving_format">월 %1$s꼴 · %2$d%% 절약</string>
+    <string name="paywall_subscribe">구독 시작</string>
+    <string name="paywall_retry">다시 시도</string>
+    <string name="paywall_purchase_failed">결제가 완료되지 않았습니다. 요금은 청구되지 않았습니다.</string>
+    <string name="paywall_restore">구매 복원</string>
+    <string name="paywall_terms">이용약관</string>
+    <string name="paywall_privacy">개인정보</string>
+    <string name="paywall_products_unavailable">Google Play에서 요금제를 불러오지 못했습니다. 연결을 확인하고 다시 시도해 주세요.</string>
+    <string name="paywall_loading">요금제를 불러오는 중…</string>
+    <string name="paywall_restore_nothing">이 Google 계정에서 유효한 구독을 찾지 못했습니다.</string>
+    <string name="paywall_restore_failed">Google Play에 연결하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.</string>
+    <string name="paywall_disclosure">해지하기 전까지 자동으로 갱신됩니다. Google Play &gt; 결제 및 정기 결제 &gt; 정기 결제에서 언제든 해지할 수 있습니다.</string>
+    <string name="paywall_debug_plans">예시 가격입니다 (디버그 빌드). Play에 연결되지 않았습니다.</string>
+    <string name="paywall_feature_level_assessment_title">내 수준 판정</string>
+    <string name="paywall_feature_level_assessment_detail">실제 대회 기록과 비교해 전체·연령대 상위 몇 %인지 보여 줍니다.</string>
+    <string name="paywall_feature_weakness_diagnosis_title">약점 진단</string>
+    <string name="paywall_feature_weakness_diagnosis_detail">같은 수준 선수들보다 시간을 가장 많이 잃는 스테이션과 런을 짚어 줍니다.</string>
+    <string name="paywall_feature_finish_prediction_title">완주 시간 예측</string>
+    <string name="paywall_feature_finish_prediction_detail">훈련 기록으로 대회 예상 기록을 계산합니다.</string>
+    <string name="paywall_feature_team_strategy_title">더블·릴레이 전략</string>
+    <string name="paywall_feature_team_strategy_detail">파트너별 강점에 맞춰 스테이션 분담을 추천합니다.</string>
+    <string name="paywall_feature_training_plan_title">대회까지 훈련 계획</string>
+    <string name="paywall_feature_training_plan_detail">대회 날짜에 맞춘 주간 계획을 만들어 줍니다.</string>
+    <string name="paywall_feature_race_archive_title">대회 기록 보관함</string>
+    <string name="paywall_feature_race_archive_detail">공식 대회 기록을 전부 보관합니다. 결과 화면 사진으로도 저장됩니다.</string>
+    <string name="paywall_feature_result_scan_title">결과 화면 인식</string>
+    <string name="paywall_feature_result_scan_detail">대회 결과 화면을 찍으면 구간 기록을 저장합니다.</string>
+    <string name="paywall_feature_unlimited_history_title">전체 기록</string>
+    <string name="paywall_feature_unlimited_history_detail">최근 5개가 아니라 지난 운동 전부를 봅니다.</string>
+    <string name="paywall_feature_unlimited_templates_title">커스텀 운동 무제한</string>
+    <string name="paywall_feature_unlimited_templates_detail">운동을 원하는 만큼 만듭니다.</string>
+    <string name="paywall_feature_all_training_sessions_title">훈련 세션 전체</string>
+    <string name="paywall_feature_all_training_sessions_detail">스테이션별 훈련 세션을 모두 씁니다.</string>
+</resources>

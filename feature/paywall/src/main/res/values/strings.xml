@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="paywall_caption">HyroxSim Pro</string>
+    <string name="paywall_headline">Know where you stand.\nTrain what matters.</string>
+    <string name="paywall_close">Close</string>
+    <string name="paywall_trigger_format">%s is part of Pro.</string>
+    <string name="paywall_free_note">Free keeps working: the race simulator, your 5 latest results, 1 custom workout, 1 training session, watch sync.</string>
+    <string name="paywall_plan_yearly">YEARLY</string>
+    <string name="paywall_plan_monthly">MONTHLY</string>
+    <string name="paywall_per_month_format">%s / month</string>
+    <string name="paywall_per_month_saving_format">%1$s / month · save %2$d%%</string>
+    <string name="paywall_subscribe">SUBSCRIBE</string>
+    <string name="paywall_retry">TRY AGAIN</string>
+    <string name="paywall_purchase_failed">The purchase didn\'t go through. You were not charged.</string>
+    <string name="paywall_restore">Restore</string>
+    <string name="paywall_terms">Terms</string>
+    <string name="paywall_privacy">Privacy</string>
+    <string name="paywall_products_unavailable">Couldn\'t load plans from Google Play. Check your connection and try again.</string>
+    <string name="paywall_loading">Loading plans…</string>
+    <string name="paywall_restore_nothing">No active subscription found for this Google account.</string>
+    <string name="paywall_restore_failed">Couldn\'t reach Google Play. Check your connection and try again.</string>
+    <string name="paywall_disclosure">Renews automatically until cancelled. Cancel any time in Google Play &gt; Payments &amp; subscriptions &gt; Subscriptions.</string>
+    <string name="paywall_debug_plans">Sample prices (debug build). Play was not reached.</string>
+    <string name="paywall_feature_level_assessment_title">Your level</string>
+    <string name="paywall_feature_level_assessment_detail">See your percentile against real race results, overall and in your age group.</string>
+    <string name="paywall_feature_weakness_diagnosis_title">Weak spots</string>
+    <string name="paywall_feature_weakness_diagnosis_detail">Which stations and runs cost you the most time versus athletes at your level.</string>
+    <string name="paywall_feature_finish_prediction_title">Finish time prediction</string>
+    <string name="paywall_feature_finish_prediction_detail">A projected race time from your training results.</string>
+    <string name="paywall_feature_team_strategy_title">Doubles &amp; relay strategy</string>
+    <string name="paywall_feature_team_strategy_detail">Who takes which station, based on each partner’s strengths.</string>
+    <string name="paywall_feature_training_plan_title">Race-day training plan</string>
+    <string name="paywall_feature_training_plan_detail">A weekly plan counting down to your race date.</string>
+    <string name="paywall_feature_race_archive_title">Race results archive</string>
+    <string name="paywall_feature_race_archive_detail">Keep every official result, including scans of your results screen.</string>
+    <string name="paywall_feature_result_scan_title">Results screen scan</string>
+    <string name="paywall_feature_result_scan_detail">Photograph your results screen and save the splits.</string>
+    <string name="paywall_feature_unlimited_history_title">Full history</string>
+    <string name="paywall_feature_unlimited_history_detail">Every past workout, not just the latest 5.</string>
+    <string name="paywall_feature_unlimited_templates_title">Unlimited custom workouts</string>
+    <string name="paywall_feature_unlimited_templates_detail">Build as many workouts as you want.</string>
+    <string name="paywall_feature_all_training_sessions_title">All training sessions</string>
+    <string name="paywall_feature_all_training_sessions_detail">Every station-focused session.</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="paywall_caption">HyroxSim Pro</string>
+    <string name="paywall_headline">自分の位置を知り、\n必要な練習だけを。</string>
+    <string name="paywall_close">閉じる</string>
+    <string name="paywall_trigger_format">%sはPro機能です。</string>
+    <string name="paywall_free_note">無料でも使い続けられます：レースシミュレーター、最新の記録5件、カスタムワークアウト1件、トレーニングセッション1種、ウォッチ同期。</string>
+    <string name="paywall_plan_yearly">年額</string>
+    <string name="paywall_plan_monthly">月額</string>
+    <string name="paywall_per_month_format">月あたり %s</string>
+    <string name="paywall_per_month_saving_format">月あたり %1$s · %2$d%% お得</string>
+    <string name="paywall_subscribe">登録する</string>
+    <string name="paywall_retry">再試行</string>
+    <string name="paywall_purchase_failed">購入は完了しませんでした。請求は発生していません。</string>
+    <string name="paywall_restore">購入を復元</string>
+    <string name="paywall_terms">利用規約</string>
+    <string name="paywall_privacy">プライバシー</string>
+    <string name="paywall_products_unavailable">Google Playからプランを読み込めませんでした。接続を確認して再試行してください。</string>
+    <string name="paywall_loading">プランを読み込み中…</string>
+    <string name="paywall_restore_nothing">このGoogleアカウントに有効なサブスクリプションが見つかりません。</string>
+    <string name="paywall_restore_failed">Google Playに接続できませんでした。接続を確認して再試行してください。</string>
+    <string name="paywall_disclosure">解約するまで自動更新されます。Google Play &gt; お支払いと定期購入 &gt; 定期購入でいつでも解約できます。</string>
+    <string name="paywall_debug_plans">サンプル価格です（デバッグビルド）。Playには接続していません。</string>
+    <string name="paywall_feature_level_assessment_title">レベル判定</string>
+    <string name="paywall_feature_level_assessment_detail">実際のレース結果と比べ、全体・年代別の上位何%かを表示します。</string>
+    <string name="paywall_feature_weakness_diagnosis_title">弱点診断</string>
+    <string name="paywall_feature_weakness_diagnosis_detail">同レベルの選手より時間を失っているステーションとランを示します。</string>
+    <string name="paywall_feature_finish_prediction_title">完走タイム予測</string>
+    <string name="paywall_feature_finish_prediction_detail">トレーニング記録からレースの予想タイムを計算します。</string>
+    <string name="paywall_feature_team_strategy_title">ダブルス・リレー戦略</string>
+    <string name="paywall_feature_team_strategy_detail">パートナーの強みに合わせてステーションの分担を提案します。</string>
+    <string name="paywall_feature_training_plan_title">レースまでの練習計画</string>
+    <string name="paywall_feature_training_plan_detail">レース日に合わせた週間プランを作ります。</string>
+    <string name="paywall_feature_race_archive_title">レース記録アーカイブ</string>
+    <string name="paywall_feature_race_archive_detail">公式結果をすべて保管。結果画面の写真からも保存できます。</string>
+    <string name="paywall_feature_result_scan_title">結果画面スキャン</string>
+    <string name="paywall_feature_result_scan_detail">結果画面を撮影してスプリットを保存。</string>
+    <string name="paywall_feature_unlimited_history_title">すべての履歴</string>
+    <string name="paywall_feature_unlimited_history_detail">最新5件だけでなく、過去のワークアウトすべて。</string>
+    <string name="paywall_feature_unlimited_templates_title">カスタムワークアウト無制限</string>
+    <string name="paywall_feature_unlimited_templates_detail">好きなだけワークアウトを作成。</string>
+    <string name="paywall_feature_all_training_sessions_title">すべてのトレーニングセッション</string>
+    <string name="paywall_feature_all_training_sessions_detail">ステーション別セッションをすべて利用。</string>
+</resources>

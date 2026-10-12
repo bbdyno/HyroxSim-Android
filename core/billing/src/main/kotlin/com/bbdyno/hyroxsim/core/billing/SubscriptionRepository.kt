@@ -100,10 +100,36 @@ class SubscriptionRepository(
         else RestoreResult.NothingToRestore
     }
 
-    suspend fun loadPlans(): BillingOutcome<List<SubscriptionPlan>> = gateway.queryPlans()
+    /** 디버그 빌드에서 켜면, 스토어에서 요금제를 못 받았을 때 예시 요금제를 대신 돌려준다. */
+    var debugSamplePlans: Boolean = false
+        set(value) {
+            field = value && debugOverridesEnabled
+        }
+
+    /** 방금 돌려준 요금제가 예시(스토어 값이 아님)인지. 화면이 그렇다고 밝혀야 한다. */
+    var lastPlansWereSamples: Boolean = false
+        private set
+
+    suspend fun loadPlans(): BillingOutcome<List<SubscriptionPlan>> {
+        val outcome = gateway.queryPlans()
+        lastPlansWereSamples = false
+        if (outcome is BillingOutcome.Failure && debugSamplePlans) {
+            lastPlansWereSamples = true
+            return BillingOutcome.Success(SAMPLE_PLANS)
+        }
+        return outcome
+    }
 
     suspend fun purchase(activity: Activity, plan: SubscriptionPlan): PurchaseLaunch =
         gateway.launchPurchase(activity, plan)
+
+    private companion object {
+        /** 에뮬레이터에서 페이월 배치를 확인하려는 값. 릴리스 빌드에서는 쓰이지 않는다. */
+        val SAMPLE_PLANS = listOf(
+            SubscriptionPlan(SubscriptionProducts.BASE_PLAN_YEARLY, "", "₩29,000", 29_000_000_000L, "KRW", "P1Y"),
+            SubscriptionPlan(SubscriptionProducts.BASE_PLAN_MONTHLY, "", "₩4,900", 4_900_000_000L, "KRW", "P1M"),
+        )
+    }
 
     /**
      * 디버그 빌드에서 등급을 강제로 정한다 (에뮬레이터에서 두 등급을 모두 보려고).
