@@ -19,6 +19,8 @@ datastore = "1.1.1"
 junit = "4.13.2"
 androidx-junit = "1.2.1"
 kotlinx-serialization = "1.7.3"
+billing = "9.1.0"
+mlkit-text = "16.0.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "core-ktx" }
@@ -54,6 +56,8 @@ garmin-connectiq = { group = "com.garmin.connectiq", name = "ciq-companion-app-s
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidx-junit" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
+play-billing = { group = "com.android.billingclient", name = "billing", version.ref = "billing" }
+mlkit-text-recognition = { group = "com.google.mlkit", name = "text-recognition", version.ref = "mlkit-text" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
