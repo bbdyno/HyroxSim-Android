@@ -9,14 +9,23 @@ plugins {
 
 android {
     namespace = "com.bbdyno.hyroxsim"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.bbdyno.app.HyroxSim"
         minSdk = 26
-        targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        targetSdk = 35
+        versionCode = 20000
+        versionName = "2.0.0"
+    }
+
+    buildTypes {
+        release {
+            // 서명 설정은 저장소에 두지 않는다. 서명 없는 릴리스 APK/AAB 를 만들고 업로드 키로 따로 서명한다.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
     }
 
     buildFeatures {
@@ -51,6 +60,13 @@ dependencies {
     implementation(project(":feature:builder"))
     implementation(project(":feature:summary"))
     implementation(project(":feature:goalsetup"))
+    implementation(project(":feature:paywall"))
+    implementation(project(":feature:level"))
+    implementation(project(":feature:racearchive"))
+    implementation(project(":feature:plan"))
+    implementation(project(":core:design"))
+    implementation(project(":core:billing"))
+    implementation(project(":core:pacedata"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime)
@@ -61,7 +77,6 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.material.icons)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.hilt.android)

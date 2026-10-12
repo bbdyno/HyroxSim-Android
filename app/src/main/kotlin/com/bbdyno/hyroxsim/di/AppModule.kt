@@ -1,6 +1,20 @@
 package com.bbdyno.hyroxsim.di
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
+import com.bbdyno.hyroxsim.core.billing.BillingGateway
+import com.bbdyno.hyroxsim.core.billing.PlayBillingGateway
+import com.bbdyno.hyroxsim.core.billing.PrefsTierCache
+import com.bbdyno.hyroxsim.core.billing.SubscriptionRepository
+import com.bbdyno.hyroxsim.core.pacedata.PaceDataRepository
+import com.bbdyno.hyroxsim.core.pacedata.PrefsPaceDataRefreshLog
+import com.bbdyno.hyroxsim.core.pacedata.UrlConnectionPaceDataHttpClient
+import com.bbdyno.hyroxsim.core.persistence.ProfileStore
+import com.bbdyno.hyroxsim.core.persistence.RaceResultStore
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import java.io.File
 import com.bbdyno.hyroxsim.core.domain.PacePlanner
 import com.bbdyno.hyroxsim.core.persistence.HyroxDatabase
 import com.bbdyno.hyroxsim.core.persistence.WorkoutCheckpointStore
@@ -85,6 +99,45 @@ object AppModule {
     @Provides
     @Singleton
     fun providePacePlanner(): PacePlanner = PacePlanner.loadBundled()
+
+    /** 앱 수명 동안 도는 작업용 스코프 (구독 확인, 기록 표 갱신). */
+    @Provides
+    @Singleton
+    fun provideAppScope(): CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    @Provides
+    @Singleton
+    fun provideBillingGateway(@ApplicationContext context: Context): BillingGateway = PlayBillingGateway(context)
+
+    @Provides
+    @Singleton
+    fun provideSubscriptionRepository(
+        @ApplicationContext context: Context,
+        gateway: BillingGateway,
+        scope: CoroutineScope,
+    ): SubscriptionRepository = SubscriptionRepository(
+        gateway = gateway,
+        cache = PrefsTierCache(context),
+        scope = scope,
+        // 등급 강제는 디버그 빌드에서만 듣는다.
+        debugOverridesEnabled = context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0,
+    )
+
+    @Provides
+    @Singleton
+    fun providePaceDataRepository(@ApplicationContext context: Context): PaceDataRepository = PaceDataRepository(
+        cacheDirectory = File(context.filesDir, "pace-data"),
+        http = UrlConnectionPaceDataHttpClient(),
+        log = PrefsPaceDataRefreshLog(context),
+    )
+
+    @Provides
+    @Singleton
+    fun provideRaceResultStore(@ApplicationContext context: Context): RaceResultStore = RaceResultStore(context)
+
+    @Provides
+    @Singleton
+    fun provideProfileStore(@ApplicationContext context: Context): ProfileStore = ProfileStore(context)
 
     @Provides
     @Singleton
