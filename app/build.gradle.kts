@@ -15,8 +15,8 @@ android {
         applicationId = "com.bbdyno.app.HyroxSim"
         minSdk = 26
         targetSdk = 36
-        versionCode = 20102
-        versionName = "2.1.0"
+        versionCode = 20104
+        versionName = "2.1.1"
     }
 
     buildTypes {
