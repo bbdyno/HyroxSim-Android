@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.bbdyno.hyroxsim.core.persistence"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 26

@@ -7,13 +7,13 @@ plugins {
 
 android {
     namespace = "com.bbdyno.hyroxsim.wear"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.bbdyno.app.HyroxSim"
         minSdk = 30
-        targetSdk = 35
-        versionCode = 20101
+        targetSdk = 36
+        versionCode = 20103
         versionName = "2.1.0"
     }
 
