@@ -21,6 +21,14 @@
     <string name="settings_restore_nothing">此 Google 帳戶下沒有有效訂閱。</string>
     <string name="settings_restore_failed">無法連線到 Google Play。請檢查網路後重試。</string>
     <string name="settings_section_device">裝置</string>
+    <string name="settings_section_appearance">專業主題</string>
+    <string name="settings_theme_title">APEX CARBON 主題色</string>
+    <string name="settings_theme_subtitle">自動同步至手機與 Wear OS 手錶</string>
+    <string name="settings_row_wear">Wear OS 手錶</string>
+    <string name="settings_row_wear_connected">已連接: %1$s</string>
+    <string name="settings_row_wear_disconnected">未偵測到 Wear OS 手錶</string>
+    <string name="settings_row_wear_sync_now">立即同步</string>
+    <string name="settings_row_wear_instructions">在 Wear OS 手錶上安裝 HyroxSim，即可獨立計時、接收分段震動提示並自動同步訓練紀錄。</string>
     <string name="settings_row_garmin">Garmin 手錶</string>
     <string name="settings_row_garmin_disconnected">未連接</string>
     <string name="settings_section_about">關於</string>

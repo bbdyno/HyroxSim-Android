@@ -107,12 +107,13 @@ fun RaceArchiveRoute(
     }
 
     if (chooseSource) {
+        val shape = androidx.compose.foundation.shape.RoundedCornerShape(22.dp)
         Dialog(onDismissRequest = { chooseSource = false }) {
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .background(HyroxColors.Surface)
-                    .border(1.dp, HyroxColors.Hairline)
+                    .background(HyroxColors.Surface, shape)
+                    .border(0.5.dp, HyroxColors.CardRim, shape)
                     .padding(horizontal = 20.dp, vertical = 16.dp),
             ) {
                 Caption(stringResource(R.string.race_archive_add_title), color = HyroxColors.Accent)

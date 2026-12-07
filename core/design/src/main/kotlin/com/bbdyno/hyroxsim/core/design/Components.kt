@@ -24,18 +24,24 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -50,10 +56,99 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** 1dp 구분선. 카드·그림자 대신 이것으로 면을 나눈다. */
+/** Subtle hairline divider. */
 @Composable
 fun Hairline(modifier: Modifier = Modifier, color: Color = HyroxColors.Hairline) {
-    Box(modifier.fillMaxWidth().height(1.dp).background(color))
+    Box(modifier.fillMaxWidth().height(0.5.dp).background(color))
+}
+
+/**
+ * APEX CARBON 22.dp squircle card with #131620 surface and subtle 0.5.dp white rim.
+ */
+@Composable
+fun ApexCard(
+    modifier: Modifier = Modifier,
+    cornerRadius: Dp = HyroxSpacing.cardRadius,
+    backgroundColor: Color = HyroxColors.Surface,
+    rimColor: Color = HyroxColors.CardRim,
+    padding: PaddingValues = PaddingValues(16.dp),
+    onClick: (() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val shape = RoundedCornerShape(cornerRadius)
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(backgroundColor, shape)
+            .border(0.5.dp, rimColor, shape)
+            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+            .padding(padding),
+        content = content,
+    )
+}
+
+/**
+ * 38.dp tinted squircle icon badge for multi-accent APEX CARBON cards.
+ */
+@Composable
+fun AccentIconSquircle(
+    icon: ImageVector,
+    tint: Color,
+    modifier: Modifier = Modifier,
+    size: Dp = 38.dp,
+    contentDescription: String? = null,
+) {
+    val shape = RoundedCornerShape(12.dp)
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .size(size)
+            .clip(shape)
+            .background(tint.copy(alpha = 0.14f), shape)
+            .border(0.5.dp, tint.copy(alpha = 0.28f), shape),
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            tint = tint,
+            modifier = Modifier.size(size * 0.52f),
+        )
+    }
+}
+
+/**
+ * Sleek capsule pill badge / filter chip.
+ */
+@Composable
+fun CapsulePill(
+    text: String,
+    modifier: Modifier = Modifier,
+    tint: Color = HyroxColors.Accent,
+    filled: Boolean = false,
+    onClick: (() -> Unit)? = null,
+) {
+    val shape = RoundedCornerShape(50)
+    val bg = if (filled) tint else tint.copy(alpha = 0.12f)
+    val rim = if (filled) tint else tint.copy(alpha = 0.28f)
+    val fg = if (filled) Color.Black else tint
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .clip(shape)
+            .background(bg, shape)
+            .border(0.5.dp, rim, shape)
+            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+    ) {
+        Text(
+            text = text,
+            style = HyroxType.caption(11, 0.8, FontWeight.ExtraBold),
+            color = fg,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }
 
 /** 대문자 + 자간 캡션. */
@@ -63,7 +158,7 @@ fun Caption(
     modifier: Modifier = Modifier,
     color: Color = HyroxColors.TextSecondary,
     size: Int = 10,
-    tracking: Double = 1.5,
+    tracking: Double = 1.4,
     wide: Boolean = false,
     maxLines: Int = 2,
     textAlign: TextAlign? = null,
@@ -81,15 +176,14 @@ fun Caption(
     )
 }
 
-/** 섹션 머리 캡션 (위 28, 아래 10 여백). */
+/** 섹션 머리 캡션 (위 24, 아래 10 여백). */
 @Composable
 fun SectionCaption(text: String, modifier: Modifier = Modifier, color: Color = HyroxColors.TextSecondary) {
-    Caption(text, color = color, modifier = modifier.padding(top = 28.dp, bottom = 10.dp))
+    Caption(text, color = color, modifier = modifier.padding(top = 24.dp, bottom = 10.dp))
 }
 
 /**
- * 한 줄에 반드시 들어가야 하는 글자. 폭에 안 맞으면 맞을 때까지 글자 크기를 줄인다 —
- * 큰 숫자와 넓은 제목이 좁은 화면이나 긴 번역에서 잘리지 않게 한다.
+ * 한 줄에 반드시 들어가야 하는 글자. 폭에 안 맞으면 맞을 때까지 글자 크기를 줄인다.
  */
 @Composable
 fun FitText(
@@ -131,7 +225,7 @@ fun FitText(
     }
 }
 
-/** 골드 채움 버튼. 화면의 주 동작 하나에만 쓴다. */
+/** Full-capsule APEX CARBON primary CTA. */
 @Composable
 fun PrimaryButton(
     text: String,
@@ -140,18 +234,20 @@ fun PrimaryButton(
     enabled: Boolean = true,
     height: Dp = 54.dp,
 ) {
+    val shape = RoundedCornerShape(50)
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = height)
-            .background(if (enabled) HyroxColors.Accent else HyroxColors.SurfaceElevated)
+            .clip(shape)
+            .background(if (enabled) HyroxColors.Accent else HyroxColors.SurfaceElevated, shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = 20.dp, vertical = 10.dp),
     ) {
         FitText(
             text.uppercase(),
-            style = HyroxType.wide(16, FontWeight.ExtraBold).copy(letterSpacing = 1.5.sp),
+            style = HyroxType.wide(15, FontWeight.ExtraBold).copy(letterSpacing = 1.4.sp),
             color = if (enabled) Color.Black else HyroxColors.TextTertiary,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
@@ -159,28 +255,31 @@ fun PrimaryButton(
     }
 }
 
-/** 테두리만 있는 보조 버튼. */
+/** Full-capsule subtle secondary button. */
 @Composable
 fun OutlineButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     color: Color = HyroxColors.TextPrimary,
-    height: Dp = 48.dp,
+    height: Dp = 46.dp,
     enabled: Boolean = true,
 ) {
+    val shape = RoundedCornerShape(50)
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = height)
-            .border(1.dp, if (enabled) color.copy(alpha = 0.55f) else HyroxColors.Hairline)
+            .clip(shape)
+            .background(HyroxColors.Surface, shape)
+            .border(0.5.dp, if (enabled) HyroxColors.CardRim else HyroxColors.Hairline, shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .padding(horizontal = 14.dp, vertical = 8.dp),
     ) {
         FitText(
             text.uppercase(),
-            style = HyroxType.wide(13, FontWeight.ExtraBold).copy(letterSpacing = 1.2.sp),
+            style = HyroxType.wide(13, FontWeight.ExtraBold).copy(letterSpacing = 1.0.sp),
             color = if (enabled) color else HyroxColors.TextTertiary,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
@@ -200,16 +299,16 @@ fun TextAction(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .defaultMinSize(minHeight = 44.dp)
+            .clip(RoundedCornerShape(50))
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = 10.dp),
     ) {
         Text(text.uppercase(), style = HyroxType.caption(11, 1.2), color = color, maxLines = 1)
     }
 }
 
 /**
- * 헤어라인으로 나뉘는 목록 줄. 제목은 대문자, 오른쪽에 값이나 화살표.
- * 줄 아래 헤어라인까지 포함한다.
+ * 헤어라인으로 나뉘는 목록 줄.
  */
 @Composable
 fun LinkRow(
@@ -222,6 +321,7 @@ fun LinkRow(
     titleColor: Color = HyroxColors.TextPrimary,
     showArrow: Boolean = true,
     uppercaseTitle: Boolean = true,
+    leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable RowScope.() -> Unit)? = null,
 ) {
     Column(modifier.fillMaxWidth()) {
@@ -234,6 +334,9 @@ fun LinkRow(
                 .heightIn(min = if (subtitle == null) 50.dp else 58.dp)
                 .padding(vertical = 10.dp),
         ) {
+            if (leading != null) {
+                leading()
+            }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
                     if (uppercaseTitle) title.uppercase() else title,
@@ -275,6 +378,7 @@ fun ScreenHeader(
                 contentAlignment = Alignment.CenterStart,
                 modifier = Modifier
                     .size(width = 44.dp, height = 48.dp)
+                    .clip(CircleShape)
                     .clickable(role = Role.Button, onClick = onBack)
                     .semantics { contentDescription = backLabel },
             ) {
@@ -287,7 +391,7 @@ fun ScreenHeader(
         }
         FitText(
             title.uppercase(),
-            style = HyroxType.wide(15, FontWeight.ExtraBold).copy(letterSpacing = 2.sp),
+            style = HyroxType.wide(15, FontWeight.ExtraBold).copy(letterSpacing = 1.8.sp),
             modifier = Modifier.weight(1f),
             minScale = 0.6f,
         )
@@ -296,8 +400,7 @@ fun ScreenHeader(
 }
 
 /**
- * 표준 화면 틀: 블랙 배경, 상단 줄, 세로 스크롤 본문, (있으면) 아래 고정 영역.
- * 시스템 바 영역을 스스로 피한다.
+ * 표준 화면 틀: 딥 옵시디언 배경, 상단 줄, 세로 스크롤 본문, (있으면) 아래 고정 영역.
  */
 @Composable
 fun HyroxScreen(
@@ -343,32 +446,39 @@ fun HyroxScreen(
 }
 
 /** 띠의 한 칸 상태. */
-enum class StripCell(val color: Color) {
-    Ahead(HyroxColors.Accent),
-    Behind(HyroxColors.OverGoal),
-    Current(Color.White),
-    Upcoming(HyroxColors.StripUpcoming),
-    Neutral(HyroxColors.StripNeutral),
+enum class StripCell(val resolveColor: () -> Color) {
+    Ahead({ HyroxColors.Accent }),
+    Behind({ HyroxColors.OverGoal }),
+    Current({ Color.White }),
+    Upcoming({ HyroxColors.StripUpcoming }),
+    Neutral({ HyroxColors.StripNeutral });
+
+    val color: Color get() = resolveColor()
 }
 
 /**
- * 레이스 전체를 한 줄로 보여 주는 구간 띠. 런 블록과 스테이션이 번갈아 한 칸씩.
- * 칸 색으로 목표 대비 앞섬/뒤짐, 현재 위치, 남은 구간을 표시한다.
+ * 레이스 전체를 한 줄로 보여 주는 구간 띠. 캡슐 라운드 블록.
  */
 @Composable
 fun SegmentStrip(cells: List<StripCell>, modifier: Modifier = Modifier, cellHeight: Dp = 10.dp) {
-    val gapPx = with(LocalDensity.current) { 2.dp.toPx() }
+    val gapPx = with(LocalDensity.current) { 3.dp.toPx() }
     Canvas(modifier.fillMaxWidth().height(cellHeight)) {
         if (cells.isEmpty()) return@Canvas
         val count = cells.size
         val width = ((size.width - gapPx * (count - 1)) / count).coerceAtLeast(1f)
+        val radius = CornerRadius(size.height / 2f, size.height / 2f)
         cells.forEachIndexed { index, cell ->
-            drawRect(cell.color, topLeft = Offset(index * (width + gapPx), 0f), size = Size(width, size.height))
+            drawRoundRect(
+                color = cell.color,
+                topLeft = Offset(index * (width + gapPx), 0f),
+                size = Size(width, size.height),
+                cornerRadius = radius,
+            )
         }
     }
 }
 
-/** 각진 선택 칩 묶음 (세그먼트 컨트롤 대용). 한 줄을 같은 폭으로 나눈다. */
+/** 세그먼트 선택 컨트롤. APEX CARBON 라운드 캡슐. */
 @Composable
 fun <T> SquareSegmented(
     options: List<T>,
@@ -377,21 +487,31 @@ fun <T> SquareSegmented(
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(modifier.fillMaxWidth().border(1.dp, HyroxColors.Hairline)) {
+    val containerShape = RoundedCornerShape(50)
+    val itemShape = RoundedCornerShape(50)
+    Row(
+        modifier
+            .fillMaxWidth()
+            .clip(containerShape)
+            .background(HyroxColors.Surface, containerShape)
+            .border(0.5.dp, HyroxColors.CardRim, containerShape)
+            .padding(3.dp),
+    ) {
         options.forEach { option ->
             val isSelected = option == selected
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .weight(1f)
-                    .heightIn(min = 40.dp)
-                    .background(if (isSelected) HyroxColors.Accent else Color.Transparent)
+                    .heightIn(min = 36.dp)
+                    .clip(itemShape)
+                    .background(if (isSelected) HyroxColors.Accent else Color.Transparent, itemShape)
                     .clickable(role = Role.Tab) { onSelect(option) }
-                    .padding(horizontal = 4.dp, vertical = 6.dp),
+                    .padding(horizontal = 6.dp, vertical = 6.dp),
             ) {
                 FitText(
                     label(option).uppercase(),
-                    style = HyroxType.caption(11, 1.0, FontWeight.ExtraBold),
+                    style = HyroxType.caption(11, 0.8, FontWeight.ExtraBold),
                     color = if (isSelected) Color.Black else HyroxColors.TextSecondary,
                     textAlign = TextAlign.Center,
                     minScale = 0.6f,
@@ -402,15 +522,17 @@ fun <T> SquareSegmented(
     }
 }
 
-/** 각진 ON/OFF 토글. */
+/** 캡슐 ON/OFF 토글. */
 @Composable
 fun SquareToggle(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(50)
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
-            .size(width = 56.dp, height = 30.dp)
-            .background(if (checked) HyroxColors.Accent else Color.Transparent)
-            .border(1.dp, if (checked) HyroxColors.Accent else HyroxColors.TextTertiary)
+            .size(width = 58.dp, height = 30.dp)
+            .clip(shape)
+            .background(if (checked) HyroxColors.Accent else HyroxColors.SurfaceElevated, shape)
+            .border(0.5.dp, if (checked) HyroxColors.Accent else HyroxColors.CardRim, shape)
             .clickable(role = Role.Switch) { onCheckedChange(!checked) },
     ) {
         Text(

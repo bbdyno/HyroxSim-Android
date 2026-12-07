@@ -21,4 +21,13 @@
     <string name="goal_warning_too_fast">데이터보다 빠른 목표입니다. 계획할 수 있는 가장 빠른 목표는 %s 입니다.</string>
     <string name="goal_warning_too_slow">데이터보다 느린 목표입니다. 계획할 수 있는 가장 느린 목표는 %s 입니다.</string>
     <string name="goal_warning_unbalanced">이 목표는 정확히 분배할 수 없습니다. 근처 시간을 골라 주세요.</string>
+    <string name="goal_venue_match">대회장 퀵매치</string>
+    <string name="goal_tier_presets">시즌 8–9 스마트 목표 프리셋</string>
+    <string name="goal_tier_seoul_s9">🇰🇷 서울 S9 평균</string>
+    <string name="goal_budget_title">3분할 스마트 시간 예산</string>
+    <string name="goal_budget_run">러닝 8회</string>
+    <string name="goal_budget_rox">록스존 동선</string>
+    <string name="goal_budget_rox_venue">[대회장 실측 반영 · %2$dm]</string>
+    <string name="goal_budget_station">스테이션 8종</string>
+    <string name="goal_budget_pace_format">목표 %1$s/km</string>
 </resources>

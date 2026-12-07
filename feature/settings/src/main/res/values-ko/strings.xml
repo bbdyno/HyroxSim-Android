@@ -21,6 +21,14 @@
     <string name="settings_restore_nothing">이 Google 계정에서 유효한 구독을 찾지 못했습니다.</string>
     <string name="settings_restore_failed">Google Play에 연결하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.</string>
     <string name="settings_section_device">기기</string>
+    <string name="settings_section_appearance">프로 테마</string>
+    <string name="settings_theme_title">APEX CARBON 액센트</string>
+    <string name="settings_theme_subtitle">휴대폰 및 Wear OS 워치에 자동 동기화됩니다</string>
+    <string name="settings_row_wear">Wear OS 워치</string>
+    <string name="settings_row_wear_connected">연결됨: %1$s</string>
+    <string name="settings_row_wear_disconnected">연결된 Wear OS 워치 없음</string>
+    <string name="settings_row_wear_sync_now">지금 동기화</string>
+    <string name="settings_row_wear_instructions">Wear OS 워치에 HyroxSim 앱을 설치하면 폰 없이도 독립 레이스 측정, 구간 진동 알림, 자동 기록 동기화를 사용할 수 있습니다.</string>
     <string name="settings_row_garmin">가민 워치</string>
     <string name="settings_row_garmin_disconnected">연결 안 됨</string>
     <string name="settings_section_about">정보</string>

@@ -3,6 +3,7 @@
     <string name="history_title">History</string>
     <string name="history_empty">No completed workouts yet</string>
     <string name="history_source_garmin">Garmin</string>
+    <string name="history_source_wear">Wear OS</string>
     <string name="history_source_manual">Phone</string>
     <string name="history_locked_title_format">%d more workouts</string>
     <string name="history_locked_detail">Your older workouts are saved. Pro shows all of them.</string>

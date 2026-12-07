@@ -21,4 +21,13 @@
     <string name="goal_warning_too_fast">データより速い目標です。設定できる最速の目標は %s です。</string>
     <string name="goal_warning_too_slow">データより遅い目標です。設定できる最遅の目標は %s です。</string>
     <string name="goal_warning_unbalanced">この目標は正確に配分できません。近い時間を選んでください。</string>
+    <string name="goal_venue_match">会場クイックマッチ</string>
+    <string name="goal_tier_presets">シーズン8–9 スマート目標</string>
+    <string name="goal_tier_seoul_s9">🇰🇷 ソウル S9 平均</string>
+    <string name="goal_budget_title">3分割スマート時間配分</string>
+    <string name="goal_budget_run">ラン 8本</string>
+    <string name="goal_budget_rox">ROX Zone動線</string>
+    <string name="goal_budget_rox_venue">[%1$s · %2$dm]</string>
+    <string name="goal_budget_station">ステーション 8種</string>
+    <string name="goal_budget_pace_format">%1$s /km</string>
 </resources>

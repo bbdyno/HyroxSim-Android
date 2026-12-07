@@ -21,4 +21,13 @@
     <string name="goal_warning_too_fast">目標快於資料範圍。可規劃的最快目標為 %s。</string>
     <string name="goal_warning_too_slow">目標慢於資料範圍。可規劃的最慢目標為 %s。</string>
     <string name="goal_warning_unbalanced">無法精確分配此目標，請選擇相近的時間。</string>
+    <string name="goal_venue_match">賽場快速匹配</string>
+    <string name="goal_tier_presets">第8–9賽季智慧目標</string>
+    <string name="goal_tier_seoul_s9">🇰🇷 首爾 S9 均值</string>
+    <string name="goal_budget_title">三段式智慧時間預算</string>
+    <string name="goal_budget_run">8次跑步</string>
+    <string name="goal_budget_rox">ROX Zone動線</string>
+    <string name="goal_budget_rox_venue">[%1$s · %2$dm]</string>
+    <string name="goal_budget_station">8個站點</string>
+    <string name="goal_budget_pace_format">%1$s /km</string>
 </resources>

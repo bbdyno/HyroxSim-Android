@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arena_title">アリーナ</string>
+    <string name="arena_official_badge">✓ 公式</string>
+    <string name="arena_blueprint_badge">ブループリント</string>
+    <string name="arena_meta_format">%1$s %2$d×%3$dm · 1周 %4$dm</string>
+    <string name="arena_official_count_chip">✓ 公式 %1$d</string>
+    <string name="arena_all_venues_chip">すべて %1$d</string>
+    <string name="arena_search_placeholder">世界89会場を検索（ソウル、横浜、ユトレヒト…）</string>
+    <string name="arena_sheet_title">公式・グローバル会場</string>
+    <string name="arena_play">再生</string>
+    <string name="arena_pause">一時停止</string>
+    <string name="arena_replay_badge">リプレイ</string>
+    <string name="arena_strategy_run">Run %1$d %2$dm · INアーチ %3$d回通過</string>
+    <string name="arena_strategy_rox">ROX Zone移動 · %1$dm 通路</string>
+    <string name="arena_strategy_station">Bay %1$02d · %2$s（ベイをタップで移動）</string>
+</resources>

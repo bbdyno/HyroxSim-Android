@@ -32,5 +32,8 @@
     <string name="home_action_settings">设置</string>
     <string name="detail_title">详情</string>
     <string name="detail_delete_title">删除模板?</string>
-    <string name="detail_delete_message">将从此手机和 Garmin 手表中移除“%1$s”。</string>
+    <string name="detail_delete_message">将从此手机和手表中移除“%1$s”。</string>
+    <string name="home_arena_badge">官方 89 场馆 · 22 实测地图</string>
+    <string name="home_arena_title">2D / 3D 赛场模拟器</string>
+    <string name="home_arena_subtitle">浏览首尔 KINTEX、仁川、乌得勒支等全球赛道</string>
 </resources>

@@ -21,6 +21,9 @@
     <string name="summary_level_caption">내 수준</string>
     <string name="summary_level_row">내 수준 보기</string>
     <string name="summary_level_hint">실제 대회 기록과 비교해 전체·연령대 상위 몇 %인지 보여 줍니다.</string>
+    <string name="summary_arena_replay_caption">코스 리플레이</string>
+    <string name="summary_arena_replay_row">2D/3D 경기장 리플레이</string>
+    <string name="summary_arena_replay_hint">공식 하이록스 경기장 맵에서 내 스플릿을 시뮬레이션합니다.</string>
     <string name="share_template_classic">요약</string>
     <string name="share_template_big_number">스토리</string>
     <string name="share_template_splits">구간 기록</string>

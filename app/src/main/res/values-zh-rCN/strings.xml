@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_home">主页</string>
+    <string name="nav_arena">赛场</string>
+    <string name="nav_history">历史</string>
+    <string name="nav_settings">设置</string>
+</resources>

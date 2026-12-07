@@ -1,5 +1,6 @@
 package com.bbdyno.hyroxsim.feature.builder
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -228,11 +229,13 @@ private fun EditableSegmentRow(
 
 @Composable
 private fun SquareIcon(symbol: String, label: String, enabled: Boolean, color: Color, onClick: () -> Unit) {
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(10.dp)
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .size(36.dp)
-            .border(1.dp, if (enabled) color.copy(alpha = 0.5f) else HyroxColors.Hairline)
+            .background(HyroxColors.Surface, shape)
+            .border(0.5.dp, HyroxColors.CardRim, shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label },
     ) {

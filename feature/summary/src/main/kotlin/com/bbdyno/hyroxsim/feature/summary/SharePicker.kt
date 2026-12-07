@@ -102,7 +102,7 @@ internal fun SharePicker(
                         modifier = Modifier
                             .width(220.dp)
                             .aspectRatio(card.template.width.toFloat() / card.template.height)
-                            .border(1.dp, HyroxColors.Hairline)
+                            .border(0.5.dp, HyroxColors.CardRim, androidx.compose.foundation.shape.RoundedCornerShape(18.dp))
                             .alpha(if (locked) 0.45f else 1f),
                     )
                     Caption(

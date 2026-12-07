@@ -16,6 +16,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import java.io.File
 import com.bbdyno.hyroxsim.core.domain.PacePlanner
+import com.bbdyno.hyroxsim.core.domain.WearSyncBridge
 import com.bbdyno.hyroxsim.core.persistence.HyroxDatabase
 import com.bbdyno.hyroxsim.core.persistence.WorkoutCheckpointStore
 import com.bbdyno.hyroxsim.core.persistence.dao.GoalDao
@@ -25,6 +26,7 @@ import com.bbdyno.hyroxsim.core.persistence.repository.GoalRepository
 import com.bbdyno.hyroxsim.core.persistence.repository.TemplateRepository
 import com.bbdyno.hyroxsim.core.persistence.repository.WorkoutRepository
 import com.bbdyno.hyroxsim.sync.GarminPairingCoordinator
+import com.bbdyno.hyroxsim.sync.PhoneWearSyncManager
 import com.bbdyno.hyroxsim.sync.garmin.GarminBridge
 import com.bbdyno.hyroxsim.sync.garmin.GarminGoalSyncService
 import com.bbdyno.hyroxsim.sync.garmin.GarminImportService
@@ -153,5 +155,19 @@ object AppModule {
         goalRepo = goals,
         templateSync = templateSync,
         goalSync = goalSync,
+    )
+
+    @Provides
+    @Singleton
+    fun provideWearSyncBridge(
+        @ApplicationContext context: Context,
+        templates: TemplateRepository,
+        goals: GoalRepository,
+        profileStore: ProfileStore,
+    ): WearSyncBridge = PhoneWearSyncManager(
+        context = context,
+        templateRepo = templates,
+        goalRepo = goals,
+        profileStore = profileStore,
     )
 }

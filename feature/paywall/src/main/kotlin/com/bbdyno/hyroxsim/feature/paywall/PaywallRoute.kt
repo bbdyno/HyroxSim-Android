@@ -266,16 +266,21 @@ fun PaywallRoute(
 
 @Composable
 private fun PlanRow(title: String, price: String, note: String?, selected: Boolean, onClick: () -> Unit) {
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(22.dp)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 52.dp)
-            .border(1.dp, if (selected) HyroxColors.Accent else HyroxColors.Hairline)
-            .background(if (selected) HyroxColors.Accent.copy(alpha = 0.08f) else Color.Transparent)
+            .heightIn(min = 56.dp)
+            .background(if (selected) HyroxColors.Accent.copy(alpha = 0.12f) else HyroxColors.Surface, shape)
+            .border(
+                0.5.dp,
+                if (selected) HyroxColors.Accent.copy(alpha = 0.45f) else HyroxColors.CardRim,
+                shape,
+            )
             .clickable(role = Role.RadioButton, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
+            .padding(horizontal = 16.dp, vertical = 10.dp),
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(

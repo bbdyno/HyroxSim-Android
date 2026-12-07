@@ -32,5 +32,8 @@
     <string name="home_action_settings">設定</string>
     <string name="detail_title">詳細</string>
     <string name="detail_delete_title">テンプレートを削除しますか?</string>
-    <string name="detail_delete_message">「%1$s」をこのスマートフォンとGarminウォッチから削除します。</string>
+    <string name="detail_delete_message">「%1$s」をこのスマートフォンとウォッチから削除します。</string>
+    <string name="home_arena_badge">公式89会場 · 実測22マップ</string>
+    <string name="home_arena_title">2D / 3D アリーナシミュレーター</string>
+    <string name="home_arena_subtitle">ソウルKINTEX、仁川、ユトレヒトなど世界コースを再現</string>
 </resources>

@@ -15,6 +15,8 @@ core-ktx = "1.13.1"
 health-connect = "1.1.0-alpha07"
 location = "21.3.0"
 connectiq = "2.3.0"
+wearable = "18.2.0"
+wear-compose = "1.4.0"
 datastore = "1.1.1"
 junit = "4.13.2"
 androidx-junit = "1.2.1"
@@ -51,6 +53,9 @@ kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-
 
 androidx-health-connect = { group = "androidx.health.connect", name = "connect-client", version.ref = "health-connect" }
 play-services-location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "location" }
+play-services-wearable = { group = "com.google.android.gms", name = "play-services-wearable", version.ref = "wearable" }
+androidx-wear-compose-material = { group = "androidx.wear.compose", name = "compose-material", version.ref = "wear-compose" }
+androidx-wear-compose-foundation = { group = "androidx.wear.compose", name = "compose-foundation", version.ref = "wear-compose" }
 garmin-connectiq = { group = "com.garmin.connectiq", name = "ciq-companion-app-sdk", version.ref = "connectiq" }
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }

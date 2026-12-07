@@ -21,6 +21,9 @@
     <string name="summary_level_caption">マイレベル</string>
     <string name="summary_level_row">マイレベルを見る</string>
     <string name="summary_level_hint">実際のレース結果と比べ、全体・年代別の上位何%かを表示します。</string>
+    <string name="summary_arena_replay_caption">コースリプレイ</string>
+    <string name="summary_arena_replay_row">2D/3D アリーナで再生</string>
+    <string name="summary_arena_replay_hint">公式HYROX会場マップで今回のスプリットを再生します。</string>
     <string name="share_template_classic">サマリー</string>
     <string name="share_template_big_number">ストーリー</string>
     <string name="share_template_splits">スプリット</string>

@@ -32,5 +32,8 @@
     <string name="home_action_settings">Settings</string>
     <string name="detail_title">Detail</string>
     <string name="detail_delete_title">Delete template?</string>
-    <string name="detail_delete_message">“%1$s” will be removed from this phone and your Garmin watch.</string>
+    <string name="detail_delete_message">“%1$s” will be removed from this phone and your watch.</string>
+    <string name="home_arena_badge">OFFICIAL 89 VENUES · 22 MAPS</string>
+    <string name="home_arena_title">2D / 3D Arena Simulator</string>
+    <string name="home_arena_subtitle">Seoul KINTEX, Incheon, Utrecht &amp; global race maps</string>
 </resources>

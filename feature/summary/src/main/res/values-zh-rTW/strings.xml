@@ -21,6 +21,9 @@
     <string name="summary_level_caption">我的程度</string>
     <string name="summary_level_row">查看我的程度</string>
     <string name="summary_level_hint">與真實比賽成績比較，顯示你在整體與年齡組的百分位。</string>
+    <string name="summary_arena_replay_caption">賽道重播</string>
+    <string name="summary_arena_replay_row">2D/3D 賽場重播</string>
+    <string name="summary_arena_replay_hint">在官方 HYROX 場館地圖中模擬您的分段表現。</string>
     <string name="share_template_classic">摘要</string>
     <string name="share_template_big_number">限時動態</string>
     <string name="share_template_splits">分段</string>

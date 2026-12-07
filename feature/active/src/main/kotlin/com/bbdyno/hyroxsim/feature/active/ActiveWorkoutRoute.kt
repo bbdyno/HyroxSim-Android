@@ -269,11 +269,13 @@ private fun Controls(
 
 @Composable
 private fun SquareControl(symbol: String, label: String, color: Color, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp)
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
         modifier = modifier
-            .border(1.dp, color.copy(alpha = 0.6f))
+            .background(HyroxColors.Surface, shape)
+            .border(0.5.dp, HyroxColors.CardRim, shape)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label },
     ) {
@@ -300,11 +302,13 @@ private fun SlideToAdvance(enabled: Boolean, label: String, onAdvance: () -> Uni
     var offsetPx by remember { mutableFloatStateOf(0f) }
     val maxOffset = (trackWidthPx - trackHeightPx).coerceAtLeast(0).toFloat()
     val knobSize = with(LocalDensity.current) { trackHeightPx.toDp() }
+    val capsuleShape = androidx.compose.foundation.shape.RoundedCornerShape(50)
 
     Box(
         contentAlignment = Alignment.CenterStart,
         modifier = modifier
-            .border(1.dp, if (enabled) HyroxColors.Accent.copy(alpha = 0.6f) else HyroxColors.Hairline)
+            .background(HyroxColors.Surface, capsuleShape)
+            .border(0.5.dp, HyroxColors.CardRim, capsuleShape)
             .onSizeChanged {
                 trackWidthPx = it.width
                 trackHeightPx = it.height
@@ -324,7 +328,8 @@ private fun SlideToAdvance(enabled: Boolean, label: String, onAdvance: () -> Uni
                 .offset { IntOffset(offsetPx.toInt(), 0) }
                 .width(knobSize)
                 .fillMaxHeight()
-                .background(if (enabled) HyroxColors.Accent else HyroxColors.SurfaceElevated)
+                .padding(4.dp)
+                .background(if (enabled) HyroxColors.Accent else HyroxColors.SurfaceElevated, capsuleShape)
                 .draggable(
                     enabled = enabled,
                     orientation = Orientation.Horizontal,
@@ -335,7 +340,7 @@ private fun SlideToAdvance(enabled: Boolean, label: String, onAdvance: () -> Uni
                     },
                 ),
         ) {
-            Text("→", style = HyroxType.body(24, FontWeight.Black), color = if (enabled) Color.Black else HyroxColors.TextTertiary)
+            Text("→", style = HyroxType.body(22, FontWeight.Black), color = if (enabled) Color.Black else HyroxColors.TextTertiary)
         }
     }
 }

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_race_dday">大会 D-%1$d</string>
+    <string name="wear_race_today">大会当日</string>
+    <string name="wear_goal_prefix">目標 %1$s</string>
+    <string name="wear_divisions_header">ディビジョン</string>
+    <string name="wear_custom_header">カスタム</string>
+    <string name="wear_sync_phone">スマホ同期</string>
+    <string name="wear_pause">一時停止</string>
+    <string name="wear_resume">再開</string>
+    <string name="wear_next">次へ</string>
+    <string name="wear_finish">終了</string>
+    <string name="wear_paused">一時停止中</string>
+    <string name="wear_summary_title">完了</string>
+    <string name="wear_summary_run">ラン</string>
+    <string name="wear_summary_rox">ROX</string>
+    <string name="wear_summary_stn">駅</string>
+    <string name="wear_synced_ok">スマホと同期済み ✓</string>
+    <string name="wear_saved_local">ウォッチに保存</string>
+    <string name="wear_done">閉じる</string>
+</resources>

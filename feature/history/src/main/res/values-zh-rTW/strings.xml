@@ -3,6 +3,7 @@
     <string name="history_title">歷史</string>
     <string name="history_empty">尚未完成任何訓練</string>
     <string name="history_source_garmin">Garmin</string>
+    <string name="history_source_wear">Wear OS</string>
     <string name="history_source_manual">手機</string>
     <string name="history_locked_title_format">還有 %d 筆紀錄</string>
     <string name="history_locked_detail">更早的紀錄仍已保存。Pro 可查看全部。</string>

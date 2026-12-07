@@ -21,6 +21,14 @@
     <string name="settings_restore_nothing">このGoogleアカウントに有効なサブスクリプションが見つかりません。</string>
     <string name="settings_restore_failed">Google Playに接続できませんでした。接続を確認して再試行してください。</string>
     <string name="settings_section_device">デバイス</string>
+    <string name="settings_section_appearance">プロテーマ</string>
+    <string name="settings_theme_title">APEX CARBON アクセント</string>
+    <string name="settings_theme_subtitle">スマホとWear OSウォッチに自動同期</string>
+    <string name="settings_row_wear">Wear OS ウォッチ</string>
+    <string name="settings_row_wear_connected">接続済み: %1$s</string>
+    <string name="settings_row_wear_disconnected">Wear OS ウォッチ未検出</string>
+    <string name="settings_row_wear_sync_now">今すぐ同期</string>
+    <string name="settings_row_wear_instructions">Wear OS ウォッチにHyroxSimをインストールすると、単体計測・ハプティック通知・自動記録同期が使えます。</string>
     <string name="settings_row_garmin">Garmin時計</string>
     <string name="settings_row_garmin_disconnected">未接続</string>
     <string name="settings_section_about">情報</string>

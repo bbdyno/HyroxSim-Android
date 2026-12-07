@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_home">홈</string>
+    <string name="nav_arena">경기장</string>
+    <string name="nav_history">기록</string>
+    <string name="nav_settings">설정</string>
+</resources>

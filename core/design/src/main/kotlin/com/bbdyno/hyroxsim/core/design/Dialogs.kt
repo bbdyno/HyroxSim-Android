@@ -9,16 +9,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 
-/** 시스템 얼럿 대신 쓰는 각진 다크 얼럿 (iOS `DarkAlertController`). */
+/** APEX CARBON 22.dp squircle dark alert. */
 @Composable
 fun DarkAlert(
     title: String,
@@ -29,13 +31,15 @@ fun DarkAlert(
     dismissLabel: String? = null,
     confirmColor: Color = HyroxColors.Accent,
 ) {
+    val shape = RoundedCornerShape(HyroxSpacing.cardRadius)
     Dialog(onDismissRequest = onDismiss) {
         Column(
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .background(HyroxColors.Surface)
-                .border(1.dp, HyroxColors.Hairline)
+                .clip(shape)
+                .background(HyroxColors.Surface, shape)
+                .border(0.5.dp, HyroxColors.CardRim, shape)
                 .padding(20.dp),
         ) {
             Text(title.uppercase(), style = HyroxType.wide(14, FontWeight.ExtraBold), color = HyroxColors.TextPrimary)
@@ -52,7 +56,7 @@ fun DarkAlert(
     }
 }
 
-/** 각진 다크 선택 목록. */
+/** APEX CARBON 22.dp squircle dark picker list. */
 @Composable
 fun <T> DarkPicker(
     title: String,
@@ -62,12 +66,14 @@ fun <T> DarkPicker(
     onSelect: (T) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val shape = RoundedCornerShape(HyroxSpacing.cardRadius)
     Dialog(onDismissRequest = onDismiss) {
         Column(
             Modifier
                 .fillMaxWidth()
-                .background(HyroxColors.Surface)
-                .border(1.dp, HyroxColors.Hairline)
+                .clip(shape)
+                .background(HyroxColors.Surface, shape)
+                .border(0.5.dp, HyroxColors.CardRim, shape)
                 .padding(horizontal = 20.dp, vertical = 16.dp),
         ) {
             Caption(title, modifier = Modifier.padding(bottom = 6.dp))

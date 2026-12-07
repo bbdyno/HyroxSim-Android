@@ -1,30 +1,33 @@
 package com.bbdyno.hyroxsim.feature.goalsetup
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.bbdyno.hyroxsim.core.domain.HyroxDivision
+import com.bbdyno.hyroxsim.core.design.HyroxLabels
+import com.bbdyno.hyroxsim.core.domain.BuiltInTemplates
+import com.bbdyno.hyroxsim.core.domain.GoalArchitectCalculator
+import com.bbdyno.hyroxsim.core.domain.GoalTierPreset
 import com.bbdyno.hyroxsim.core.domain.PacePlan
 import com.bbdyno.hyroxsim.core.domain.PacePlanner
 import com.bbdyno.hyroxsim.core.domain.PaceReference
 import com.bbdyno.hyroxsim.core.domain.RangeStatus
-import com.bbdyno.hyroxsim.core.domain.StationKind
+import com.bbdyno.hyroxsim.core.domain.SegmentType
+import com.bbdyno.hyroxsim.core.domain.SmartTimeBudget
+import com.bbdyno.hyroxsim.core.domain.VenueQuickMatch
+import com.bbdyno.hyroxsim.core.domain.WearSyncBridge
+import com.bbdyno.hyroxsim.core.domain.WorkoutSegment
 import com.bbdyno.hyroxsim.core.domain.WorkoutTemplate
+import com.bbdyno.hyroxsim.core.domain.analysis.LevelAssessor
+import com.bbdyno.hyroxsim.core.domain.isStandardHyroxCourse
+import com.bbdyno.hyroxsim.core.domain.pace.PaceInterpolation
+import com.bbdyno.hyroxsim.core.domain.planBlocks
+import com.bbdyno.hyroxsim.core.domain.venue.VenueCatalogParser
+import com.bbdyno.hyroxsim.core.pacedata.PaceDataRepository
 import com.bbdyno.hyroxsim.core.persistence.repository.Goal
 import com.bbdyno.hyroxsim.core.persistence.repository.GoalRepository
 import com.bbdyno.hyroxsim.core.persistence.repository.TemplateRepository
 import com.bbdyno.hyroxsim.sync.garmin.GarminBridge
 import com.bbdyno.hyroxsim.sync.garmin.GarminGoalSyncService
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
-import com.bbdyno.hyroxsim.core.design.HyroxLabels
-import com.bbdyno.hyroxsim.core.domain.BuiltInTemplates
-import com.bbdyno.hyroxsim.core.domain.SegmentType
-import com.bbdyno.hyroxsim.core.domain.WorkoutSegment
-import com.bbdyno.hyroxsim.core.domain.isStandardHyroxCourse
-import com.bbdyno.hyroxsim.core.domain.planBlocks
-import com.bbdyno.hyroxsim.core.domain.pace.PaceInterpolation
-import com.bbdyno.hyroxsim.core.domain.analysis.LevelAssessor
-import com.bbdyno.hyroxsim.core.pacedata.PaceDataRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -32,65 +35,53 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * Goal setup UI state. `plan` is the data-driven projection (percentile,
- * per-run fatigue curve, per-station averages from race data); when
- * `plan == null` we fall back to the coarse linear split from PaceReference.
- */
 data class GoalSetupUiState(
     val template: WorkoutTemplate? = null,
     val totalSeconds: Int = 75 * 60,
     val plan: PacePlan? = null,
     val tier: String? = null,
     val perSegmentSeconds: List<Int> = emptyList(),
-    /** True when a watch is currently paired — controls "Save + Sync" vs "Save only" button label. */
     val isPaired: Boolean = false,
     val saving: Boolean = false,
     val status: GoalSaveStatus? = null,
-    /** 이 목표가 실제 대회 참가자 중 상위 몇 % 인지 (v4 기록 표 — "내 수준" 과 같은 데이터). */
     val topPercent: Double? = null,
     val athletes: Int? = null,
-    /** 고를 수 있는 목표 범위(초). 공식 코스는 30~150분, 짧은 세션은 기본 구성의 0.4~2.5배. */
     val minSeconds: Int = 30 * 60,
     val maxSeconds: Int = 150 * 60,
+    val venueMatches: List<VenueQuickMatch> = GoalArchitectCalculator.defaultVenueQuickMatches,
+    val selectedVenue: VenueQuickMatch = GoalArchitectCalculator.defaultVenueQuickMatches.first(),
+    val tierPresets: List<GoalTierPreset> = emptyList(),
+    val budget: SmartTimeBudget? = null,
 ) {
-    /**
-     * 대회 데이터 계획이 있을 때 목표가 데이터 범위 안인지. 계획이 없는 구성(공식 코스가 아님)은
-     * 범위라는 것이 없으므로 null.
-     */
     val rangeStatus: RangeStatus? get() = plan?.rangeStatus
 
-    /** 구간 목표의 합이 목표 시간에 정확히 닿지 못한 계획인가 (범위 안인데도). */
     val isUnbalanced: Boolean
         get() = plan != null && plan.rangeStatus == RangeStatus.InRange && plan.computedTotal != plan.goalTotalS
 
-    /** 저장해도 되는 상태인가. 외삽된 계획은 스플릿이 지어낸 값이라 저장하지 않는다. */
     val canSave: Boolean get() = template != null && (plan?.isApplicable ?: true)
 }
 
 enum class GoalSaveStatus { SavedAndSynced, SavedNotPaired, SavedSyncFailed, Failed }
 
-/**
- * Goal setup.
- *
- * - Total target → [PacePlanner.computePlan] gives percentile, tier,
- *   8-lap adaptive run split, and per-station averages from real race data.
- * - On Save: persists locally; if a watch is paired, also pushes the
- *   goal to Garmin so the delta badge is live from the first tick.
- */
 @HiltViewModel
 class GoalSetupViewModel @Inject constructor(
     private val templates: TemplateRepository,
     private val goals: GoalRepository,
     private val garminSync: GarminGoalSyncService,
     private val bridge: GarminBridge,
+    private val wearSync: WearSyncBridge,
     private val planner: PacePlanner,
     private val paceData: PaceDataRepository,
     application: Application,
 ) : AndroidViewModel(application) {
 
+    private val venueList: List<VenueQuickMatch> by lazy { loadVenueQuickMatches() }
+
     private val _ui = MutableStateFlow(GoalSetupUiState(isPaired = bridge.isPaired))
     val ui: StateFlow<GoalSetupUiState> = _ui.asStateFlow()
+
+    private var usesRaceData = false
+    private var range: IntRange = (30 * 60)..(150 * 60)
 
     fun load(templateId: String) {
         viewModelScope.launch {
@@ -99,28 +90,32 @@ class GoalSetupViewModel @Inject constructor(
                 ?: return@launch
             val existing = goals.find(template.id)
             val estimate = template.estimatedDurationSeconds.toInt()
-            // 공식 코스(1km 런 8개 + 공식 스테이션 8개, 경기 순서)만 대회 데이터로 계획한다.
-            // 나머지는 기본 구성을 비율로 늘린다.
             usesRaceData = template.division != null && template.isStandardHyroxCourse
             range = if (usesRaceData) (30 * 60)..(150 * 60)
             else maxOf(60, (estimate * 0.4).toInt())..maxOf(120, (estimate * 2.5).toInt())
             val totalSec = (existing?.targetTotalMs?.div(1000)?.toInt())
-                // 한 번도 목표를 정한 적이 없으면 이 디비전의 중앙값에서 출발한다 (iOS 와 같다).
                 ?: (if (usesRaceData) template.division?.let { planner.medianGoalSeconds(it) ?: PaceReference.referenceTotalSeconds(it) } else null)
                 ?: estimate
-            _ui.value = recompute(template, totalSec.coerceIn(range))
+            val venue = _ui.value.selectedVenue
+            _ui.value = recompute(template, totalSec.coerceIn(range), venue)
         }
     }
 
-    private var usesRaceData = false
-    private var range: IntRange = (30 * 60)..(150 * 60)
-
     fun onTotalChanged(newTotalSec: Int) {
         val template = _ui.value.template ?: return
-        _ui.value = recompute(template, newTotalSec.coerceIn(range))
+        _ui.value = recompute(template, newTotalSec.coerceIn(range), _ui.value.selectedVenue)
     }
 
     fun onNudge(deltaSeconds: Int) = onTotalChanged(_ui.value.totalSeconds + deltaSeconds)
+
+    fun onVenueSelected(venue: VenueQuickMatch) {
+        val template = _ui.value.template ?: return
+        _ui.value = recompute(template, _ui.value.totalSeconds, venue)
+    }
+
+    fun onTierPresetSelected(preset: GoalTierPreset) {
+        onTotalChanged(preset.targetSeconds)
+    }
 
     fun refreshPairing() {
         _ui.value = _ui.value.copy(isPaired = bridge.isPaired)
@@ -129,7 +124,6 @@ class GoalSetupViewModel @Inject constructor(
     fun onSave(onDone: () -> Unit) {
         val state = _ui.value
         val template = state.template ?: return
-        // 데이터 밖으로 외삽된 계획은 저장하지 않는다 (iOS 의 Apply 비활성화와 같다).
         if (!state.canSave) return
         viewModelScope.launch {
             _ui.value = state.copy(saving = true, status = null)
@@ -142,6 +136,7 @@ class GoalSetupViewModel @Inject constructor(
                         targetSegmentsMs = perSegMs,
                     )
                 )
+                wearSync.pushSyncState()
 
                 val syncResult = template.division?.let { division ->
                     garminSync.sendGoal(
@@ -166,16 +161,25 @@ class GoalSetupViewModel @Inject constructor(
         }
     }
 
-    // MARK: - Internal
-
-    private fun recompute(template: WorkoutTemplate, totalSec: Int): GoalSetupUiState {
+    private fun recompute(template: WorkoutTemplate, totalSec: Int, venue: VenueQuickMatch): GoalSetupUiState {
         val plan = if (usesRaceData) {
             template.division?.let { planner.computePlan(totalSec, it, PacePlanner.RunMode.Adaptive) }
         } else null
-        val perSeg = plan?.let { settle(template, resolvePerSegment(template, it), totalSec) } ?: proportional(template, totalSec)
+        val perSeg = plan?.let { settle(template, resolvePerSegment(template, it, venue), totalSec) }
+            ?: proportional(template, totalSec)
+        val dataset = template.division?.let(paceData::dataset)
         val standing = if (plan != null) {
-            template.division?.let(paceData::dataset)?.let { LevelAssessor.assess(totalSec.toDouble(), it) }
+            dataset?.let { LevelAssessor.assess(totalSec.toDouble(), it) }
         } else null
+
+        val presets = if (usesRaceData && template.division != null) {
+            val seoulLabel = getApplication<Application>().getString(R.string.goal_tier_seoul_s9)
+            GoalArchitectCalculator.tierPresets(template.division!!, dataset, planner, seoulLabel)
+        } else {
+            emptyList()
+        }
+        val budget = GoalArchitectCalculator.computeBudget(template, perSeg, venue)
+
         return GoalSetupUiState(
             template = template,
             totalSeconds = totalSec,
@@ -189,10 +193,37 @@ class GoalSetupViewModel @Inject constructor(
             status = _ui.value.status,
             minSeconds = range.first,
             maxSeconds = range.last,
+            venueMatches = venueList,
+            selectedVenue = venue,
+            tierPresets = presets,
+            budget = budget,
         )
     }
 
-    /** 대회 데이터가 없는 구성: 기본 구간 목표를 같은 비율로 늘리거나 줄여 합을 목표에 맞춘다. */
+    private fun loadVenueQuickMatches(): List<VenueQuickMatch> = runCatching {
+        val raw = getApplication<Application>().assets.open("venues_global.json").bufferedReader().use { it.readText() }
+        val venues = VenueCatalogParser.decodeVenues(raw)
+        val targetIds = listOf(
+            "seoul-kintex",
+            "incheon-convensia",
+            "utrecht-jaarbeurs",
+            "yokohama-pacifico",
+            "singapore-expo",
+            "chicago-navy-pier",
+        )
+        targetIds.mapNotNull { id ->
+            venues.firstOrNull { it.id == id }?.let { v ->
+                VenueQuickMatch(
+                    id = v.id,
+                    flagEmoji = v.flagEmoji,
+                    label = v.defaultName.removePrefix("HYROX "),
+                    roxZoneTransitMeters = v.roxZoneTransitMeters,
+                    totalRunMeters = v.runDistancesMeters.sum().coerceAtLeast(1000),
+                )
+            }
+        }.ifEmpty { GoalArchitectCalculator.defaultVenueQuickMatches }
+    }.getOrDefault(GoalArchitectCalculator.defaultVenueQuickMatches)
+
     private fun proportional(template: WorkoutTemplate, totalSec: Int): List<Int> {
         val base = template.segments.map {
             it.goalDurationSeconds ?: WorkoutSegment.defaultGoal(it.type, it.distanceMeters)
@@ -202,10 +233,6 @@ class GoalSetupViewModel @Inject constructor(
         return PaceInterpolation.apportion(base.map { it * totalSec / sum }, totalSec)
     }
 
-    /**
-     * 구간 목표의 합을 목표 시간과 정확히 맞춘다. 록스존을 균등하게 나눌 때 버려지는 몇 초를
-     * 런 구간에 1초씩 돌려준다 — 그래야 운동 중 "전체 목표" 와 저장한 목표가 같다.
-     */
     private fun settle(template: WorkoutTemplate, perSegment: List<Int>, totalSec: Int): List<Int> {
         var residual = totalSec - perSegment.sum()
         if (residual == 0) return perSegment
@@ -226,18 +253,12 @@ class GoalSetupViewModel @Inject constructor(
         return result
     }
 
-    /**
-     * 계획을 템플릿의 실제 구간 목록에 옮긴다.
-     *
-     * `plan.runTimes[i]` 는 런 블록 i 의 목표다: `[스테이션 i−1 퇴장] → Run i → [스테이션 i 입장]`.
-     * 화면의 띠·표가 쓰는 [planBlocks] 와 같은 묶음이라, 블록마다 록스존 몫
-     * ([PacePlan.blockRoxSeconds]) 을 그 블록의 록스존 구간에 고르게 나누고 나머지를 런에 준다.
-     * 록스존을 쓰지 않는 구성이면 블록 목표가 통째로 런에 간다.
-     */
-    private fun resolvePerSegment(template: WorkoutTemplate, plan: PacePlan): List<Int> {
+    private fun resolvePerSegment(template: WorkoutTemplate, plan: PacePlan, venue: VenueQuickMatch): List<Int> {
         val segments = template.segments
         val result = IntArray(segments.size)
         var runBlock = 0
+        // Venue-calibrated slight adjustment factor around baseline 95m transit (clamped 0.85..1.20)
+        val roxScale = (venue.roxZoneTransitMeters / 95.0).coerceIn(0.85, 1.20)
 
         fun spread(total: Int, indices: List<Int>) {
             if (indices.isEmpty()) return
@@ -259,7 +280,7 @@ class GoalSetupViewModel @Inject constructor(
             val rox = when {
                 zones.isEmpty() -> 0
                 runs.isEmpty() -> total
-                else -> plan.blockRoxSeconds(runBlock)
+                else -> (plan.blockRoxSeconds(runBlock) * roxScale).toInt().coerceIn(0, (total * 0.45).toInt())
             }
             spread(rox, zones)
             spread(total - rox, runs)

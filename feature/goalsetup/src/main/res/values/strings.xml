@@ -21,4 +21,13 @@
     <string name="goal_warning_too_fast">Faster than the data. The fastest goal we can plan is %s.</string>
     <string name="goal_warning_too_slow">Slower than the data. The slowest goal we can plan is %s.</string>
     <string name="goal_warning_unbalanced">This goal cannot be split exactly. Pick a nearby time.</string>
+    <string name="goal_venue_match">VENUE QUICK-MATCH</string>
+    <string name="goal_tier_presets">SEASON 8–9 SMART TIERS</string>
+    <string name="goal_tier_seoul_s9">🇰🇷 Seoul S9 Avg</string>
+    <string name="goal_budget_title">3-PART SMART TIME BUDGET</string>
+    <string name="goal_budget_run">8× RUNS</string>
+    <string name="goal_budget_rox">ROX ZONE</string>
+    <string name="goal_budget_rox_venue">[%1$s · %2$dm]</string>
+    <string name="goal_budget_station">8 STATIONS</string>
+    <string name="goal_budget_pace_format">%1$s /km</string>
 </resources>

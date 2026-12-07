@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arena_title">경기장</string>
+    <string name="arena_official_badge">✓ 공식</string>
+    <string name="arena_blueprint_badge">설계도</string>
+    <string name="arena_meta_format">%1$s %2$d×%3$dm · 1랩 %4$dm</string>
+    <string name="arena_official_count_chip">✓ 공식 %1$d</string>
+    <string name="arena_all_venues_chip">전체 %1$d</string>
+    <string name="arena_search_placeholder">전 세계 89개 경기장 검색 (서울, 인천, 위트레흐트…)</string>
+    <string name="arena_sheet_title">공식 및 글로벌 경기장</string>
+    <string name="arena_play">재생</string>
+    <string name="arena_pause">일시정지</string>
+    <string name="arena_replay_badge">리플레이</string>
+    <string name="arena_strategy_run">Run %1$d %2$dm · IN 아치 %3$d회차 진입</string>
+    <string name="arena_strategy_rox">ROX ZONE 동선 · %1$dm 전환 구간</string>
+    <string name="arena_strategy_station">Bay %1$02d · %2$s (스테이션 터치 시 점프)</string>
+</resources>

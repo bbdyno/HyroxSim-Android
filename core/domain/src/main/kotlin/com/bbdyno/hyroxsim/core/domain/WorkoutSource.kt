@@ -9,12 +9,14 @@ import kotlinx.serialization.Serializable
 @Serializable
 enum class WorkoutSource(val raw: String) {
     Watch("watch"),      // Apple Watch (iOS only — not used on Android)
+    Wear("wear"),        // Wear OS Watch
     Manual("manual"),
     Garmin("garmin");
 
     val displayName: String
         get() = when (this) {
             Watch -> "Apple Watch"
+            Wear -> "Wear OS"
             Manual -> "Manual"
             Garmin -> "Garmin"
         }

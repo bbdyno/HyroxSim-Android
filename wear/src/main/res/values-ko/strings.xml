@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_race_dday">대회 D-%1$d</string>
+    <string name="wear_race_today">대회 당일</string>
+    <string name="wear_goal_prefix">목표 %1$s</string>
+    <string name="wear_divisions_header">디비전</string>
+    <string name="wear_custom_header">커스텀 운동</string>
+    <string name="wear_sync_phone">폰 동기화</string>
+    <string name="wear_pause">일시정지</string>
+    <string name="wear_resume">계속</string>
+    <string name="wear_next">다음</string>
+    <string name="wear_finish">종료</string>
+    <string name="wear_paused">일시정지됨</string>
+    <string name="wear_summary_title">완주</string>
+    <string name="wear_summary_run">런</string>
+    <string name="wear_summary_rox">록스존</string>
+    <string name="wear_summary_stn">스테이션</string>
+    <string name="wear_synced_ok">폰 동기화 완료 ✓</string>
+    <string name="wear_saved_local">워치에 저장됨</string>
+    <string name="wear_done">완료</string>
+</resources>

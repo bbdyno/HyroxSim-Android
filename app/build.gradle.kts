@@ -15,8 +15,8 @@ android {
         applicationId = "com.bbdyno.app.HyroxSim"
         minSdk = 26
         targetSdk = 35
-        versionCode = 20000
-        versionName = "2.0.0"
+        versionCode = 20100
+        versionName = "2.1.0"
     }
 
     buildTypes {
@@ -64,6 +64,7 @@ dependencies {
     implementation(project(":feature:level"))
     implementation(project(":feature:racearchive"))
     implementation(project(":feature:plan"))
+    implementation(project(":feature:venuesim"))
     implementation(project(":core:design"))
     implementation(project(":core:billing"))
     implementation(project(":core:pacedata"))
@@ -79,6 +80,7 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.play.services.wearable)
     implementation(libs.hilt.android)
     implementation(libs.hilt.navigation.compose)
     ksp(libs.hilt.compiler)

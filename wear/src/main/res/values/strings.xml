@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_app_name" translatable="false">HyroxSim</string>
+    <string name="wear_race_dday">RACE D-%1$d</string>
+    <string name="wear_race_today">RACE DAY</string>
+    <string name="wear_goal_prefix">GOAL %1$s</string>
+    <string name="wear_divisions_header">DIVISIONS</string>
+    <string name="wear_custom_header">CUSTOM WORKOUTS</string>
+    <string name="wear_sync_phone">Sync Phone</string>
+    <string name="wear_pause">Pause</string>
+    <string name="wear_resume">Resume</string>
+    <string name="wear_next">Next</string>
+    <string name="wear_finish">Finish</string>
+    <string name="wear_paused">PAUSED</string>
+    <string name="wear_summary_title">COMPLETE</string>
+    <string name="wear_summary_run">RUN</string>
+    <string name="wear_summary_rox">ROX</string>
+    <string name="wear_summary_stn">STN</string>
+    <string name="wear_synced_ok">Synced to Phone ✓</string>
+    <string name="wear_saved_local">Saved on Watch</string>
+    <string name="wear_done">Done</string>
+</resources>

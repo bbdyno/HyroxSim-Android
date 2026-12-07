@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arena_title">赛场</string>
+    <string name="arena_official_badge">✓ 官方</string>
+    <string name="arena_blueprint_badge">蓝图</string>
+    <string name="arena_meta_format">%1$s %2$d×%3$dm · 单圈 %4$dm</string>
+    <string name="arena_official_count_chip">✓ 官方 %1$d</string>
+    <string name="arena_all_venues_chip">全部 %1$d</string>
+    <string name="arena_search_placeholder">搜索全球 89 座场馆（首尔、北京、乌得勒支…）</string>
+    <string name="arena_sheet_title">官方及全球场馆</string>
+    <string name="arena_play">播放</string>
+    <string name="arena_pause">暂停</string>
+    <string name="arena_replay_badge">回放</string>
+    <string name="arena_strategy_run">Run %1$d %2$dm · IN 拱门第 %3$d 次进入</string>
+    <string name="arena_strategy_rox">ROX Zone 转场 · %1$dm 通道</string>
+    <string name="arena_strategy_station">Bay %1$02d · %2$s（点击站点跳转）</string>
+</resources>

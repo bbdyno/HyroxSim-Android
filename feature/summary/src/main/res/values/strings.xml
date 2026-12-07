@@ -21,6 +21,9 @@
     <string name="summary_level_caption">My Level</string>
     <string name="summary_level_row">SEE MY LEVEL</string>
     <string name="summary_level_hint">See your percentile against real race results, overall and in your age group.</string>
+    <string name="summary_arena_replay_caption">Course Replay</string>
+    <string name="summary_arena_replay_row">REPLAY IN 2D/3D ARENA</string>
+    <string name="summary_arena_replay_hint">Simulate your race splits across official HYROX venue maps.</string>
     <string name="share_template_classic">Summary</string>
     <string name="share_template_big_number">Story</string>
     <string name="share_template_splits">Splits</string>

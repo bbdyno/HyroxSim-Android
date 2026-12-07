@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_race_dday">比賽 D-%1$d</string>
+    <string name="wear_race_today">比賽日</string>
+    <string name="wear_goal_prefix">目標 %1$s</string>
+    <string name="wear_divisions_header">組別</string>
+    <string name="wear_custom_header">自訂訓練</string>
+    <string name="wear_sync_phone">同步手機</string>
+    <string name="wear_pause">暫停</string>
+    <string name="wear_resume">繼續</string>
+    <string name="wear_next">下一段</string>
+    <string name="wear_finish">結束</string>
+    <string name="wear_paused">已暫停</string>
+    <string name="wear_summary_title">完成</string>
+    <string name="wear_summary_run">跑步</string>
+    <string name="wear_summary_rox">ROX</string>
+    <string name="wear_summary_stn">站點</string>
+    <string name="wear_synced_ok">已同步至手機 ✓</string>
+    <string name="wear_saved_local">已儲存至手錶</string>
+    <string name="wear_done">完成</string>
+</resources>

@@ -21,6 +21,14 @@
     <string name="settings_restore_nothing">No active subscription found for this Google account.</string>
     <string name="settings_restore_failed">Couldn\'t reach Google Play. Check your connection and try again.</string>
     <string name="settings_section_device">DEVICE</string>
+    <string name="settings_section_appearance">PRO THEME</string>
+    <string name="settings_theme_title">APEX CARBON Accent</string>
+    <string name="settings_theme_subtitle">Synced across Phone &amp; Wear OS Watch</string>
+    <string name="settings_row_wear">Wear OS Watch</string>
+    <string name="settings_row_wear_connected">Connected: %1$s</string>
+    <string name="settings_row_wear_disconnected">Searching for Wear OS watch</string>
+    <string name="settings_row_wear_sync_now">Sync Now</string>
+    <string name="settings_row_wear_instructions">Install HyroxSim on your Wear OS watch to run standalone races, receive haptic splits, and sync completed workouts automatically.</string>
     <string name="settings_row_garmin">Garmin Watch</string>
     <string name="settings_row_garmin_disconnected">Not connected</string>
     <string name="settings_section_about">ABOUT</string>
