@@ -111,7 +111,7 @@ fun GoalSetupRoute(
             return@HyroxScreen
         }
 
-        Caption(template.name, size = 11, tracking = 1.2, modifier = Modifier.padding(top = 16.dp))
+        Caption(template.name, size = 11, tracking = 0.5, modifier = Modifier.padding(top = 16.dp))
 
         // Venue Quick-Match Chips
         SectionCaption(stringResource(R.string.goal_venue_match))
@@ -223,7 +223,7 @@ fun GoalSetupRoute(
             ApexCard(padding = PaddingValues(16.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(ui.tier ?: "—", style = HyroxType.wide(18, FontWeight.Black), color = HyroxColors.Accent)
+                        Text(ui.tier ?: "—", style = HyroxType.wide(18, FontWeight.Bold), color = HyroxColors.Accent)
                         ui.athletes?.let { athletes ->
                             Text(
                                 stringResource(R.string.goal_of_athletes, NumberFormat.getIntegerInstance().format(athletes)),
@@ -359,7 +359,7 @@ private fun BudgetColumn(
         )
         Text(
             text = time,
-            style = HyroxType.number(16, FontWeight.Black),
+            style = HyroxType.number(16, FontWeight.Bold),
             color = HyroxColors.TextPrimary,
             maxLines = 1,
         )

@@ -143,7 +143,7 @@ fun CapsulePill(
     ) {
         Text(
             text = text,
-            style = HyroxType.caption(11, 0.8, FontWeight.ExtraBold),
+            style = HyroxType.caption(11, 0.5, FontWeight.Bold),
             color = fg,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -158,13 +158,14 @@ fun Caption(
     modifier: Modifier = Modifier,
     color: Color = HyroxColors.TextSecondary,
     size: Int = 10,
-    tracking: Double = 1.4,
+    tracking: Double = 0.5,
     wide: Boolean = false,
     maxLines: Int = 2,
     textAlign: TextAlign? = null,
 ) {
-    val style = if (wide) HyroxType.wide(size, FontWeight.ExtraBold).copy(letterSpacing = tracking.sp)
-    else HyroxType.caption(size, tracking)
+    val cappedTracking = tracking.coerceAtMost(0.8)
+    val style = if (wide) HyroxType.wide(size, FontWeight.Bold).copy(letterSpacing = cappedTracking.sp)
+    else HyroxType.caption(size, cappedTracking, FontWeight.SemiBold)
     Text(
         text.uppercase(),
         style = style,
@@ -247,7 +248,7 @@ fun PrimaryButton(
     ) {
         FitText(
             text.uppercase(),
-            style = HyroxType.wide(15, FontWeight.ExtraBold).copy(letterSpacing = 1.4.sp),
+            style = HyroxType.wide(15, FontWeight.Bold).copy(letterSpacing = 0.4.sp),
             color = if (enabled) Color.Black else HyroxColors.TextTertiary,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
@@ -279,7 +280,7 @@ fun OutlineButton(
     ) {
         FitText(
             text.uppercase(),
-            style = HyroxType.wide(13, FontWeight.ExtraBold).copy(letterSpacing = 1.0.sp),
+            style = HyroxType.wide(13, FontWeight.Bold).copy(letterSpacing = 0.3.sp),
             color = if (enabled) color else HyroxColors.TextTertiary,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
@@ -303,7 +304,7 @@ fun TextAction(
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 10.dp),
     ) {
-        Text(text.uppercase(), style = HyroxType.caption(11, 1.2), color = color, maxLines = 1)
+        Text(text.uppercase(), style = HyroxType.caption(11, 0.5), color = color, maxLines = 1)
     }
 }
 
@@ -391,7 +392,7 @@ fun ScreenHeader(
         }
         FitText(
             title.uppercase(),
-            style = HyroxType.wide(15, FontWeight.ExtraBold).copy(letterSpacing = 1.8.sp),
+            style = HyroxType.wide(16, FontWeight.Bold).copy(letterSpacing = 0.3.sp),
             modifier = Modifier.weight(1f),
             minScale = 0.6f,
         )
@@ -511,7 +512,7 @@ fun <T> SquareSegmented(
             ) {
                 FitText(
                     label(option).uppercase(),
-                    style = HyroxType.caption(11, 0.8, FontWeight.ExtraBold),
+                    style = HyroxType.caption(11, 0.5, FontWeight.Bold),
                     color = if (isSelected) Color.Black else HyroxColors.TextSecondary,
                     textAlign = TextAlign.Center,
                     minScale = 0.6f,
@@ -537,7 +538,7 @@ fun SquareToggle(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier:
     ) {
         Text(
             if (checked) "ON" else "OFF",
-            style = HyroxType.caption(11, 1.0, FontWeight.ExtraBold),
+            style = HyroxType.caption(11, 0.5, FontWeight.Bold),
             color = if (checked) Color.Black else HyroxColors.TextSecondary,
         )
     }

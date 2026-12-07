@@ -183,7 +183,7 @@ private fun ResultRow(result: RaceResult, isBest: Boolean, onClick: () -> Unit) 
                         color = HyroxColors.TextSecondary,
                         maxLines = 1,
                     )
-                    if (isBest) Text("PB", style = HyroxType.number(11, FontWeight.Black), color = HyroxColors.Accent)
+                    if (isBest) Text("PB", style = HyroxType.number(11, FontWeight.Bold), color = HyroxColors.Accent)
                 }
             }
             Text(

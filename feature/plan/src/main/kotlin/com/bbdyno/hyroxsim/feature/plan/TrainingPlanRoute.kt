@@ -232,11 +232,11 @@ private fun WeekBlock(week: TrainingPlanWeek, ui: TrainingPlanUiState, onOpenTem
         },
     )
     Row(Modifier.fillMaxWidth().padding(top = 26.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Caption(title, color = if (week.index == 0) HyroxColors.Accent else HyroxColors.TextPrimary, tracking = 1.2, modifier = Modifier.weight(1f))
+        Caption(title, color = if (week.index == 0) HyroxColors.Accent else HyroxColors.TextPrimary, tracking = 0.5, modifier = Modifier.weight(1f))
         Caption(
             phase + "  ·  " + if (week.weeksToRace == 0) stringResource(R.string.training_plan_race_week_tag)
             else stringResource(R.string.training_plan_weeks_out_format, week.weeksToRace),
-            tracking = 1.0, maxLines = 1,
+            tracking = 0.5, maxLines = 1,
         )
     }
     Hairline()

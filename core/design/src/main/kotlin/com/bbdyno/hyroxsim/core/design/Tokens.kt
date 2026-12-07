@@ -1,5 +1,6 @@
 package com.bbdyno.hyroxsim.core.design
 
+import android.graphics.Typeface
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
@@ -16,9 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextGeometricTransform
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -76,39 +75,61 @@ object HyroxSpacing {
     val cardRadius = 22.dp
 }
 
+/**
+ * Native Android tall athletic condensed typeface for hero race clocks & large numeric readouts.
+ */
+val AthleticCondensedFontFamily: FontFamily = FontFamily(
+    Typeface.create("sans-serif-condensed", Typeface.BOLD),
+)
+
 object HyroxType {
 
     fun wide(size: Int, weight: FontWeight = FontWeight.Bold) = TextStyle(
         fontSize = size.sp,
-        fontWeight = weight,
-        textGeometricTransform = TextGeometricTransform(scaleX = 1.08f),
-        letterSpacing = 0.2.sp,
+        fontWeight = if (weight == FontWeight.Black) FontWeight.Bold else weight,
+        fontFamily = FontFamily.SansSerif,
+        letterSpacing = 0.sp,
     )
 
-    fun caption(size: Int = 10, tracking: Double = 1.4, weight: FontWeight = FontWeight.Bold) = TextStyle(
+    fun caption(size: Int = 10, tracking: Double = 0.5, weight: FontWeight = FontWeight.SemiBold) = TextStyle(
         fontSize = size.sp,
-        fontWeight = weight,
-        letterSpacing = tracking.sp,
+        fontWeight = if (weight == FontWeight.Black) FontWeight.Bold else weight,
+        fontFamily = FontFamily.SansSerif,
+        letterSpacing = tracking.coerceAtMost(0.8).sp,
     )
 
-    fun number(size: Int, weight: FontWeight = FontWeight.ExtraBold) = TextStyle(
-        fontSize = size.sp,
-        fontWeight = weight,
-        fontFeatureSettings = "tnum",
-    )
+    fun number(size: Int, weight: FontWeight = FontWeight.Bold): TextStyle {
+        val safeWeight = if (weight == FontWeight.Black) FontWeight.Bold else weight
+        return if (size >= 26) {
+            TextStyle(
+                fontSize = size.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = AthleticCondensedFontFamily,
+                fontFeatureSettings = "tnum",
+                letterSpacing = (-0.3).sp,
+            )
+        } else {
+            TextStyle(
+                fontSize = size.sp,
+                fontWeight = safeWeight,
+                fontFamily = FontFamily.SansSerif,
+                fontFeatureSettings = "tnum",
+            )
+        }
+    }
 
     fun bigNumber(size: Int) = TextStyle(
         fontSize = size.sp,
-        fontWeight = FontWeight.Black,
-        fontStyle = FontStyle.Italic,
-        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.Bold,
+        fontFamily = AthleticCondensedFontFamily,
         fontFeatureSettings = "tnum",
-        letterSpacing = (-1).sp,
+        letterSpacing = (-0.5).sp,
     )
 
     fun body(size: Int = 13, weight: FontWeight = FontWeight.Medium) = TextStyle(
         fontSize = size.sp,
-        fontWeight = weight,
+        fontWeight = if (weight == FontWeight.Black) FontWeight.Bold else weight,
+        fontFamily = FontFamily.SansSerif,
         lineHeight = (size * 1.4).sp,
     )
 }

@@ -145,10 +145,10 @@ fun PaywallRoute(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = HyroxSpacing.screen),
         ) {
-            Caption(stringResource(R.string.paywall_caption), color = HyroxColors.Accent, size = 11, tracking = 2.0, wide = true)
+            Caption(stringResource(R.string.paywall_caption), color = HyroxColors.Accent, size = 11, tracking = 0.8, wide = true)
             Text(
                 stringResource(R.string.paywall_headline),
-                style = HyroxType.wide(27, FontWeight.Black).copy(lineHeight = 34.sp),
+                style = HyroxType.wide(27, FontWeight.Bold).copy(lineHeight = 34.sp),
                 color = HyroxColors.TextPrimary,
                 modifier = Modifier.padding(top = 10.dp),
             )

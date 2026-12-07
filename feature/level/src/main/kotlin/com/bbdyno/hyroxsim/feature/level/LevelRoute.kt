@@ -104,11 +104,11 @@ private fun LevelBody(content: LevelContent, onSelectAgeGroup: (String?) -> Unit
 
     Caption(
         "${content.division.shortName}  ·  ${HyroxFormat.hms(content.finishSeconds)}",
-        size = 11, tracking = 1.5, modifier = Modifier.padding(top = 20.dp),
+        size = 11, tracking = 0.6, modifier = Modifier.padding(top = 20.dp),
     )
     Caption(
         stringResource(R.string.level_top_caption),
-        color = HyroxColors.Accent, size = 13, tracking = 2.0, wide = true,
+        color = HyroxColors.Accent, size = 13, tracking = 0.8, wide = true,
         modifier = Modifier.padding(top = 14.dp),
     )
     FitText(

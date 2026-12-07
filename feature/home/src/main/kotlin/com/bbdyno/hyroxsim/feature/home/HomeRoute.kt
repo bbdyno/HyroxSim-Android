@@ -126,7 +126,7 @@ fun HomeRoute(
         val pageCount = ui.pages.size
 
         Row(inset.fillMaxWidth().heightIn(min = 28.dp), verticalAlignment = Alignment.CenterVertically) {
-            Caption("HYROX SIM", size = 11, tracking = 4.0, wide = true, modifier = Modifier.weight(1f))
+            Caption("HYROX SIM", size = 11, tracking = 0.8, wide = true, modifier = Modifier.weight(1f))
             if (pageCount > 0) {
                 CapsulePill(
                     text = String.format(Locale.US, "%02d / %02d", ui.selectedIndex + 1, pageCount),
@@ -331,8 +331,8 @@ private fun DivisionPageCell(page: DivisionPage, onClick: () -> Unit, modifier: 
         modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        FitText(title, style = HyroxType.wide(24, FontWeight.ExtraBold), modifier = Modifier.fillMaxWidth(), minScale = 0.6f)
-        Caption(if (format != null) "$format  ·  $meta" else meta, size = 11, tracking = 1.2, maxLines = 1)
+        FitText(title, style = HyroxType.wide(24, FontWeight.Bold), modifier = Modifier.fillMaxWidth(), minScale = 0.6f)
+        Caption(if (format != null) "$format  ·  $meta" else meta, size = 11, tracking = 0.6, maxLines = 1)
     }
 }
 

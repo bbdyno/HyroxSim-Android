@@ -152,7 +152,7 @@ private fun LockedRow(count: Int, onClick: () -> Unit) {
                     color = HyroxColors.TextSecondary,
                 )
             }
-            Text("PRO", style = HyroxType.number(12, FontWeight.Black), color = HyroxColors.Accent)
+            Text("PRO", style = HyroxType.number(12, FontWeight.Bold), color = HyroxColors.Accent)
             Text("→", style = HyroxType.body(15, FontWeight.Bold), color = HyroxColors.Accent)
         }
     }

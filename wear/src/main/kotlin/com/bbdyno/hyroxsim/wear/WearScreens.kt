@@ -27,7 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -82,8 +82,8 @@ fun WearHomeScreen(
                     Text(
                         text = "HYROX SIM",
                         fontSize = 12.sp,
-                        fontWeight = FontWeight.Black,
-                        letterSpacing = 1.6.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 0.8.sp,
                         color = accent,
                     )
                     // Race D-Day & Goal Pill
@@ -123,8 +123,8 @@ fun WearHomeScreen(
                     Text(
                         text = stringResource(R.string.wear_custom_header),
                         fontSize = 10.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        letterSpacing = 1.2.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 0.5.sp,
                         color = WearColors.Run,
                         modifier = Modifier.padding(top = 4.dp),
                     )
@@ -143,8 +143,8 @@ fun WearHomeScreen(
                 Text(
                     text = stringResource(R.string.wear_divisions_header),
                     fontSize = 10.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = 1.2.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.5.sp,
                     color = WearColors.TextSecondary,
                     modifier = Modifier.padding(top = 4.dp),
                 )
@@ -210,15 +210,14 @@ private fun WearTemplateCard(
             Text(
                 text = title.uppercase(),
                 fontSize = 12.sp,
-                fontWeight = FontWeight.ExtraBold,
+                fontWeight = FontWeight.Bold,
                 color = WearColors.TextPrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = subtitle,
-                fontSize = 10.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
                 color = WearColors.TextSecondary,
                 maxLines = 1,
             )
@@ -226,7 +225,7 @@ private fun WearTemplateCard(
         Text(
             text = "▶",
             fontSize = 12.sp,
-            fontWeight = FontWeight.Black,
+            fontWeight = FontWeight.Bold,
             color = accent,
         )
     }
@@ -274,8 +273,8 @@ fun WearActiveWorkoutScreen(
                 ) {
                     Text(
                         text = hud.segmentTitle,
-                        fontSize = 9.sp,
-                        fontWeight = FontWeight.Black,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold,
                         color = phaseColor,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -297,20 +296,20 @@ fun WearActiveWorkoutScreen(
             if (hud.isPaused) {
                 Text(
                     text = stringResource(R.string.wear_paused),
-                    fontSize = 9.sp,
-                    fontWeight = FontWeight.Black,
-                    letterSpacing = 1.4.sp,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.6.sp,
                     color = WearColors.RoxZone,
                 )
             }
             Text(
                 text = formatTimer(hud.segmentElapsedMs),
                 style = TextStyle(
-                    fontSize = 34.sp,
-                    fontWeight = FontWeight.Black,
-                    fontStyle = FontStyle.Italic,
+                    fontSize = 38.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = WearAthleticCondensedFontFamily,
                     fontFeatureSettings = "tnum",
-                    letterSpacing = (-0.5).sp,
+                    letterSpacing = (-0.4).sp,
                 ),
                 color = if (hud.isPaused) WearColors.TextSecondary else WearColors.TextPrimary,
                 maxLines = 1,
@@ -321,7 +320,7 @@ fun WearActiveWorkoutScreen(
             ) {
                 Text(
                     text = formatTimer(hud.totalElapsedMs),
-                    style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
+                    style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.SansSerif, fontFeatureSettings = "tnum"),
                     color = WearColors.TextSecondary,
                 )
                 val deltaSec = hud.deltaMs / 1000.0
@@ -334,7 +333,7 @@ fun WearActiveWorkoutScreen(
                 ) {
                     Text(
                         text = formatSigned(deltaSec),
-                        style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, fontFeatureSettings = "tnum"),
+                        style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif, fontFeatureSettings = "tnum"),
                         color = deltaColor,
                     )
                 }
@@ -394,7 +393,8 @@ private fun WearControlPill(
         Text(
             text = label.uppercase(),
             fontSize = 11.sp,
-            fontWeight = FontWeight.Black,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 0.2.sp,
             color = fg,
             maxLines = 1,
         )
@@ -451,8 +451,8 @@ fun WearSummaryScreen(
                 Text(
                     text = stringResource(R.string.wear_summary_title),
                     fontSize = 11.sp,
-                    fontWeight = FontWeight.Black,
-                    letterSpacing = 1.4.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.5.sp,
                     color = accent,
                 )
             }
@@ -461,10 +461,11 @@ fun WearSummaryScreen(
                     Text(
                         text = formatHms(workout.totalActiveDurationMs / 1000.0),
                         style = TextStyle(
-                            fontSize = 28.sp,
-                            fontWeight = FontWeight.Black,
-                            fontStyle = FontStyle.Italic,
+                            fontSize = 32.sp,
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = WearAthleticCondensedFontFamily,
                             fontFeatureSettings = "tnum",
+                            letterSpacing = (-0.4).sp,
                         ),
                         color = WearColors.TextPrimary,
                     )
@@ -481,8 +482,7 @@ fun WearSummaryScreen(
                         ) {
                             Text(
                                 text = formatSigned(deltaSec),
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.ExtraBold,
+                                style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
                                 color = deltaColor,
                             )
                         }
@@ -510,7 +510,7 @@ fun WearSummaryScreen(
                     Text(
                         text = stringResource(if (summary.syncedToPhone) R.string.wear_synced_ok else R.string.wear_saved_local),
                         fontSize = 10.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = if (summary.syncedToPhone) WearColors.Official else WearColors.TextSecondary,
                         textAlign = TextAlign.Center,
                     )
@@ -530,7 +530,8 @@ fun WearSummaryScreen(
                     Text(
                         text = stringResource(R.string.wear_done).uppercase(),
                         fontSize = 12.sp,
-                        fontWeight = FontWeight.Black,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 0.4.sp,
                         color = Color.Black,
                     )
                 }
@@ -545,7 +546,7 @@ private fun SplitMini(label: String, value: String, color: Color) {
         Text(label, fontSize = 8.sp, fontWeight = FontWeight.Bold, color = color)
         Text(
             value,
-            style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, fontFeatureSettings = "tnum"),
+            style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
             color = WearColors.TextPrimary,
         )
     }

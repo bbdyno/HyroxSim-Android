@@ -78,7 +78,7 @@ fun TemplateDetailRoute(
         }
         Text(
             template.name.uppercase(),
-            style = HyroxType.wide(22, FontWeight.ExtraBold),
+            style = HyroxType.wide(22, FontWeight.Bold),
             color = HyroxColors.TextPrimary,
             modifier = Modifier.padding(top = 20.dp),
         )
@@ -89,7 +89,7 @@ fun TemplateDetailRoute(
                 template.totalRunDistanceMeters / 1000,
                 (template.estimatedDurationSeconds / 60).toInt(),
             ),
-            size = 11, tracking = 1.2,
+            size = 11, tracking = 0.6,
             modifier = Modifier.padding(top = 6.dp, bottom = 18.dp),
         )
         Hairline()
@@ -184,7 +184,7 @@ private fun SegmentRow(tag: String, segment: WorkoutSegment) {
         Column(Modifier.weight(1f)) {
             Text(
                 title,
-                style = if (isRox) HyroxType.caption(10, 1.0) else HyroxType.body(13, FontWeight.SemiBold),
+                style = if (isRox) HyroxType.caption(10, 0.5) else HyroxType.body(13, FontWeight.SemiBold),
                 color = if (isRox) HyroxColors.TextSecondary else HyroxColors.TextPrimary,
             )
             if (detail != null) Text(detail, style = HyroxType.body(11), color = HyroxColors.TextSecondary)

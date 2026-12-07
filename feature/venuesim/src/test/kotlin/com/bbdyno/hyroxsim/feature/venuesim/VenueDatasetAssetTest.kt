@@ -19,11 +19,19 @@ class VenueDatasetAssetTest {
             ?: error("venues_global.json not found from ${File(".").absolutePath}")
 
         val venues = VenueCatalogParser.decodeVenues(file.readText())
-        assertTrue("Expected at least 86 venues, got ${venues.size}", venues.size >= 86)
-        assertEquals(22, venues.count { it.isOfficialMap })
+        assertEquals("Expected 85 deduplicated venues, got ${venues.size}", 85, venues.size)
+        assertEquals(23, venues.count { it.isOfficialMap })
+        assertEquals(venues.size, venues.map { it.id }.toSet().size)
+        assertEquals(venues.size, venues.map { it.code }.toSet().size)
 
         val seoul = venues.firstOrNull { it.id == "seoul-kintex" }
         assertTrue("Seoul KINTEX missing", seoul != null)
+
+        val taipei = venues.firstOrNull { it.id == "taipei-tainex" }
+        assertTrue("Taipei TaiNEX missing", taipei != null)
+        assertTrue("Taipei should be an official exactLayout map", taipei!!.isOfficialMap)
+        assertEquals(435, taipei.trackLengthMeters)
+        assertEquals(List(8) { 3 }, taipei.inArchSightings)
 
         venues.forEach { venue ->
             val layout = VenueCatalogParser.resolveLayout(venue)

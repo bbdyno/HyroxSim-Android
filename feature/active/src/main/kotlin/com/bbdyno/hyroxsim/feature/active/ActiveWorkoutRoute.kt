@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -34,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -116,7 +119,7 @@ fun ActiveWorkoutRoute(
         Row(Modifier.fillMaxWidth().padding(top = 22.dp), verticalAlignment = Alignment.CenterVertically) {
             Caption(
                 segmentLabel(ui.segmentType, ui.segmentOrdinal, ui.stationKind),
-                color = accent, size = 12, tracking = 3.0, wide = true, maxLines = 1,
+                color = accent, size = 12, tracking = 0.6, maxLines = 1,
                 modifier = Modifier.weight(1f).testTag("active_label"),
             )
             Text(
@@ -127,7 +130,7 @@ fun ActiveWorkoutRoute(
         }
         FitText(
             ui.segmentDetail?.uppercase() ?: " ",
-            style = HyroxType.wide(20, FontWeight.ExtraBold),
+            style = HyroxType.wide(18, FontWeight.Bold),
             modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
         )
 
@@ -136,13 +139,12 @@ fun ActiveWorkoutRoute(
         Caption(
             stringResource(if (ui.isPaused) R.string.active_paused else R.string.active_segment_time),
             color = if (ui.isPaused) HyroxColors.OverGoal else HyroxColors.TextSecondary,
-            size = if (ui.isPaused) 13 else 10,
-            tracking = if (ui.isPaused) 4.0 else 1.5,
-            wide = ui.isPaused,
+            size = if (ui.isPaused) 12 else 10,
+            tracking = 0.6,
         )
         FitText(
             HyroxFormat.timer(ui.segmentElapsedMs),
-            style = HyroxType.bigNumber(118).copy(lineHeight = 126.sp),
+            style = HyroxType.bigNumber(118).copy(lineHeight = 124.sp),
             color = if (ui.isPaused) HyroxColors.TextTertiary else HyroxColors.TextPrimary,
             modifier = Modifier.fillMaxWidth().testTag("active_timer"),
         )
@@ -189,7 +191,7 @@ fun ActiveWorkoutRoute(
                     segmentLabel(nextType, 0, ui.nextStationKind),
                     HyroxFormat.timer(ui.nextTargetMs ?: 0),
                 ),
-                tracking = 1.0, maxLines = 1,
+                tracking = 0.5, maxLines = 1,
                 modifier = Modifier.padding(top = 14.dp),
             )
         }
@@ -225,7 +227,7 @@ private fun segmentLabel(type: SegmentType, ordinal: Int, station: StationKind?)
 @Composable
 private fun Stat(caption: String, value: String, modifier: Modifier = Modifier, color: Color = HyroxColors.TextPrimary) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Caption(caption, tracking = 1.0, maxLines = 1)
+        Caption(caption, tracking = 0.5, maxLines = 1)
         FitText(value, style = HyroxType.number(22, FontWeight.Bold), color = color, modifier = Modifier.fillMaxWidth())
     }
 }
@@ -269,24 +271,25 @@ private fun Controls(
 
 @Composable
 private fun SquareControl(symbol: String, label: String, color: Color, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp)
+    val shape = CircleShape
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
         modifier = modifier
+            .clip(shape)
             .background(HyroxColors.Surface, shape)
             .border(0.5.dp, HyroxColors.CardRim, shape)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label },
     ) {
-        Text(symbol, style = HyroxType.body(18, FontWeight.Black), color = color)
+        Text(symbol, style = HyroxType.body(18, FontWeight.Bold), color = color)
         FitText(
             label.uppercase(),
-            style = HyroxType.caption(8, 0.5, FontWeight.Black),
+            style = HyroxType.caption(8, 0.3, FontWeight.Bold),
             color = color,
             textAlign = TextAlign.Center,
             minScale = 0.6f,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 3.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
         )
     }
 }
@@ -302,11 +305,12 @@ private fun SlideToAdvance(enabled: Boolean, label: String, onAdvance: () -> Uni
     var offsetPx by remember { mutableFloatStateOf(0f) }
     val maxOffset = (trackWidthPx - trackHeightPx).coerceAtLeast(0).toFloat()
     val knobSize = with(LocalDensity.current) { trackHeightPx.toDp() }
-    val capsuleShape = androidx.compose.foundation.shape.RoundedCornerShape(50)
+    val capsuleShape = RoundedCornerShape(50)
 
     Box(
         contentAlignment = Alignment.CenterStart,
         modifier = modifier
+            .clip(capsuleShape)
             .background(HyroxColors.Surface, capsuleShape)
             .border(0.5.dp, HyroxColors.CardRim, capsuleShape)
             .onSizeChanged {
@@ -316,7 +320,7 @@ private fun SlideToAdvance(enabled: Boolean, label: String, onAdvance: () -> Uni
     ) {
         FitText(
             label.uppercase(),
-            style = HyroxType.wide(12, FontWeight.ExtraBold).copy(letterSpacing = 1.5.sp),
+            style = HyroxType.wide(12, FontWeight.Bold).copy(letterSpacing = 0.4.sp),
             color = if (enabled) HyroxColors.TextSecondary else HyroxColors.TextTertiary,
             textAlign = TextAlign.Center,
             minScale = 0.55f,
@@ -329,6 +333,7 @@ private fun SlideToAdvance(enabled: Boolean, label: String, onAdvance: () -> Uni
                 .width(knobSize)
                 .fillMaxHeight()
                 .padding(4.dp)
+                .clip(capsuleShape)
                 .background(if (enabled) HyroxColors.Accent else HyroxColors.SurfaceElevated, capsuleShape)
                 .draggable(
                     enabled = enabled,
@@ -340,7 +345,7 @@ private fun SlideToAdvance(enabled: Boolean, label: String, onAdvance: () -> Uni
                     },
                 ),
         ) {
-            Text("→", style = HyroxType.body(22, FontWeight.Black), color = if (enabled) Color.Black else HyroxColors.TextTertiary)
+            Text("→", style = HyroxType.body(22, FontWeight.Bold), color = if (enabled) Color.Black else HyroxColors.TextTertiary)
         }
     }
 }

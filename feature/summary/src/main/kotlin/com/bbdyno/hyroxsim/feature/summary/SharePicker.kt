@@ -109,7 +109,7 @@ internal fun SharePicker(
                         if (locked) "PRO · $name" else name,
                         color = if (locked) HyroxColors.TextSecondary else HyroxColors.Accent,
                         size = 11,
-                        tracking = 1.4,
+                        tracking = 0.5,
                         wide = true,
                         modifier = Modifier.padding(top = 10.dp),
                     )

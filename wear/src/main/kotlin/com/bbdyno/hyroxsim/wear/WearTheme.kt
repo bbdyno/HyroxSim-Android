@@ -1,9 +1,15 @@
 package com.bbdyno.hyroxsim.wear
 
+import android.graphics.Typeface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
 import androidx.wear.compose.material.Colors
 import androidx.wear.compose.material.MaterialTheme
+
+val WearAthleticCondensedFontFamily: FontFamily = FontFamily(
+    Typeface.create("sans-serif-condensed", Typeface.BOLD),
+)
 
 object WearColors {
     val Background = Color(0xFF090A0F)

@@ -12,8 +12,8 @@ import android.text.TextUtils
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import com.bbdyno.hyroxsim.core.design.AthleticCondensedFontFamily
 import com.bbdyno.hyroxsim.core.design.HyroxColors
 import com.bbdyno.hyroxsim.core.design.HyroxType
 import com.bbdyno.hyroxsim.core.domain.share.ShareCardData
@@ -71,23 +71,23 @@ class ShareCardRenderer(
         var y = 120f
 
         // 브랜드 + 골드 줄.
-        y = canvas.line("HYROX SIM", margin, y, width, HyroxType.body(44, FontWeight.Black).paint(HyroxColors.Accent, kern = 6f)) + 28
+        y = canvas.line("HYROX SIM", margin, y, width, HyroxType.body(44, FontWeight.Bold).paint(HyroxColors.Accent, kern = 3f)) + 28
         canvas.fill(margin, y, width, 4f, HyroxColors.Accent)
         y += 4 + 56
 
         classic.division?.let {
-            canvas.line(it.uppercase(), margin, y, width, HyroxType.body(34, FontWeight.Bold).paint(HyroxColors.TextSecondary, kern = 3f))
+            canvas.line(it.uppercase(), margin, y, width, HyroxType.body(34, FontWeight.Bold).paint(HyroxColors.TextSecondary, kern = 2f))
             y += 54
         }
-        y = canvas.block(classic.title, margin, y, width, HyroxType.body(56, FontWeight.ExtraBold).paint(HyroxColors.TextPrimary), maxLines = 2) + 40
+        y = canvas.block(classic.title, margin, y, width, HyroxType.body(56, FontWeight.Bold).paint(HyroxColors.TextPrimary), maxLines = 2) + 40
 
         // "1:23:45" 는 190 으로도 들어가지만 두 자리 시간대는 넘친다. 그래도 넘치면 line 이 줄인다.
         val totalSize = if (classic.totalTimeText.length > 7) 150 else 190
-        y = canvas.line(classic.totalTimeText, margin, y, width, HyroxType.number(totalSize, FontWeight.Black).paint(HyroxColors.TextPrimary), minScale = 0.3f) + 16
+        y = canvas.line(classic.totalTimeText, margin, y, width, HyroxType.number(totalSize, FontWeight.Bold).paint(HyroxColors.TextPrimary), minScale = 0.3f) + 16
 
         // 목표와 차이를 한 줄에. 둘을 합쳐 폭을 넘으면 같이 줄인다.
         val goalPaint = HyroxType.number(38, FontWeight.SemiBold).paint(HyroxColors.TextSecondary)
-        val deltaPaint = HyroxType.number(38, FontWeight.Black).paint(
+        val deltaPaint = HyroxType.number(38, FontWeight.Bold).paint(
             when (classic.deltaTone) {
                 ShareTone.Ahead -> HyroxColors.Accent
                 ShareTone.Behind -> HyroxColors.OverGoal
@@ -116,8 +116,7 @@ class ShareCardRenderer(
             y += 72
             val rowHeight = 132f
             val cardHeight = classic.highlights.size * rowHeight + 48
-            // 앱의 다른 면과 같이 각지게 (iOS 는 여기만 둥근 카드).
-            canvas.fill(margin, y, width, cardHeight, HyroxColors.Surface)
+            canvas.fillRounded(margin, y, width, cardHeight, 36f, HyroxColors.Surface)
             var rowY = y + 24
             for (highlight in classic.highlights) {
                 drawHighlightRow(canvas, highlight, margin + 40, rowY, width - 80)
@@ -132,15 +131,15 @@ class ShareCardRenderer(
     }
 
     private fun drawHighlightRow(canvas: Canvas, highlight: SummaryShareCardContent.Highlight, x: Float, y: Float, width: Float) {
-        val valuePaint = HyroxType.number(44, FontWeight.Black).paint(HyroxColors.Accent)
+        val valuePaint = HyroxType.number(44, FontWeight.Bold).paint(HyroxColors.Accent)
         val valueWidth = min(ceil(valuePaint.measureText(highlight.valueText)) + 4, width * 0.45f)
         canvas.line(highlight.valueText, x + width - valueWidth, y, valueWidth, valuePaint, align = Layout.Alignment.ALIGN_OPPOSITE)
         canvas.line(highlight.title, x, y + 2, width - valueWidth - 24, HyroxType.body(40, FontWeight.SemiBold).paint(HyroxColors.TextPrimary))
 
         val barY = y + 74
-        canvas.fill(x, barY, width, 10f, HyroxColors.SurfaceElevated)
+        canvas.fillRounded(x, barY, width, 10f, 5f, HyroxColors.SurfaceElevated)
         val ratio = if (highlight.ratio.isFinite()) highlight.ratio.coerceIn(0.0, 1.0).toFloat() else 0f
-        if (ratio > 0) canvas.fill(x, barY, width * ratio, 10f, HyroxColors.Accent)
+        if (ratio > 0) canvas.fillRounded(x, barY, width * ratio, 10f, 5f, HyroxColors.Accent)
     }
 
     // endregion
@@ -152,11 +151,11 @@ class ShareCardRenderer(
         val width = canvasWidth - margin * 2
         var y = 420f
 
-        y = canvas.line(BRAND, margin, y, width, HyroxType.wide(30, FontWeight.ExtraBold).paint(HyroxColors.TextSecondary, kern = 7f)) + 60
-        y = canvas.block(data.eventTitle.uppercase(), margin, y, width, HyroxType.wide(64, FontWeight.Black).paint(HyroxColors.TextPrimary), maxLines = 3) + 14
+        y = canvas.line(BRAND, margin, y, width, HyroxType.wide(30, FontWeight.Bold).paint(HyroxColors.TextSecondary, kern = 3f)) + 60
+        y = canvas.block(data.eventTitle.uppercase(), margin, y, width, HyroxType.wide(64, FontWeight.Bold).paint(HyroxColors.TextPrimary), maxLines = 3) + 14
         y = canvas.block(data.metaLine, margin, y, width, HyroxType.body(34, FontWeight.Medium).paint(HyroxColors.TextSecondary), maxLines = 2) + 150
 
-        y = canvas.line(strings.finish.uppercase(), margin, y, width, HyroxType.wide(30, FontWeight.ExtraBold).paint(HyroxColors.Accent, kern = 7f)) + 8
+        y = canvas.line(strings.finish.uppercase(), margin, y, width, HyroxType.wide(30, FontWeight.Bold).paint(HyroxColors.Accent, kern = 2f)) + 8
         // 한 줄에 들어가는 가장 큰 크기로.
         y = canvas.line(data.totalTime, margin, y, width, HyroxType.bigNumber(300).paint(HyroxColors.Accent), minScale = 0.2f) + 30
 
@@ -166,14 +165,14 @@ class ShareCardRenderer(
             val color = if (data.deltaIsAhead) HyroxColors.Accent else HyroxColors.OverGoal
             val labelBottom = canvas.line(
                 strings.vsGoal.uppercase(), margin, y + 44, width / 2 - 20,
-                HyroxType.wide(28, FontWeight.ExtraBold).paint(HyroxColors.TextSecondary, kern = 5f),
+                HyroxType.wide(28, FontWeight.Bold).paint(HyroxColors.TextSecondary, kern = 2f),
             )
             canvas.line(delta, margin + width / 2, y, width / 2, HyroxType.bigNumber(110).paint(color), align = Layout.Alignment.ALIGN_OPPOSITE)
             y = max(labelBottom, y + 130) + 30
         }
         data.topPercentText?.let { top ->
             canvas.fill(margin, y, width, HAIRLINE, HyroxColors.StripUpcoming)
-            canvas.line(top, margin, y + 34, width, HyroxType.wide(54, FontWeight.Black).paint(HyroxColors.TextPrimary))
+            canvas.line(top, margin, y + 34, width, HyroxType.wide(54, FontWeight.Bold).paint(HyroxColors.TextPrimary))
         }
         drawFooter(canvas, margin, canvasWidth, canvasHeight)
     }
@@ -187,7 +186,7 @@ class ShareCardRenderer(
         val width = canvasWidth - margin * 2
         var y = 80f
 
-        y = canvas.line(BRAND, margin, y, width, HyroxType.wide(26, FontWeight.ExtraBold).paint(HyroxColors.TextSecondary, kern = 6f)) + 26
+        y = canvas.line(BRAND, margin, y, width, HyroxType.wide(26, FontWeight.Bold).paint(HyroxColors.TextSecondary, kern = 3f)) + 26
 
         // 제목과 완주 시간을 한 줄에. 시간이 길어도 제목 자리를 남긴다.
         val timePaint = HyroxType.bigNumber(120).paint(HyroxColors.Accent)
@@ -195,7 +194,7 @@ class ShareCardRenderer(
         val timeWidth = min(ceil(timePaint.measureText(data.totalTime)) + 8, width * 0.62f)
         canvas.line(data.totalTime, canvasWidth - margin - timeWidth, y - 10, timeWidth, timePaint, align = Layout.Alignment.ALIGN_OPPOSITE, minScale = 1f)
         val titleWidth = width - timeWidth - 30
-        val titleBottom = canvas.block(data.eventTitle.uppercase(), margin, y, titleWidth, HyroxType.wide(44, FontWeight.Black).paint(HyroxColors.TextPrimary), maxLines = 2)
+        val titleBottom = canvas.block(data.eventTitle.uppercase(), margin, y, titleWidth, HyroxType.wide(44, FontWeight.Bold).paint(HyroxColors.TextPrimary), maxLines = 2)
         val metaBottom = canvas.block(data.metaLine, margin, titleBottom + 8, titleWidth, HyroxType.body(28, FontWeight.Medium).paint(HyroxColors.TextSecondary), maxLines = 2)
         y = max(metaBottom, y + 130) + 30
         y = drawStrip(canvas, margin, y, width, 20f) + 34
@@ -234,7 +233,7 @@ class ShareCardRenderer(
     private fun drawFooter(canvas: Canvas, margin: Float, canvasWidth: Float, canvasHeight: Float) {
         canvas.line(
             "HYROXSIM", margin, canvasHeight - 96, canvasWidth - margin * 2,
-            HyroxType.wide(24, FontWeight.ExtraBold).paint(HyroxColors.TextTertiary, kern = 6f),
+            HyroxType.wide(24, FontWeight.Bold).paint(HyroxColors.TextTertiary, kern = 3f),
         )
     }
 
@@ -245,13 +244,14 @@ class ShareCardRenderer(
         // 칸이 아주 많은 커스텀 코스에서도 칸이 사라지지 않게 간격을 줄인다.
         val gap = min(6f, width / count / 3)
         val cellWidth = (width - gap * (count - 1)) / count
+        val radius = height / 2f
         data.cells.forEachIndexed { index, tone ->
             val color = when (tone) {
                 ShareTone.Ahead -> HyroxColors.Accent
                 ShareTone.Behind -> HyroxColors.OverGoal
                 ShareTone.Neutral -> HyroxColors.StripNeutral
             }
-            canvas.fill(x + index * (cellWidth + gap), y, cellWidth, height, color)
+            canvas.fillRounded(x + index * (cellWidth + gap), y, cellWidth, height, radius, color)
         }
         return y + height
     }
@@ -276,26 +276,31 @@ private fun Canvas.fill(x: Float, y: Float, width: Float, height: Float, color: 
     drawRect(x, y, x + width, y + height, paint)
 }
 
-/** 굵기와 기울기로 시스템 서체를 고른다. 굵기 지정은 API 28 부터라 그 아래는 이름으로 고른다. */
-private fun typeface(weight: Int, italic: Boolean): Typeface {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) return Typeface.create(Typeface.SANS_SERIF, weight, italic)
+private fun Canvas.fillRounded(x: Float, y: Float, width: Float, height: Float, radius: Float, color: Color) {
+    val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        this.color = color.toArgb()
+        style = Paint.Style.FILL
+    }
+    drawRoundRect(x, y, x + width, y + height, radius, radius, paint)
+}
+
+/** 굵기와 축약 여부로 시스템 서체를 고른다. 굵기 지정은 API 28 부터라 그 아래는 이름으로 고른다. */
+private fun typeface(weight: Int, condensed: Boolean): Typeface {
+    if (condensed) {
+        return Typeface.create("sans-serif-condensed", Typeface.BOLD)
+    }
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) return Typeface.create(Typeface.SANS_SERIF, weight, false)
     val family = when {
         weight >= 850 -> "sans-serif-black"
         weight in 450..599 -> "sans-serif-medium"
         else -> "sans-serif"
     }
-    val bold = weight in 600..849
-    val style = when {
-        bold && italic -> Typeface.BOLD_ITALIC
-        bold -> Typeface.BOLD
-        italic -> Typeface.ITALIC
-        else -> Typeface.NORMAL
-    }
-    return Typeface.create(family, style)
+    val bold = weight >= 600
+    return Typeface.create(family, if (bold) Typeface.BOLD else Typeface.NORMAL)
 }
 
 /**
- * `HyroxType` 의 글자 모양(굵기·기울기·가로 배율·고정폭 숫자·자간)을 그대로 옮긴 붓.
+ * `HyroxType` 의 글자 모양(굵기·축약·가로 배율·고정폭 숫자·자간)을 그대로 옮긴 붓.
  * 글자 크기의 숫자를 이미지 픽셀로 읽는다.
  *
  * @param kern 글자 사이 간격(픽셀). 없으면 토큰의 자간을 쓴다.
@@ -303,10 +308,11 @@ private fun typeface(weight: Int, italic: Boolean): Typeface {
 private fun TextStyle.paint(color: Color, kern: Float? = null): TextPaint {
     val style = this
     val size = style.fontSize.value
+    val condensed = style.fontFamily == AthleticCondensedFontFamily
     return TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
         textSize = size
         this.color = color.toArgb()
-        typeface = typeface(style.fontWeight?.weight ?: 400, style.fontStyle == FontStyle.Italic)
+        typeface = typeface(style.fontWeight?.weight ?: 400, condensed)
         textScaleX = style.textGeometricTransform?.scaleX ?: 1f
         fontFeatureSettings = style.fontFeatureSettings
         // 자간은 글자 크기에 대한 비율이라 글자를 줄이면 같이 줄어든다.
